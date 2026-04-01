@@ -1,0 +1,7 @@
+/* Contenedor de las teclas (el teclado numérico o de productos) */
+.teclado-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+  gap: 10px; /* Espacio entre botones */
+  padding: 15px;
+}
