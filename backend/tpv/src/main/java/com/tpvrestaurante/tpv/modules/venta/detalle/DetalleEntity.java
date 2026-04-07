@@ -1,4 +1,4 @@
-package com.tpvrestaurante.tpv.modules.venta.detalles;
+package com.tpvrestaurante.tpv.modules.venta.detalle;
 
 import com.tpvrestaurante.tpv.modules.producto.ProductoEntity;
 import com.tpvrestaurante.tpv.modules.venta.VentaEntity;

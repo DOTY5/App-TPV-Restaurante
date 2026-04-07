@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import com.tpvrestaurante.tpv.modules.cliente.ClienteEntity;
-import com.tpvrestaurante.tpv.modules.venta.detalles.DetalleEntity;
+import com.tpvrestaurante.tpv.modules.venta.detalle.DetalleEntity;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
