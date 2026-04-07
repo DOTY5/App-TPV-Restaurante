@@ -1,9 +1,22 @@
-<!-- Botón para cobrar -->
-<app-boton texto="COBRAR TICKET" color="btn-success" (alPresionar)="procesarPago()"> </app-boton>
+<div class="d-flex w-100 vh-100">
+  <div class="left-side flex-grow-1 d-flex flex-column border-end p-4">
+    <!-- Suponiendo que 'idTelefono' es una variable en tu .ts -->
+    <div
+      [routerLink]="['/detalles', 11]"
+      class="w-80 p-3 bg-primary text-white mb-3 shadow-sm"
+      style="cursor: pointer"
+      role="button"
+    >
+      <i class="bi bi-telephone"></i> Teléfono
+    </div>
 
-<!-- Botón para cancelar -->
-<app-boton texto="CANCELAR" color="btn-danger" (alPresionar)="limpiarMesa()"> </app-boton>
+    <div class="w-80 p-3 bg-light border pe-3 mb-3">mesas</div>
+    <div class="w-80 p-3 bg-light border">pedidos a recoger</div>
+  </div>
 
-<div class="col-md-6">
-  <app-teclado></app-teclado>
+  <div class="divider" role="separator" aria-label="Divider"></div>
+
+  <div class="right-side d-flex flex-column p-4">
+    <app-teclado class="mt-auto"></app-teclado>
+  </div>
 </div>

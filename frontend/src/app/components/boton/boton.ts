@@ -8,12 +8,11 @@ import { Component, input, output } from '@angular/core';
 })
 export class Boton {
   texto = input.required<string>();
-  color = input<string>('btn-primary'); // Clase de Bootstrap por defecto
+  color = input<string>('btn-primary');
 
-  // Avisa al padre cuando hacen click
-  alPresionar = output<void>();
+  click = output<void>();
 
   onClick() {
-    this.alPresionar.emit();
+    this.click.emit();
   }
 }

@@ -1,14 +1,21 @@
-<div class="teclado-grid">
-  <button class="tecla-tpv">1</button>
-  <button class="tecla-tpv">2</button>
-  <button class="tecla-tpv">3</button>
-  <button class="tecla-tpv">4</button>
-  <button class="tecla-tpv">5</button>
-  <button class="tecla-tpv">6</button>
-  <button class="tecla-tpv">7</button>
-  <button class="tecla-tpv">8</button>
-  <button class="tecla-tpv">9</button>
-  <button class="tecla-tpv tecla-borrar">C</button>
-  <button class="tecla-tpv">0</button>
-  <button class="tecla-tpv tecla-cobrar">OK</button>
+<div class="w-100 mb-3">
+  <input type="text" [value]="texto()" readonly class="form-control form-control-lg" />
 </div>
+
+<div class="teclado-grid">
+  @for (tecla of teclas; track tecla) {
+    <button
+      class="tecla-tpv"
+      [class.tecla-borrar]="tecla === 'C'"
+      [class.tecla-cobrar]="tecla === 'OK'"
+      (click)="gestionarPresion(tecla)"
+    >
+      {{ tecla }}
+    </button>
+  }
+</div>
+<!-- Botón para cobrar -->
+<app-boton texto="COBRAR" color="btn-success" (click)="cobrar()"> </app-boton>
+
+<!-- Botón para cancelar -->
+<app-boton texto="CANCELAR" color="btn-danger" (click)="limpiar()"> </app-boton>

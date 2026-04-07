@@ -1,20 +1,11 @@
 import { Component } from '@angular/core';
-import { Boton } from '../../components/boton/boton';
 import { Teclado } from '../../components/teclado/teclado';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-ventas',
-  imports: [Boton, Teclado],
+  imports: [Teclado, RouterLink],
   templateUrl: './ventas.html',
   styleUrl: './ventas.css',
 })
-export class Ventas {
-  procesarPago() {
-    console.log('Procesando pago...');
-    alert('¡Venta realizada!');
-  }
-
-  limpiarMesa() {
-    console.log('Limpiando mesa...');
-  }
-}
+export class Ventas {}
