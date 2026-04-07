@@ -3,7 +3,7 @@ package com.tpvrestaurante.tpv.modules.producto;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
-import com.tpvrestaurante.tpv.modules.producto.categoria.CategoriaEntity;
+import com.tpvrestaurante.tpv.modules.categoria.CategoriaEntity;
 
 @Entity
 @Table(name = "producto")

@@ -1,4 +1,4 @@
-package com.tpvrestaurante.tpv.modules.venta.metodo;
+package com.tpvrestaurante.tpv.modules.metodo;
 
 import jakarta.persistence.*;
 

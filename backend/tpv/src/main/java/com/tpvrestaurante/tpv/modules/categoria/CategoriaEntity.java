@@ -1,4 +1,4 @@
-package com.tpvrestaurante.tpv.modules.producto.categoria;
+package com.tpvrestaurante.tpv.modules.categoria;
 
 import com.tpvrestaurante.tpv.modules.producto.ProductoEntity;
 import jakarta.persistence.*;

@@ -1,14 +1,14 @@
-package com.tpvrestaurante.tpv.modules.venta.metodo;
+package com.tpvrestaurante.tpv.modules.categoria;
 
-public class MetodoDto {
+public class CategoriaDto {
     private Integer id;
     private String nombre;
-    
-    public MetodoDto() {}
+
+    public CategoriaDto() {}
     
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
     public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
+    public void setNombre(String n) { this.nombre = n; }
 }
 

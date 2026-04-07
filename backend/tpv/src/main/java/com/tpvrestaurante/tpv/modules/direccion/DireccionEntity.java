@@ -1,6 +1,6 @@
 package com.tpvrestaurante.tpv.modules.direccion;
 
-import com.tpvrestaurante.tpv.modules.direccion.calle.CalleEntity;
+import com.tpvrestaurante.tpv.modules.calle.CalleEntity;
 
 import jakarta.persistence.*;
 

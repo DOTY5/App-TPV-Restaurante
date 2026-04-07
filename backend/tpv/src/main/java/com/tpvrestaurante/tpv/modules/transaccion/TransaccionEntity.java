@@ -1,10 +1,10 @@
-package com.tpvrestaurante.tpv.modules.venta.transaccion;
+package com.tpvrestaurante.tpv.modules.transaccion;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
+import com.tpvrestaurante.tpv.modules.metodo.MetodoEntity;
 import com.tpvrestaurante.tpv.modules.venta.VentaEntity;
-import com.tpvrestaurante.tpv.modules.venta.metodo.MetodoEntity;
 
 @Entity
 @Table(name = "transaccion")

@@ -1,4 +1,4 @@
-package com.tpvrestaurante.tpv.modules.venta.detalle;
+package com.tpvrestaurante.tpv.modules.detalle;
 
 import java.math.BigDecimal;
 

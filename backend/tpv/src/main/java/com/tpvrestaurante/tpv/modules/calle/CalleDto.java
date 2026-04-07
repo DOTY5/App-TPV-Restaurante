@@ -1,22 +1,12 @@
-package com.tpvrestaurante.tpv.modules.direccion.calle;
+package com.tpvrestaurante.tpv.modules.calle;
 
-import jakarta.persistence.*;
-
-@Entity
-@Table(name = "calle")
-public class CalleEntity {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
+public class CalleDto {
     private Integer id;
-
-    @Column(name = "via_tipo")
     private String viaTipo;
-
-    @Column(name = "nombre")
     private String nombre;
 
-    public CalleEntity() {}
-
+    public CalleDto() {}
+    
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
     public String getViaTipo() { return viaTipo; }

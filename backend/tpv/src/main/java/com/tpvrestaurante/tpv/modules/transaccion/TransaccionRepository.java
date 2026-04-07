@@ -1,4 +1,4 @@
-package com.tpvrestaurante.tpv.modules.venta.transaccion;
+package com.tpvrestaurante.tpv.modules.transaccion;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

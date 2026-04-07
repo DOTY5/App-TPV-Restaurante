@@ -1,4 +1,4 @@
-package com.tpvrestaurante.tpv.modules.direccion.calle;
+package com.tpvrestaurante.tpv.modules.calle;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
