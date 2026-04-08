@@ -19,11 +19,15 @@ public class JavaFXApplication extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+        String port = context.getEnvironment().getProperty("local.server.port");
+        
+        String url = "http://localhost:" + port;
+
         WebView webView = new WebView();
-        webView.getEngine().load("http://localhost:8080");
+        webView.getEngine().load(url);
 
         primaryStage.setScene(new Scene(webView, 1024, 768));
-        primaryStage.setTitle("Sistema TPV");
+        primaryStage.setTitle("Sistema TPV - Puerto: " + port);
         primaryStage.show();
     }
 

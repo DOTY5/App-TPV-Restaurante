@@ -1,1 +1,12 @@
-<p>detalles works!</p>
+@if (!cargando && detalle) {
+  <div style="padding: 20px; border: 1px solid #ccc">
+    <h2>Registro: {{ detalle.id }}</h2>
+    <p>Producto: {{ detalle.producto.nombre }}</p>
+    <p>Precio: {{ detalle.precioUnitario }}€</p>
+    <p>Cantidad: {{ detalle.cantidad }}</p>
+    <hr />
+    <h3>Subtotal: {{ detalle.subtotal }}€</h3>
+  </div>
+} @else {
+  <p>Cargando datos de prueba...</p>
+}

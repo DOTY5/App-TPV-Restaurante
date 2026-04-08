@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-ventas',
-  imports: [Teclado, RouterLink],
+  imports: [],
   templateUrl: './ventas.html',
   styleUrl: './ventas.css',
 })
