@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS producto (
   nombre VARCHAR(45) NOT NULL,
   precio DECIMAL(10,2) NOT NULL,
   categoria_id SMALLINT NOT NULL,
-  CONSTRAINT fk_prod_cat FOREIGN KEY (categoria_id) REFERENCES categoria (id)
+  CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id) REFERENCES categoria (id)
 );
 
 CREATE TABLE IF NOT EXISTS direccion (
@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS direccion (
   numero VARCHAR(10),
   piso_puerta VARCHAR(10),
   codigo_postal VARCHAR(10),
-  CONSTRAINT fk_dir_calle FOREIGN KEY (calle_id) REFERENCES calle (id)
+  CONSTRAINT fk_direccion_calle FOREIGN KEY (calle_id) REFERENCES calle (id)
 );
 
 CREATE TABLE IF NOT EXISTS cliente (
@@ -42,8 +42,8 @@ CREATE TABLE IF NOT EXISTS cliente_direccion (
   cliente_id INT NOT NULL,
   direccion_id INT NOT NULL,
   PRIMARY KEY (cliente_id, direccion_id),
-  CONSTRAINT fk_cli_dir_c FOREIGN KEY (cliente_id) REFERENCES cliente (id),
-  CONSTRAINT fk_cli_dir_d FOREIGN KEY (direccion_id) REFERENCES direccion (id)
+  CONSTRAINT fk_cliente_direccion FOREIGN KEY (cliente_id) REFERENCES cliente (id),
+  CONSTRAINT fk_direccion_cliente FOREIGN KEY (direccion_id) REFERENCES direccion (id)
 );
 
 CREATE TABLE IF NOT EXISTS venta (
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS venta (
   monto_subtotal DECIMAL(10,2) AS (monto_total / 1.10),
   monto_impuesto DECIMAL(10,2) AS (monto_total - (monto_total / 1.10)),
   fecha_emision DATETIME DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_venta_cli FOREIGN KEY (cliente_id) REFERENCES cliente (id)
+  CONSTRAINT fk_venta_cliente FOREIGN KEY (cliente_id) REFERENCES cliente (id)
 );
 
 CREATE TABLE IF NOT EXISTS venta_detalle (
@@ -64,8 +64,8 @@ CREATE TABLE IF NOT EXISTS venta_detalle (
   cantidad INT NOT NULL,
   precio_unitario DECIMAL(10,2) NOT NULL,
   subtotal DECIMAL(10,2) AS (cantidad * precio_unitario),
-  CONSTRAINT fk_det_v FOREIGN KEY (venta_id) REFERENCES venta (id),
-  CONSTRAINT fk_det_p FOREIGN KEY (producto_id) REFERENCES producto (id)
+  CONSTRAINT fk_venta_detalle FOREIGN KEY (venta_id) REFERENCES venta (id),
+  CONSTRAINT fk_venta_producto FOREIGN KEY (producto_id) REFERENCES producto (id)
 );
 
 CREATE TABLE IF NOT EXISTS transaccion (
@@ -77,5 +77,5 @@ CREATE TABLE IF NOT EXISTS transaccion (
   monto_total_pagado DECIMAL(10,2) AS (pago_efectivo + pago_tarjeta + pago_otro),
   referencia VARCHAR(45),
   fecha_pago TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_trx_v FOREIGN KEY (venta_id) REFERENCES venta (id)
+  CONSTRAINT fk_venta_transaccion FOREIGN KEY (venta_id) REFERENCES venta (id)
 );
