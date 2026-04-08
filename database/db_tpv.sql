@@ -13,11 +13,6 @@ CREATE TABLE IF NOT EXISTS calle (
   nombre VARCHAR(100) NOT NULL
 ) ENGINE = InnoDB;
 
-CREATE TABLE IF NOT EXISTS metodo_pago (
-  id INT PRIMARY KEY AUTO_INCREMENT,
-  nombre VARCHAR(45) NOT NULL
-) ENGINE = InnoDB;
-
 -- 2. ENTIDADES PRINCIPALES
 CREATE TABLE IF NOT EXISTS producto (
   id INT PRIMARY KEY AUTO_INCREMENT,
@@ -72,9 +67,12 @@ CREATE TABLE IF NOT EXISTS venta_detalle (
 CREATE TABLE IF NOT EXISTS transaccion (
   id INT PRIMARY KEY AUTO_INCREMENT,
   venta_id BIGINT NOT NULL,
-  metodo_pago_id INT NOT NULL,
-  monto DECIMAL(10,2) NOT NULL,
-  referencia VARCHAR(45)
+  pago_efectivo DECIMAL(10,2) DEFAULT 0.00,
+  pago_tarjeta DECIMAL(10,2) DEFAULT 0.00,
+  pago_otro DECIMAL(10,2) DEFAULT 0.00,
+  monto_total_pagado DECIMAL(10,2) AS (pago_efectivo + pago_tarjeta + pago_otro) VIRTUAL,
+  referencia VARCHAR(45),
+  fecha_pago TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE = InnoDB;
 
 -- 4. DEFINICIÓN DE RELACIONES (FOREIGN KEYS)
@@ -96,5 +94,4 @@ ALTER TABLE venta_detalle
   ADD CONSTRAINT fk_det_p FOREIGN KEY (producto_id) REFERENCES producto (id);
 
 ALTER TABLE transaccion 
-  ADD CONSTRAINT fk_trx_v FOREIGN KEY (venta_id) REFERENCES venta (id),
-  ADD CONSTRAINT fk_trx_m FOREIGN KEY (metodo_pago_id) REFERENCES metodo_pago (id);
+  ADD CONSTRAINT fk_trx_v FOREIGN KEY (venta_id) REFERENCES venta (id);
