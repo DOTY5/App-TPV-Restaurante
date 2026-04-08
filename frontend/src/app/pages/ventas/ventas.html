@@ -1,0 +1,33 @@
+<div class="container">
+  <h2>Historial de Ventas</h2>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Fecha</th>
+          <th>Total</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let venta of listaVentas">
+          <!-- Usamos numeroTicket o ID -->
+          <td>{{ venta.numeroTicket || venta.id }}</td>
+
+          <!-- Usamos fechaEmision (que es el nombre real en tu DTO) -->
+          <td>{{ venta.fechaEmision | date: 'short' }}</td>
+
+          <!-- Usamos montoTotal (nombre real en tu DTO) -->
+          <td class="price">{{ venta.montoTotal | currency: 'EUR' }}</td>
+
+          <td>
+            <button class="btn-detail">Ver Detalle</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

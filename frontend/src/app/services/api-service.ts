@@ -6,23 +6,27 @@ import { catchError, throwError } from 'rxjs';
   providedIn: 'root',
 })
 export class ApiService {
-  private readonly baseUrl = 'http://localhost:8080/api'; // URL de tu backend con H2
+  /* private get baseUrl(): string {
+    const port = (window as any).SERVER_PORT || '8080';
+    return `http://localhost:${port}/api`;
+  }*/
+
+  private get baseUrl(): string {
+    return '/api';
+  }
 
   constructor(private http: HttpClient) {}
 
-  // Método genérico para GET   solo ver
   get<T>(endpoint: string) {
     return this.http.get<T>(`${this.baseUrl}/${endpoint}`).pipe(catchError(this.handleError));
   }
 
-  // Método genérico para POST (ej: guardar ticket en H2)
   post<T>(endpoint: string, data: any) {
     return this.http
       .post<T>(`${this.baseUrl}/${endpoint}`, data)
       .pipe(catchError(this.handleError));
   }
 
-  // Manejo de errores centralizado
   private handleError(error: HttpErrorResponse) {
     console.error('Error en la petición:', error);
     return throwError(() => new Error('Error de conexión con el TPV local.'));

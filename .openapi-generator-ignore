@@ -1,0 +1,6 @@
+.openapi-generator/
+.gitignore
+.npmignore
+git_push.sh
+README.md
+package.json
