@@ -1,4 +1,4 @@
-/*-- 1. Categorías y Calles
+-- 1. Categorías y Calles
 INSERT INTO categoria (nombre) VALUES ('Electrónica'), ('Alimentos');
 INSERT INTO calle (via_tipo, nombre) VALUES ('Calle', 'Mayor'), ('Avenida', 'Libertad');
 
@@ -28,4 +28,3 @@ INSERT INTO venta_detalle (venta_id, producto_id, cantidad, precio_unitario) VAL
 -- H2 calculará automáticamente monto_total_pagado = 352.00
 INSERT INTO transaccion (venta_id, pago_efectivo, pago_tarjeta, referencia) 
 VALUES (1, 52.00, 300.00, 'REF-PAY-01');
-*/

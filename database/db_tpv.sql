@@ -77,21 +77,21 @@ CREATE TABLE IF NOT EXISTS transaccion (
 
 -- 4. DEFINICIÓN DE RELACIONES (FOREIGN KEYS)
 ALTER TABLE producto 
-  ADD CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id) REFERENCES categoria (categoria_id);
+  ADD CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id) REFERENCES categoria (id);
 
 ALTER TABLE direccion 
-  ADD CONSTRAINT fk_direccion_calle FOREIGN KEY (calle_id) REFERENCES calle (calle_id);
+  ADD CONSTRAINT fk_direccion_calle FOREIGN KEY (calle_id) REFERENCES calle (id);
 
 ALTER TABLE cliente_direccion 
-  ADD CONSTRAINT fk_cliente_direccion FOREIGN KEY (cliente_id) REFERENCES cliente (cliente_id),
-  ADD CONSTRAINT fk_direccion_cliente FOREIGN KEY (direccion_id) REFERENCES direccion (direccion_id);
+  ADD CONSTRAINT fk_cliente_direccion FOREIGN KEY (cliente_id) REFERENCES cliente (id),
+  ADD CONSTRAINT fk_direccion_cliente FOREIGN KEY (direccion_id) REFERENCES direccion (id);
 
 ALTER TABLE venta 
-  ADD CONSTRAINT fk_venta_cliente FOREIGN KEY (cliente_id) REFERENCES cliente (cliente_id);
+  ADD CONSTRAINT fk_venta_cliente FOREIGN KEY (cliente_id) REFERENCES cliente (id);
 
 ALTER TABLE venta_detalle 
-  ADD CONSTRAINT fk_venta_detalle FOREIGN KEY (venta_id) REFERENCES venta (venta_id),
-  ADD CONSTRAINT fk_venta_producto FOREIGN KEY (producto_id) REFERENCES producto (producto_id);
+  ADD CONSTRAINT fk_venta_detalle FOREIGN KEY (venta_id) REFERENCES venta (id),
+  ADD CONSTRAINT fk_venta_producto FOREIGN KEY (producto_id) REFERENCES producto (id);
 
 ALTER TABLE transaccion 
-  ADD CONSTRAINT fk_venta_transaccion FOREIGN KEY (venta_id) REFERENCES venta (venta_id);
+  ADD CONSTRAINT fk_venta_transaccion FOREIGN KEY (venta_id) REFERENCES venta (id);
