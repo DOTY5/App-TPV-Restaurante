@@ -27,4 +27,9 @@ public class VentaController {
     public VentaDto save(@RequestBody VentaDto dto) {
         return ventaService.save(dto);
     }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        ventaService.delete(id);
+    }
 }

@@ -6,25 +6,29 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/calles")
 public class CalleController {
+    private final CalleService service;
 
-    private final CalleService calleService;
-
-    public CalleController(CalleService cs) {
-        this.calleService = cs;
-    }
-
-    @GetMapping("/{id}")
-    public CalleDto getById(@PathVariable Integer id) {
-        return calleService.findById(id);
+    public CalleController(CalleService service) {
+        this.service = service;
     }
 
     @GetMapping
     public List<CalleDto> getAll() {
-        return calleService.findAll();
+        return service.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public CalleDto getById(@PathVariable Integer id) {
+        return service.findById(id);
     }
 
     @PostMapping
-    public CalleDto save(@RequestBody CalleDto dto) {
-        return calleService.save(dto);
+    public CalleDto create(@RequestBody CalleDto dto) {
+        return service.save(dto);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Integer id) {
+        service.delete(id);
     }
 }

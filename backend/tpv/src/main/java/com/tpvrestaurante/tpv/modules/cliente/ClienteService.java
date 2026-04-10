@@ -30,5 +30,9 @@ public class ClienteService {
     public ClienteDto save(ClienteDto dto) {
         return clienteMapper.toDto(clienteRepo.save(clienteMapper.toEntity(dto)));
     }
+
+    public void delete(Integer id) {
+        clienteRepo.deleteById(id);
+    }
 }
 

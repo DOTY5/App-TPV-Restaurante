@@ -6,25 +6,29 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/categorias")
 public class CategoriaController {
+    private final CategoriaService service;
 
-    private final CategoriaService categoriaService;
-
-    public CategoriaController(CategoriaService cs) {
-        this.categoriaService = cs;
-    }
-
-    @GetMapping("/{id}")
-    public CategoriaDto getById(@PathVariable Integer id) {
-        return categoriaService.findById(id);
+    public CategoriaController(CategoriaService service) {
+        this.service = service;
     }
 
     @GetMapping
     public List<CategoriaDto> getAll() {
-        return categoriaService.findAll();
+        return service.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public CategoriaDto getById(@PathVariable Short id) {
+        return service.findById(id);
     }
 
     @PostMapping
-    public CategoriaDto save(@RequestBody CategoriaDto dto) {
-        return categoriaService.save(dto);
+    public CategoriaDto create(@RequestBody CategoriaDto dto) {
+        return service.save(dto);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Short id) {
+        service.delete(id);
     }
 }

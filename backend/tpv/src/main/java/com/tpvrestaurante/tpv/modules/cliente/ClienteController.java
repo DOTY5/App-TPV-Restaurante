@@ -27,4 +27,9 @@ public class ClienteController {
     public ClienteDto save(@RequestBody ClienteDto dto) {
         return clienteService.save(dto);
     }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Integer id) {
+        clienteService.delete(id);
+    }
 }

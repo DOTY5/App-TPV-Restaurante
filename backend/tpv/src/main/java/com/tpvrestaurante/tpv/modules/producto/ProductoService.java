@@ -30,5 +30,9 @@ public class ProductoService {
     public ProductoDto save(ProductoDto dto) {
         return productoMapper.toDto(productoRepo.save(productoMapper.toEntity(dto)));
     }
+
+    public void delete(Integer id) {
+        productoRepo.deleteById(id);
+    }
 }
 

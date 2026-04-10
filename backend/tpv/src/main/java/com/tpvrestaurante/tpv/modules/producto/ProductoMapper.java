@@ -1,5 +1,6 @@
 package com.tpvrestaurante.tpv.modules.producto;
 
+import com.tpvrestaurante.tpv.modules.categoria.CategoriaEntity;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -20,7 +21,9 @@ public class ProductoMapper {
         entity.setId(dto.getId());
         entity.setNombre(dto.getNombre());
         entity.setPrecio(dto.getPrecio());
+        CategoriaEntity cat = new CategoriaEntity();
+        cat.setId(dto.getCategoriaId());
+        entity.setCategoria(cat);
         return entity;
     }
 }
-

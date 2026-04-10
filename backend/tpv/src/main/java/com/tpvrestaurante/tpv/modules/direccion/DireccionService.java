@@ -30,4 +30,8 @@ public class DireccionService {
     public DireccionDto save(DireccionDto dto) {
         return direccionMapper.toDto(direccionRepo.save(direccionMapper.toEntity(dto)));
     }
+
+    public void delete(Integer id) {
+        direccionRepo.deleteById(id);
+    }
 }

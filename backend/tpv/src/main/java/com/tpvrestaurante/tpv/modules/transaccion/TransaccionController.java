@@ -14,7 +14,7 @@ public class TransaccionController {
     }
 
     @GetMapping("/{id}")
-    public TransaccionDto getById(@PathVariable Integer id) {
+    public TransaccionDto getById(@PathVariable Long id) {
         return transaccionService.findById(id);
     }
 
@@ -26,5 +26,10 @@ public class TransaccionController {
     @PostMapping
     public TransaccionDto save(@RequestBody TransaccionDto dto) {
         return transaccionService.save(dto);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        transaccionService.delete(id);
     }
 }

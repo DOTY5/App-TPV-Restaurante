@@ -8,9 +8,11 @@ public class ClienteMapper {
         if (entity == null) return null;
         ClienteDto dto = new ClienteDto();
         dto.setId(entity.getId());
-        dto.setNombre(entity.getNombre());
+        dto.setNombreFiscal(entity.getNombreFiscal());
+        dto.setNif(entity.getNif());
+        dto.setDireccionFiscal(entity.getDireccionFiscal());
         dto.setTelefono(entity.getTelefono());
-        dto.setFactura(entity.getFactura());
+        dto.setEmail(entity.getEmail());
         dto.setRegistro(entity.getRegistro());
         return dto;
     }
@@ -19,9 +21,11 @@ public class ClienteMapper {
         if (dto == null) return null;
         ClienteEntity entity = new ClienteEntity();
         entity.setId(dto.getId());
-        entity.setNombre(dto.getNombre());
+        entity.setNombreFiscal(dto.getNombreFiscal());
+        entity.setNif(dto.getNif());
+        entity.setDireccionFiscal(dto.getDireccionFiscal());
         entity.setTelefono(dto.getTelefono());
-        entity.setFactura(dto.getFactura());
+        entity.setEmail(dto.getEmail());
         return entity;
     }
 }

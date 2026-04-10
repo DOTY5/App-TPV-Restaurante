@@ -1,35 +1,37 @@
 package com.tpvrestaurante.tpv.modules.categoria;
 
+import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.springframework.stereotype.Service;
-
 @Service
 public class CategoriaService {
-    private final CategoriaRepository categoriaRepo;
-    private final CategoriaMapper categoriaMapper;
+    private final CategoriaRepository repository;
+    private final CategoriaMapper mapper;
 
-    public CategoriaService(CategoriaRepository cr, CategoriaMapper cm) {
-        this.categoriaRepo = cr;
-        this.categoriaMapper = cm;
-    }
-
-    public CategoriaDto findById(Integer id) {
-        return categoriaRepo.findById(id)
-            .map(categoriaMapper::toDto)
-            .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));
+    public CategoriaService(CategoriaRepository repository, CategoriaMapper mapper) {
+        this.repository = repository;
+        this.mapper = mapper;
     }
 
     public List<CategoriaDto> findAll() {
-        return categoriaRepo.findAll().stream()
-            .map(categoriaMapper::toDto)
-            .collect(Collectors.toList());
+        return repository.findAll().stream()
+                .map(mapper::toDto)
+                .collect(Collectors.toList());
+    }
+
+    public CategoriaDto findById(Short id) {
+        return repository.findById(id)
+                .map(mapper::toDto)
+                .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));
     }
 
     public CategoriaDto save(CategoriaDto dto) {
-        return categoriaMapper.toDto(categoriaRepo.save(categoriaMapper.toEntity(dto)));
+        CategoriaEntity entity = mapper.toEntity(dto);
+        return mapper.toDto(repository.save(entity));
+    }
+
+    public void delete(Short id) {
+        repository.deleteById(id);
     }
 }
-
-

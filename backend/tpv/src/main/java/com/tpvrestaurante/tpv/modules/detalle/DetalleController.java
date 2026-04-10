@@ -6,25 +6,24 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/detalles")
 public class DetalleController {
+    private final DetalleService service;
 
-    private final DetalleService detalleService;
-
-    public DetalleController(DetalleService ds) {
-        this.detalleService = ds;
+    public DetalleController(DetalleService s) {
+        this.service = s;
     }
 
-    @GetMapping("/{id}")
-    public DetalleDto getById(@PathVariable Integer id) {
-        return detalleService.findById(id);
-    }
-
-    @GetMapping
-    public List<DetalleDto> getAll() {
-        return detalleService.findAll();
+    @GetMapping("/pedido/{pedidoId}")
+    public List<DetalleDto> getByPedido(@PathVariable Long pedidoId) {
+        return service.findByPedidoId(pedidoId);
     }
 
     @PostMapping
     public DetalleDto save(@RequestBody DetalleDto dto) {
-        return detalleService.save(dto);
+        return service.save(dto);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
     }
 }

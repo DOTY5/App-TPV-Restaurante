@@ -8,13 +8,13 @@ public class TransaccionMapper {
         if (entity == null) return null;
         TransaccionDto dto = new TransaccionDto();
         dto.setId(entity.getId());
+        if (entity.getVenta() != null) dto.setVentaId(entity.getVenta().getId());
         dto.setPagoEfectivo(entity.getPagoEfectivo());
         dto.setPagoTarjeta(entity.getPagoTarjeta());
         dto.setPagoOtro(entity.getPagoOtro());
         dto.setMontoTotalPagado(entity.getMontoTotalPagado());
         dto.setReferencia(entity.getReferencia());
-        dto.setFechaPago(entity.getFechaPago());
-        if (entity.getVenta() != null) dto.setVentaId(entity.getVenta().getId());
+        dto.setFecha(entity.getFecha());
         return dto;
     }
 

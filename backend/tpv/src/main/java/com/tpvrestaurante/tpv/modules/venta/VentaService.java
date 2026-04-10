@@ -30,4 +30,8 @@ public class VentaService {
     public VentaDto save(VentaDto dto) {
         return ventaMapper.toDto(ventaRepo.save(ventaMapper.toEntity(dto)));
     }
+
+    public void delete(Long id) {
+        ventaRepo.deleteById(id);
+    }
 }

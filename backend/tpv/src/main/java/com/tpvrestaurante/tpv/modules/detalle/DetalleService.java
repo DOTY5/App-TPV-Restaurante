@@ -2,7 +2,6 @@ package com.tpvrestaurante.tpv.modules.detalle;
 
 import java.util.List;
 import java.util.stream.Collectors;
-
 import org.springframework.stereotype.Service;
 
 @Service
@@ -15,10 +14,10 @@ public class DetalleService {
         this.detalleMapper = dm;
     }
 
-    public DetalleDto findById(Integer id) {
+    public DetalleDto findById(Long id) {
         return detalleRepo.findById(id)
             .map(detalleMapper::toDto)
-            .orElseThrow(() -> new RuntimeException("Detalle no encontrado"));
+            .orElseThrow(() -> new RuntimeException("Detalle de pedido no encontrado"));
     }
 
     public List<DetalleDto> findAll() {
@@ -27,7 +26,17 @@ public class DetalleService {
             .collect(Collectors.toList());
     }
 
+    public List<DetalleDto> findByPedidoId(Long pedidoId) {
+        return detalleRepo.findByPedidoId(pedidoId).stream()
+            .map(detalleMapper::toDto)
+            .collect(Collectors.toList());
+    }
+
     public DetalleDto save(DetalleDto dto) {
         return detalleMapper.toDto(detalleRepo.save(detalleMapper.toEntity(dto)));
+    }
+
+    public void delete(Long id) {
+        detalleRepo.deleteById(id);
     }
 }

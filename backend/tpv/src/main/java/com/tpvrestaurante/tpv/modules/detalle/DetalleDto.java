@@ -3,19 +3,19 @@ package com.tpvrestaurante.tpv.modules.detalle;
 import java.math.BigDecimal;
 
 public class DetalleDto {
-    private Integer id;
-    private Long ventaId;
+    private Long id;
+    private Long pedidoId;
     private Integer productoId;
     private Integer cantidad;
     private BigDecimal precioUnitario;
     private BigDecimal subtotal;
 
     public DetalleDto() {}
-    
-    public Integer getId() { return id; }
-    public void setId(Integer id) { this.id = id; }
-    public Long getVentaId() { return ventaId; }
-    public void setVentaId(Long ventaId) { this.ventaId = ventaId; }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public Long getPedidoId() { return pedidoId; }
+    public void setPedidoId(Long pedidoId) { this.pedidoId = pedidoId; }
     public Integer getProductoId() { return productoId; }
     public void setProductoId(Integer productoId) { this.productoId = productoId; }
     public Integer getCantidad() { return cantidad; }
@@ -25,4 +25,3 @@ public class DetalleDto {
     public BigDecimal getSubtotal() { return subtotal; }
     public void setSubtotal(BigDecimal subtotal) { this.subtotal = subtotal; }
 }
-

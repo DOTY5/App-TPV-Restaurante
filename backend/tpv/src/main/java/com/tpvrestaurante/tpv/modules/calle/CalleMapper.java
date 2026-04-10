@@ -12,6 +12,7 @@ public class CalleMapper {
         dto.setNombre(entity.getNombre());
         return dto;
     }
+
     public CalleEntity toEntity(CalleDto dto) {
         if (dto == null) return null;
         CalleEntity entity = new CalleEntity();

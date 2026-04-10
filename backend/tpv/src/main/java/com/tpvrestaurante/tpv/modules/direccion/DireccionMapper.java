@@ -8,11 +8,11 @@ public class DireccionMapper {
         if (entity == null) return null;
         DireccionDto dto = new DireccionDto();
         dto.setId(entity.getId());
+        if (entity.getCalle() != null) dto.setCalleId(entity.getCalle().getId());
         dto.setNombreLugar(entity.getNombreLugar());
         dto.setNumero(entity.getNumero());
         dto.setPisoPuerta(entity.getPisoPuerta());
         dto.setCodigoPostal(entity.getCodigoPostal());
-        if (entity.getCalle() != null) dto.setCalleId(entity.getCalle().getId());
         return dto;
     }
 

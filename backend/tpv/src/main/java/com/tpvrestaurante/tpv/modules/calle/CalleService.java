@@ -1,33 +1,37 @@
 package com.tpvrestaurante.tpv.modules.calle;
 
+import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.springframework.stereotype.Service;
-
 @Service
 public class CalleService {
-    private final CalleRepository calleRepo;
-    private final CalleMapper calleMapper;
+    private final CalleRepository repository;
+    private final CalleMapper mapper;
 
-    public CalleService(CalleRepository cr, CalleMapper cm) {
-        this.calleRepo = cr;
-        this.calleMapper = cm;
-    }
-
-    public CalleDto findById(Integer id) {
-        return calleRepo.findById(id)
-            .map(calleMapper::toDto)
-            .orElseThrow(() -> new RuntimeException("Calle no encontrada"));
+    public CalleService(CalleRepository repository, CalleMapper mapper) {
+        this.repository = repository;
+        this.mapper = mapper;
     }
 
     public List<CalleDto> findAll() {
-        return calleRepo.findAll().stream()
-            .map(calleMapper::toDto)
-            .collect(Collectors.toList());
+        return repository.findAll().stream()
+                .map(mapper::toDto)
+                .collect(Collectors.toList());
+    }
+
+    public CalleDto findById(Integer id) {
+        return repository.findById(id)
+                .map(mapper::toDto)
+                .orElseThrow(() -> new RuntimeException("Calle no encontrada"));
     }
 
     public CalleDto save(CalleDto dto) {
-        return calleMapper.toDto(calleRepo.save(calleMapper.toEntity(dto)));
+        CalleEntity entity = mapper.toEntity(dto);
+        return mapper.toDto(repository.save(entity));
+    }
+
+    public void delete(Integer id) {
+        repository.deleteById(id);
     }
 }

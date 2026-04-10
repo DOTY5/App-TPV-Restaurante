@@ -1,0 +1,29 @@
+package com.tpvrestaurante.tpv.modules.domicilio.cache;
+
+import com.tpvrestaurante.tpv.modules.direccion.DireccionEntity;
+import org.springframework.stereotype.Component;
+
+@Component
+public class DomicilioCacheMapper {
+    public DomicilioCacheDto toDto(DomicilioCacheEntity entity) {
+        if (entity == null) return null;
+        DomicilioCacheDto dto = new DomicilioCacheDto();
+        dto.setTelefono(entity.getTelefono());
+        if (entity.getDireccion() != null) dto.setDireccionId(entity.getDireccion().getId());
+        dto.setHoraDeseada(entity.getHoraDeseada());
+        dto.setDetalles(entity.getDetalles());
+        return dto;
+    }
+
+    public DomicilioCacheEntity toEntity(DomicilioCacheDto dto) {
+        if (dto == null) return null;
+        DomicilioCacheEntity entity = new DomicilioCacheEntity();
+        entity.setTelefono(dto.getTelefono());
+        DireccionEntity dir = new DireccionEntity();
+        dir.setId(dto.getDireccionId());
+        entity.setDireccion(dir);
+        entity.setHoraDeseada(dto.getHoraDeseada());
+        entity.setDetalles(dto.getDetalles());
+        return entity;
+    }
+}

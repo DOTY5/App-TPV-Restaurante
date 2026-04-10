@@ -1,25 +1,25 @@
 package com.tpvrestaurante.tpv.modules.producto;
 
+import com.tpvrestaurante.tpv.modules.categoria.CategoriaEntity;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
-
-import com.tpvrestaurante.tpv.modules.categoria.CategoriaEntity;
 
 @Entity
 @Table(name = "producto")
 public class ProductoEntity {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "nombre")
+    @Column(nullable = false, length = 45)
     private String nombre;
 
-    @Column(name = "precio")
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal precio;
-    
+
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "categoria_id")
+    @JoinColumn(name = "categoria_id", nullable = false)
     private CategoriaEntity categoria;
 
     public ProductoEntity() {}

@@ -15,7 +15,7 @@ public class TransaccionService {
         this.transaccionMapper = tm;
     }
 
-    public TransaccionDto findById(Integer id) {
+    public TransaccionDto findById(Long id) {
         return transaccionRepo.findById(id)
             .map(transaccionMapper::toDto)
             .orElseThrow(() -> new RuntimeException("Transacción no encontrada"));
@@ -29,5 +29,9 @@ public class TransaccionService {
 
     public TransaccionDto save(TransaccionDto dto) {
         return transaccionMapper.toDto(transaccionRepo.save(transaccionMapper.toEntity(dto)));
+    }
+
+    public void delete(Long id) {
+        transaccionRepo.deleteById(id);
     }
 }

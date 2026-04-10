@@ -27,4 +27,9 @@ public class DireccionController {
     public DireccionDto save(@RequestBody DireccionDto dto) {
         return direccionService.save(dto);
     }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Integer id) {
+        direccionService.delete(id);
+    }
 }

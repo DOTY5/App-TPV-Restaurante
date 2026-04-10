@@ -6,25 +6,29 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/productos")
 public class ProductoController {
+    private final ProductoService service;
 
-    private final ProductoService productoService;
-
-    public ProductoController(ProductoService ps) {
-        this.productoService = ps;
-    }
-
-    @GetMapping("/{id}")
-    public ProductoDto getById(@PathVariable Integer id) {
-        return productoService.findById(id);
+    public ProductoController(ProductoService s) {
+        this.service = s;
     }
 
     @GetMapping
     public List<ProductoDto> getAll() {
-        return productoService.findAll();
+        return service.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public ProductoDto getById(@PathVariable Integer id) {
+        return service.findById(id);
     }
 
     @PostMapping
-    public ProductoDto save(@RequestBody ProductoDto dto) {
-        return productoService.save(dto);
+    public ProductoDto create(@RequestBody ProductoDto dto) {
+        return service.save(dto);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Integer id) {
+        service.delete(id);
     }
 }
