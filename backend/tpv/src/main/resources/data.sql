@@ -1,30 +1,46 @@
--- 1. Categorías y Calles
-INSERT INTO categoria (nombre) VALUES ('Electrónica'), ('Alimentos');
-INSERT INTO calle (via_tipo, nombre) VALUES ('Calle', 'Mayor'), ('Avenida', 'Libertad');
+-- 1. Maestros Básicos
+INSERT INTO calle (via_tipo, nombre) VALUES ('Calle', 'Mayor'), ('Avenida', 'Constitución'), ('Plaza', 'España');
+INSERT INTO categoria (nombre) VALUES ('Bebidas'), ('Entrantes'), ('Platos Principales'), ('Postres');
+INSERT INTO empresa (nombre, nif, direccion, telefono, email, iva_porcentaje) 
+VALUES ('Mi TPV Restaurante SL', 'B12345678', 'Calle Mayor 1, Madrid', '910000000', 'info@mitpv.com', 10.00);
 
--- 2. Productos
-INSERT INTO producto (nombre, precio, categoria_id) VALUES ('Mouse Gamer', 22.00, 1);
-INSERT INTO producto (nombre, precio, categoria_id) VALUES ('Monitor 4K', 330.00, 1);
-INSERT INTO producto (nombre, precio, categoria_id) VALUES ('Pan Artesanal', 1.10, 2);
+-- 2. Usuarios (Contraseña '1234' como ejemplo)
+INSERT INTO usuario (nombre, usuario, contrasena, rol) VALUES 
+('Juan Admin', 'admin', 'hash_1234', 'ADMIN'),
+('Ana Camarera', 'ana', 'hash_1234', 'CAMARERO'),
+('Carlos Repartidor', 'carlos', 'hash_1234', 'REPARTIDOR');
 
 -- 3. Clientes y Direcciones
-INSERT INTO cliente (nombre, telefono, factura) VALUES ('Juan Pérez', '600123456', 'FACT-001');
-INSERT INTO direccion (calle_id, nombre_lugar, numero) VALUES (1, 'Casa Juan', '10A');
-INSERT INTO cliente_direccion (cliente_id, direccion_id) VALUES (1, 1);
+INSERT INTO cliente (nombre_fiscal, nif, direccion_fiscal, telefono, email) 
+VALUES ('Empresa Cliente S.A.', 'A87654321', 'Av. Libertad 5', '600111222', 'cliente@empresa.com');
 
--- 4. Venta (Probando cálculos automáticos)
--- El monto_total es 352.00. 
--- H2 calculará solo el monto_subtotal (320.00) y monto_impuesto (32.00)
-INSERT INTO venta (cliente_id, numero_ticket, monto_total) VALUES (1, 'TICKET-0001', 352.00);
+INSERT INTO direccion (calle_id, nombre_lugar, numero, piso_puerta, codigo_postal) 
+VALUES (1, 'Edificio Centro', '10', '2B', '28001'), (2, 'Casa Unifamiliar', '45', NULL, '28002');
 
--- 5. Detalle de Venta
--- Insertamos 1 Monitor (330.00) y 1 Mouse (22.00)
--- H2 calculará automáticamente la columna 'subtotal'
-INSERT INTO venta_detalle (venta_id, producto_id, cantidad, precio_unitario) VALUES (1, 2, 1, 330.00);
-INSERT INTO venta_detalle (venta_id, producto_id, cantidad, precio_unitario) VALUES (1, 1, 1, 22.00);
+-- 4. Productos
+INSERT INTO producto (nombre, precio, categoria_id) VALUES 
+('Coca-Cola', 2.50, 1), 
+('Bravas', 6.00, 2), 
+('Hamburguesa Pro', 12.50, 3), 
+('Tarta Queso', 5.50, 4);
 
--- 6. Transacción (Pago Mixto)
--- Pagamos 52.00 en efectivo y 300.00 con tarjeta.
--- H2 calculará automáticamente monto_total_pagado = 352.00
+-- 5. Cachés (Pedidos en curso)
+INSERT INTO comer_cache (mesa, n_personas) VALUES (1, 4), (5, 2);
+INSERT INTO domicilio_cache (telefono, direccion_id, detalles) VALUES ('666555444', 1, 'Llamar al timbre que no funciona');
+INSERT INTO recoger_cache (n_ticket, nombre) VALUES (101, 'Laura G.');
+
+-- 6. Pedido y Detalles (Simulación de un pedido finalizado)
+INSERT INTO pedido (usuario_id, tipo_servicio, referencia_id) VALUES (2, 'MESA', 'Mesa-1');
+
+INSERT INTO pedido_detalle (pedido_id, producto_id, cantidad, precio_unitario) VALUES 
+(1, 1, 2, 2.50), -- 2 Cocas
+(1, 3, 1, 12.50); -- 1 Hamburguesa
+
+-- 7. Venta y Transacción (Cierre de caja)
+-- Nota: monto_subtotal y monto_impuesto se calculan solos por ser columnas AS en H2
+INSERT INTO venta (pedido_id, cliente_id, numero_ticket, monto_total) 
+VALUES (1, 1, 'T-2024-0001', 17.50);
+
+-- El monto_total_pagado se calcula solo
 INSERT INTO transaccion (venta_id, pago_efectivo, pago_tarjeta, referencia) 
-VALUES (1, 52.00, 300.00, 'REF-PAY-01');
+VALUES (1, 20.00, 0.00, 'Pago en efectivo');
