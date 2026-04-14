@@ -5,6 +5,8 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
+import com.tpvrestaurante.tpv.modules.venta.historial.VentaHistorialDto;
+
 @Service
 public class VentaService {
     private final VentaRepository ventaRepo;

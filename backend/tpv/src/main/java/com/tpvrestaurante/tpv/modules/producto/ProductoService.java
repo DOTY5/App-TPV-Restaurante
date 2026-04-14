@@ -5,34 +5,40 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
+import com.tpvrestaurante.tpv.modules.producto.join.ProductoCategoriaDTO;
+
 @Service
 public class ProductoService {
-    private final ProductoRepository productoRepo;
-    private final ProductoMapper productoMapper;
+    private final ProductoRepository repo;
+    private final ProductoMapper mapper;
 
     public ProductoService(ProductoRepository pr, ProductoMapper pm) {
-        this.productoRepo = pr;
-        this.productoMapper = pm;
+        this.repo = pr;
+        this.mapper = pm;
     }
 
     public ProductoDto findById(Integer id) {
-        return productoRepo.findById(id)
-            .map(productoMapper::toDto)
+        return repo.findById(id)
+            .map(mapper::toDto)
             .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
     }
 
     public List<ProductoDto> findAll() {
-        return productoRepo.findAll().stream()
-            .map(productoMapper::toDto)
+        return repo.findAll().stream()
+            .map(mapper::toDto)
             .collect(Collectors.toList());
     }
 
+    public List<ProductoCategoriaDTO> getList() {
+        return repo.findLista();
+    }
+
     public ProductoDto save(ProductoDto dto) {
-        return productoMapper.toDto(productoRepo.save(productoMapper.toEntity(dto)));
+        return mapper.toDto(repo.save(mapper.toEntity(dto)));
     }
 
     public void delete(Integer id) {
-        productoRepo.deleteById(id);
+        repo.deleteById(id);
     }
 }
 

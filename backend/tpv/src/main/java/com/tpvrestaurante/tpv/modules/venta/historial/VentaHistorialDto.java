@@ -1,4 +1,4 @@
-package com.tpvrestaurante.tpv.modules.venta;
+package com.tpvrestaurante.tpv.modules.venta.historial;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

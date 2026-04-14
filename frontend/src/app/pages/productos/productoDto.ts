@@ -3,4 +3,5 @@ export interface ProductoDto {
   nombre?: string;
   precio?: number;
   categoriaId?: number;
+  nombreCategoria?: string;
 }

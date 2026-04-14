@@ -1,6 +1,9 @@
 package com.tpvrestaurante.tpv.modules.venta;
 
 import org.springframework.web.bind.annotation.*;
+
+import com.tpvrestaurante.tpv.modules.venta.historial.VentaHistorialDto;
+
 import java.util.List;
 
 @RestController

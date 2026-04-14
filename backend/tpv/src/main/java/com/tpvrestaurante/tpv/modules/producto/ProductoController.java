@@ -1,6 +1,9 @@
 package com.tpvrestaurante.tpv.modules.producto;
 
 import org.springframework.web.bind.annotation.*;
+
+import com.tpvrestaurante.tpv.modules.producto.join.ProductoCategoriaDTO;
+
 import java.util.List;
 
 @RestController
@@ -16,6 +19,12 @@ public class ProductoController {
     public List<ProductoDto> getAll() {
         return service.findAll();
     }
+
+    @GetMapping("/lista")
+    public List<ProductoCategoriaDTO> getCatalogo() {
+        return service.getList();
+    }
+
 
     @GetMapping("/{id}")
     public ProductoDto getById(@PathVariable Integer id) {
