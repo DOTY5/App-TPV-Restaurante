@@ -1,0 +1,16 @@
+package com.tpvrestaurante.tpv.modules.venta;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public interface VentaHistorialDto {
+    Long getId();
+    String getNumeroTicket();
+    BigDecimal getMontoTotal();
+    LocalDateTime getFechaEmision();
+    String getReferenciaId();
+    BigDecimal getPagoEfectivo();
+    BigDecimal getPagoTarjeta();
+    BigDecimal getPagoOtro();
+    BigDecimal getMontoTotalPagado();
+}

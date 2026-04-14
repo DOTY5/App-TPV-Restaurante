@@ -1,25 +1,39 @@
-<div class="container">
-  <h2>Historial de Ventas</h2>
+<div class="container d-flex flex-column align-items-center mt-4">
+  <h2 class="mb-4">Historial de Ventas</h2>
 
-  <div class="table-container">
-    <div class="header-row">
-      <span>ID</span>
-      <span>Fecha</span>
-      <span>Total</span>
-      <span>Acciones</span>
+  <!-- Contenedor principal con sombra y bordes de Bootstrap -->
+  <div class="card w-100 shadow-sm overflow-hidden" style="max-width: 100%">
+    <!-- Encabezado Fijo (Sin Scroll) -->
+    <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-3">
+      <div class="col-1">ID</div>
+      <div class="col-2">ID Referencia</div>
+      <div class="col-2">Fecha</div>
+      <div class="col-1">Efectivo</div>
+      <div class="col-1">Tarjeta</div>
+      <div class="col-1">Otro</div>
+      <div class="col-2">Total pagado</div>
+      <div class="col-2">Total</div>
     </div>
 
+    <!-- Viewport del Virtual Scroll -->
     <cdk-virtual-scroll-viewport itemSize="50" class="viewport">
-      <div *cdkVirtualFor="let venta of listaVentas" class="data-row">
-        <span>{{ venta.numeroTicket || venta.id }}</span>
-        <span>{{ venta.fechaEmision | date: 'short' }}</span>
-        <span class="price">{{ venta.montoTotal | currency: 'EUR' }}</span>
-        <span>
-          <button class="btn-detail">Ver Detalle</button>
-        </span>
+      <div
+        *cdkVirtualFor="let venta of listaVentas"
+        class="row g-0 data-row border-bottom text-center align-items-center px-3"
+      >
+        <div class="col-1 text-truncate">{{ venta.id }}</div>
+        <div class="col-2">{{ venta.referenciaId }}</div>
+        <div class="col-2 small">{{ venta.fechaEmision | date: 'dd/MM/yyyy - HH:mm:ss a' }}</div>
+        <div class="col-1">{{ venta.pagoEfectivo | number: '1.2-2' }}</div>
+        <div class="col-1">{{ venta.pagoTarjeta | number: '1.2-2' }}</div>
+        <div class="col-1">{{ venta.pagoOtro | number: '1.2-2' }}</div>
+        <div class="col-2">{{ venta.montoTotalPagado | currency: 'EUR' }}</div>
+        <div class="col-2 fw-bold text-dark">{{ venta.montoTotal | currency: 'EUR' }}</div>
       </div>
     </cdk-virtual-scroll-viewport>
   </div>
 
-  <app-boton-atras></app-boton-atras>
+  <div class="mt-4">
+    <app-boton-atras></app-boton-atras>
+  </div>
 </div>

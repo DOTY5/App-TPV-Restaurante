@@ -12,6 +12,10 @@ export class VentaService {
     return this.api.get<VentaDto[]>('ventas');
   }
 
+  findHistorial() {
+    return this.api.get<VentaDto[]>('ventas/historial');
+  }
+
   create(venta: VentaDto) {
     return this.api.post<VentaDto>('ventas', venta);
   }

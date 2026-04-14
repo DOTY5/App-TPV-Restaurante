@@ -20,7 +20,7 @@ export class Ventas implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.service.findAll().subscribe({
+    this.service.findHistorial().subscribe({
       next: (data) => {
         this.listaVentas = data;
         this.cdr.detectChanges(); // 3. ¡Obliga a Angular a pintar!

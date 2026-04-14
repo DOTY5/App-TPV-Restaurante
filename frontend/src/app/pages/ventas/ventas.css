@@ -1,78 +1,25 @@
-.container {
-  padding: 20px;
-  font-family: sans-serif;
-}
-
-.table-container {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-table {
+/* Altura del área de scroll */
+.viewport {
+  height: 700px;
   width: 100%;
-  border-collapse: collapse;
   background: white;
+  overflow-x: hidden; /* Evita scroll horizontal innecesario */
 }
 
-th,
-td {
-  padding: 15px;
-  text-align: left;
-  border-bottom: 1px solid #eee;
+/* Altura de fila obligatoria para coincidir con itemSize="50" */
+.data-row {
+  height: 50px;
+  transition: background-color 0.2s;
 }
 
-th {
-  background-color: #f8f9fa;
-  color: #333;
-  font-weight: bold;
-}
-
-tr:hover {
-  background-color: #f1f1f1;
-}
-
-.price {
-  font-weight: bold;
-  color: #2c3e50;
-}
-
-.badge {
-  padding: 5px 10px;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  background: #ffc107;
-}
-
-.badge.success {
-  background: #28a745;
-  color: white;
-}
-
-.btn-detail {
-  border: none;
-  background: #007bff;
-  color: white;
-  padding: 8px 12px;
-  border-radius: 4px;
+/* Efecto hover */
+.data-row:hover {
+  background-color: #f8f9fa !important;
   cursor: pointer;
 }
 
-.viewport {
-  height: 500px; /* Altura obligatoria para que el scroll funcione */
-  width: 100%;
-}
-
-.header-row,
-.data-row {
-  display: grid;
-  grid-template-columns: 1fr 2fr 1fr 1fr; /* Ajusta las columnas según necesites */
-  align-items: center;
-  height: 50px; /* Coincide con itemSize */
-  border-bottom: 1px solid #eee;
-}
-
-.header-row {
+/* Estilo de precio que ya tenías */
+.price {
   font-weight: bold;
-  background: #f8f9fa;
+  color: #2c3e50;
 }

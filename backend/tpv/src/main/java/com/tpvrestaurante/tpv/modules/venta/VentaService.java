@@ -21,6 +21,10 @@ public class VentaService {
             .orElseThrow(() -> new RuntimeException("Venta no encontrada"));
     }
 
+    public List<VentaHistorialDto> getHistorial() {
+        return ventaRepo.findHistorialCompleto();
+    }
+
     public List<VentaDto> findAll() {
         return ventaRepo.findAll().stream()
             .map(ventaMapper::toDto)

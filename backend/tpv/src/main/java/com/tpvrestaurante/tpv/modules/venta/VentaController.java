@@ -12,15 +12,20 @@ public class VentaController {
     public VentaController(VentaService vs) {
         this.ventaService = vs;
     }
-
-    @GetMapping("/{id}")
-    public VentaDto getById(@PathVariable Long id) {
-        return ventaService.findById(id);
+    
+    @GetMapping("/historial")
+    public List<VentaHistorialDto> getHistorial() {
+        return ventaService.getHistorial();
     }
 
     @GetMapping
     public List<VentaDto> getAll() {
         return ventaService.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public VentaDto getById(@PathVariable Long id) {
+        return ventaService.findById(id);
     }
 
     @PostMapping

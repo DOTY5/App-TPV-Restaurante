@@ -29,18 +29,43 @@ INSERT INTO comer_cache (mesa, n_personas) VALUES (1, 4), (5, 2);
 INSERT INTO domicilio_cache (telefono, direccion_id, detalles) VALUES ('666555444', 1, 'Llamar al timbre que no funciona');
 INSERT INTO recoger_cache (n_ticket, nombre) VALUES (101, 'Laura G.');
 
--- 6. Pedido y Detalles (Simulación de un pedido finalizado)
-INSERT INTO pedido (usuario_id, tipo_servicio, referencia_id) VALUES (2, 'MESA', 'Mesa-1');
+-- 1. Pedidos (Creamos 10)
+INSERT INTO pedido (usuario_id, tipo_servicio, referencia_id) VALUES 
+(1, 'MESA', 'Mesa-2'), (1, 'MESA', 'Mesa-5'), (1, 'DOMICILIO', '600111222'), 
+(1, 'RECOGER', 'Ticket-102'), (1, 'MESA', 'Mesa-10'), (1, 'DOMICILIO', '666555444'),
+(1, 'RECOGER', 'Ticket-103'), (1, 'MESA', 'Mesa-3'), (1, 'MESA', 'Mesa-8'),
+(1, 'DOMICILIO', '699888777');
 
+-- 2. Ventas (Omitimos monto_subtotal y monto_impuesto, H2 los genera)
+INSERT INTO venta (pedido_id, cliente_id, numero_ticket, monto_total, fecha_emision) VALUES 
+(1, 1, 'T-002', 45.00, CURRENT_TIMESTAMP),
+(2, NULL, 'T-003', 12.50, CURRENT_TIMESTAMP),
+(3, NULL, 'T-004', 32.80, CURRENT_TIMESTAMP),
+(4, NULL, 'T-005', 15.00, CURRENT_TIMESTAMP),
+(5, 1, 'T-006', 60.50, CURRENT_TIMESTAMP),
+(6, NULL, 'T-007', 22.00, CURRENT_TIMESTAMP),
+(7, NULL, 'T-008', 8.50, CURRENT_TIMESTAMP),
+(8, 1, 'T-009', 110.20, CURRENT_TIMESTAMP),
+(9, NULL, 'T-010', 25.00, CURRENT_TIMESTAMP),
+(10, NULL, 'T-011', 18.90, CURRENT_TIMESTAMP);
+
+-- 3. Detalles de Pedido (Omitimos columna 'subtotal', H2 la genera)
 INSERT INTO pedido_detalle (pedido_id, producto_id, cantidad, precio_unitario) VALUES 
-(1, 1, 2, 2.50), -- 2 Cocas
-(1, 3, 1, 12.50); -- 1 Hamburguesa
+(1, 1, 2, 2.50), (1, 3, 3, 13.33),
+(2, 3, 1, 12.50),
+(3, 3, 2, 12.50), (3, 1, 3, 2.60),
+(4, 4, 2, 7.50),
+(5, 3, 4, 12.50), (5, 2, 1, 10.50);
 
--- 7. Venta y Transacción (Cierre de caja)
--- Nota: monto_subtotal y monto_impuesto se calculan solos por ser columnas AS en H2
-INSERT INTO venta (pedido_id, cliente_id, numero_ticket, monto_total) 
-VALUES (1, 1, 'T-2024-0001', 17.50);
-
--- El monto_total_pagado se calcula solo
-INSERT INTO transaccion (venta_id, pago_efectivo, pago_tarjeta, referencia) 
-VALUES (1, 20.00, 0.00, 'Pago en efectivo');
+-- 4. Transacciones (Omitimos monto_total_pagado, H2 la genera)
+INSERT INTO transaccion (venta_id, pago_efectivo, pago_tarjeta, pago_otro, referencia) VALUES 
+(1, 45.00, 0.00, 0.00, 'Efectivo'),
+(2, 0.00, 12.50, 0.00, 'Tarjeta'),
+(3, 32.80, 0.00, 0.00, 'Efectivo'),
+(4, 10.00, 5.00, 0.00, 'Mixto'),
+(5, 0.00, 60.50, 0.00, 'Tarjeta'),
+(6, 22.00, 0.00, 0.00, 'Efectivo'),
+(7, 8.50, 0.00, 0.00, 'Efectivo'),
+(8, 50.00, 60.20, 0.00, 'Dividido'),
+(9, 0.00, 25.00, 0.00, 'Datafono 1'),
+(10, 18.90, 0.00, 0.00, 'Caja');

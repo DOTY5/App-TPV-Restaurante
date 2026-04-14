@@ -6,4 +6,10 @@ export interface VentaDto {
   montoSubtotal?: number;
   montoImpuesto?: number;
   fechaEmision?: string;
+
+  referenciaId?: string;
+  pagoEfectivo?: number;
+  pagoTarjeta?: number;
+  pagoOtro?: number;
+  montoTotalPagado?: number;
 }
