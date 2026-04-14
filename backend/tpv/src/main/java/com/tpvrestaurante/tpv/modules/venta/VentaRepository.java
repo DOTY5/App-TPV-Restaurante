@@ -13,7 +13,7 @@ public interface VentaRepository extends JpaRepository<VentaEntity, Long> {
     @Query(value = """
         SELECT 
             v.id, v.numero_ticket, v.monto_total, v.fecha_emision,
-            p.referencia_id, 
+            p.referencia_id, p.tipo_servicio,
             t.pago_efectivo, t.pago_tarjeta, t.pago_otro, t.monto_total_pagado
         FROM venta v
         JOIN pedido p ON v.pedido_id = p.id
@@ -21,5 +21,6 @@ public interface VentaRepository extends JpaRepository<VentaEntity, Long> {
         ORDER BY v.fecha_emision DESC
         """, nativeQuery = true)
     List<VentaHistorialDto> findHistorialCompleto();
+
 }
 

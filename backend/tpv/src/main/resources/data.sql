@@ -31,10 +31,10 @@ MERGE INTO recoger_cache (n_ticket, nombre) VALUES (101, 'Laura G.');
 
 -- 1. Pedidos (Creamos 10)
 MERGE INTO pedido (usuario_id, tipo_servicio, referencia_id) VALUES 
-(1, 'MESA', 'Mesa-2'), (1, 'MESA', 'Mesa-5'), (1, 'DOMICILIO', '600111222'), 
-(1, 'RECOGER', 'Ticket-102'), (1, 'MESA', 'Mesa-10'), (1, 'DOMICILIO', '666555444'),
-(1, 'RECOGER', 'Ticket-103'), (1, 'MESA', 'Mesa-3'), (1, 'MESA', 'Mesa-8'),
-(1, 'DOMICILIO', '699888777');
+(1, 'MESA', '12'), (1, 'MESA', '5'), (1, 'DOMICILIO', '600111222'), 
+(null, 'RECOGER', '102'), (1, 'MESA', '10'), (null, 'DOMICILIO', '666555444'),
+(1, 'RECOGER', '103'), (1, 'MESA', '3'), (1, 'MESA', '8'),
+(null, 'DOMICILIO', '699888777');
 
 -- 2. Ventas (Omitimos monto_subtotal y monto_impuesto, H2 los genera)
 MERGE INTO venta (pedido_id, cliente_id, numero_ticket, monto_total) VALUES 

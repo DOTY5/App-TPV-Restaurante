@@ -22,7 +22,7 @@
         class="row g-0 data-row border-bottom text-center align-items-center px-3"
       >
         <div class="col-1 text-truncate">{{ venta.id }}</div>
-        <div class="col-2">{{ venta.referenciaId }}</div>
+        <div class="col-2">{{ getEtiqueta(venta) }}</div>
         <div class="col-2 small">{{ venta.fechaEmision | date: 'dd/MM/yyyy - HH:mm:ss a' }}</div>
         <div class="col-1">{{ venta.pagoEfectivo | number: '1.2-2' }}</div>
         <div class="col-1">{{ venta.pagoTarjeta | number: '1.2-2' }}</div>

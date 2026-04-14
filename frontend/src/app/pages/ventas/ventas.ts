@@ -30,4 +30,11 @@ export class Ventas implements OnInit {
       },
     });
   }
+
+  getEtiqueta(venta: any): string {
+    if (venta.tipoServicio === 'DOMICILIO') {
+      return venta.referenciaId;
+    }
+    return `${venta.tipoServicio} - ${venta.referenciaId}`;
+  }
 }

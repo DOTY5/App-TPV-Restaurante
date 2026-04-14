@@ -4,6 +4,8 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.concurrent.Worker;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
@@ -25,6 +27,30 @@ public class JavaFXApplication extends Application {
         WebView webView = new WebView();
         WebEngine engine = webView.getEngine();
 
+        webView.setFocusTraversable(true);
+
+        webView.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            String tecla = "";
+    
+            if (event.getCode() == KeyCode.BACK_SPACE) {
+                tecla = "Backspace";
+                event.consume();
+            } else if (event.getCode() == KeyCode.ESCAPE) {
+                tecla = "Escape";
+                event.consume();
+            } else if (event.getCode() == KeyCode.ENTER) {
+                tecla = "Enter";
+                event.consume();
+            } else if (event.getCode().isDigitKey()) {
+                tecla = event.getText();
+            }
+
+            if (!tecla.isEmpty()) {
+                String script = String.format("window.dispatchEvent(new KeyboardEvent('keydown', {key: '%s', bubbles: true}));", tecla);
+                engine.executeScript(script);
+            }
+        });
+
         engine.getLoadWorker().stateProperty().addListener((obs, oldState, newState) -> {
             if (newState == Worker.State.SUCCEEDED) {
                 engine.executeScript("window.SERVER_PORT = '" + port + "';");
@@ -35,6 +61,8 @@ public class JavaFXApplication extends Application {
         primaryStage.setScene(new Scene(webView, 1024, 768));
         primaryStage.setTitle("Sistema TPV - Puerto: " + port);
         primaryStage.show();
+
+        Platform.runLater(() -> webView.requestFocus());
     }
 
     @Override

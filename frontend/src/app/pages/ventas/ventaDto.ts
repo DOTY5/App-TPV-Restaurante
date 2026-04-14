@@ -8,6 +8,7 @@ export interface VentaDto {
   fechaEmision?: string;
 
   referenciaId?: string;
+  tipoServicio?: string;
   pagoEfectivo?: number;
   pagoTarjeta?: number;
   pagoOtro?: number;

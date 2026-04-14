@@ -6,9 +6,10 @@ import java.time.LocalDateTime;
 public interface VentaHistorialDto {
     Long getId();
     String getNumeroTicket();
+    String getReferenciaId();
+    String getTipoServicio();
     BigDecimal getMontoTotal();
     LocalDateTime getFechaEmision();
-    String getReferenciaId();
     BigDecimal getPagoEfectivo();
     BigDecimal getPagoTarjeta();
     BigDecimal getPagoOtro();

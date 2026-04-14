@@ -1,6 +1,16 @@
 .btn-fijo {
-  width: 200px; /* Ancho fijo para todos */
-  display: inline-block; /* Asegura que respete el ancho al ser un enlace */
-  text-align: center; /* Centra el texto */
-  margin: 5px; /* Opcional: espacio entre botones */
+  height: 80px; /* Altura idéntica para todas */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 8px; /* Bordes estándar */
+  font-size: 1.2rem;
+  width: 100%;
+}
+
+/* Para que el botón de Caja no se estire de más y mantenga los 150px */
+.col-4.d-flex.align-items-center {
+  justify-content: center;
 }

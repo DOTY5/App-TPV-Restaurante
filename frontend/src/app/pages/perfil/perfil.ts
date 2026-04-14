@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { BotonAtras } from '../../components/boton-atras/boton-atras';
 
 @Component({
   selector: 'app-perfil',
-  imports: [],
+  imports: [BotonAtras],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
 })

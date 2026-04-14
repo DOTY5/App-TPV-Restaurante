@@ -1,13 +1,28 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Frontend</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-</head>
-<body>
-  <app-root></app-root>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Frontend</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  </head>
+  <body>
+    <app-root></app-root>
+    <script>
+      // Forzar foco inicial
+      window.onload = () => {
+        window.focus();
+        document.body.focus();
+      };
+
+      // Re-enfocar si el usuario hace clic o cambia algo
+      document.addEventListener('click', () => window.focus());
+
+      // Enlace de emergencia: si JavaFX manda la tecla, la inyectamos
+      window.handleJavaKey = (k) => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: k }));
+      };
+    </script>
+  </body>
 </html>

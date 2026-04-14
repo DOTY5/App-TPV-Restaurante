@@ -10,13 +10,32 @@ import { Router, RouterLink } from '@angular/router';
 export class Inicio {
   constructor(private router: Router) {}
 
-  @HostListener('window:keydown.escape', ['$event'])
-  handleKeyDown(event: Event) {
-    const keyEvent = event as KeyboardEvent;
+  @HostListener('window:keydown', ['$event'])
+  handleKeyDown(event: KeyboardEvent) {
+    if (event.target instanceof HTMLInputElement) return;
 
-    keyEvent.stopPropagation();
-    keyEvent.preventDefault();
-
-    this.router.navigate(['/caja']);
+    switch (event.key) {
+      case 'Escape':
+        this.router.navigate(['/caja']);
+        break;
+      case '1':
+        this.router.navigate(['/ventas']);
+        break;
+      case '2':
+        this.router.navigate(['/productos']);
+        break;
+      case '3':
+        this.router.navigate(['/categorias']);
+        break;
+      case '4':
+        this.router.navigate(['/perfil']);
+        break;
+      case '5':
+        this.router.navigate(['/clientes']);
+        break;
+      case '6':
+        this.router.navigate(['/calles']);
+        break;
+    }
   }
 }

@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { BotonAtras } from '../../components/boton-atras/boton-atras';
 
 @Component({
   selector: 'app-categorias',
-  imports: [],
+  imports: [BotonAtras],
   templateUrl: './categorias.html',
   styleUrl: './categorias.css',
 })
