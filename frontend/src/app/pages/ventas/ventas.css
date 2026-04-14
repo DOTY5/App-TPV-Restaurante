@@ -57,3 +57,22 @@ tr:hover {
   border-radius: 4px;
   cursor: pointer;
 }
+
+.viewport {
+  height: 500px; /* Altura obligatoria para que el scroll funcione */
+  width: 100%;
+}
+
+.header-row,
+.data-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr; /* Ajusta las columnas según necesites */
+  align-items: center;
+  height: 50px; /* Coincide con itemSize */
+  border-bottom: 1px solid #eee;
+}
+
+.header-row {
+  font-weight: bold;
+  background: #f8f9fa;
+}

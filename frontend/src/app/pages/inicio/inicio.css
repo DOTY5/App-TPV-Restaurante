@@ -1,0 +1,6 @@
+.btn-fijo {
+  width: 200px; /* Ancho fijo para todos */
+  display: inline-block; /* Asegura que respete el ancho al ser un enlace */
+  text-align: center; /* Centra el texto */
+  margin: 5px; /* Opcional: espacio entre botones */
+}

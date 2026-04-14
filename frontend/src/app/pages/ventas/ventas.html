@@ -2,32 +2,24 @@
   <h2>Historial de Ventas</h2>
 
   <div class="table-container">
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Fecha</th>
-          <th>Total</th>
-          <th>Estado</th>
-          <th>Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let venta of listaVentas">
-          <!-- Usamos numeroTicket o ID -->
-          <td>{{ venta.numeroTicket || venta.id }}</td>
+    <div class="header-row">
+      <span>ID</span>
+      <span>Fecha</span>
+      <span>Total</span>
+      <span>Acciones</span>
+    </div>
 
-          <!-- Usamos fechaEmision (que es el nombre real en tu DTO) -->
-          <td>{{ venta.fechaEmision | date: 'short' }}</td>
-
-          <!-- Usamos montoTotal (nombre real en tu DTO) -->
-          <td class="price">{{ venta.montoTotal | currency: 'EUR' }}</td>
-
-          <td>
-            <button class="btn-detail">Ver Detalle</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <cdk-virtual-scroll-viewport itemSize="50" class="viewport">
+      <div *cdkVirtualFor="let venta of listaVentas" class="data-row">
+        <span>{{ venta.numeroTicket || venta.id }}</span>
+        <span>{{ venta.fechaEmision | date: 'short' }}</span>
+        <span class="price">{{ venta.montoTotal | currency: 'EUR' }}</span>
+        <span>
+          <button class="btn-detail">Ver Detalle</button>
+        </span>
+      </div>
+    </cdk-virtual-scroll-viewport>
   </div>
+
+  <app-boton-atras></app-boton-atras>
 </div>

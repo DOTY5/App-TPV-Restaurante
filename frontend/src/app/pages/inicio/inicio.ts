@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, HostListener } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-inicio',
@@ -7,4 +7,16 @@ import { RouterLink } from '@angular/router';
   templateUrl: './inicio.html',
   styleUrl: './inicio.css',
 })
-export class Inicio {}
+export class Inicio {
+  constructor(private router: Router) {}
+
+  @HostListener('window:keydown.escape', ['$event'])
+  handleKeyDown(event: Event) {
+    const keyEvent = event as KeyboardEvent;
+
+    keyEvent.stopPropagation();
+    keyEvent.preventDefault();
+
+    this.router.navigate(['/caja']);
+  }
+}

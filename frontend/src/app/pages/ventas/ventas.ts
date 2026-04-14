@@ -2,10 +2,12 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { VentaDto } from './ventaDto';
 import { VentaService } from './venta-service';
 import { CommonModule } from '@angular/common';
+import { ScrollingModule } from '@angular/cdk/scrolling';
+import { BotonAtras } from '../../components/boton-atras/boton-atras';
 
 @Component({
   selector: 'app-ventas',
-  imports: [CommonModule],
+  imports: [CommonModule, BotonAtras, ScrollingModule],
   templateUrl: './ventas.html',
   styleUrl: './ventas.css',
 })

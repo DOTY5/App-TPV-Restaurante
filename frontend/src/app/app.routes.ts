@@ -4,6 +4,10 @@ import { Productos } from './pages/productos/productos';
 import { Inicio } from './pages/inicio/inicio';
 import { Detalles } from './pages/detalles/detalles';
 import { Caja } from './pages/caja/caja';
+import { Perfil } from './pages/perfil/perfil';
+import { Clientes } from './pages/clientes/clientes';
+import { Categorias } from './pages/categorias/categorias';
+import { Calles } from './pages/calles/calles';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -11,4 +15,8 @@ export const routes: Routes = [
   { path: 'ventas', component: Ventas },
   { path: 'productos', component: Productos },
   { path: 'detalles/:id', component: Detalles },
+  { path: 'perfil', component: Perfil },
+  { path: 'clientes', component: Clientes },
+  { path: 'categorias', component: Categorias },
+  { path: 'calles', component: Calles },
 ];

@@ -1,21 +1,25 @@
 <div class="w-100 mb-3">
-  <input type="text" [value]="texto()" readonly class="form-control form-control-lg" />
+  <input #miInput type="text" [value]="texto()" readonly class="form-control form-control-lg" />
 </div>
 
-<div class="teclado-grid">
+<div class="teclado-grid usa-teclado-visual">
   @for (tecla of teclas; track tecla) {
     <button
       class="tecla-tpv"
       [class.tecla-borrar]="tecla === 'C'"
       [class.tecla-cobrar]="tecla === 'OK'"
-      (click)="gestionarPresion(tecla)"
+      (mousedown)="$event.preventDefault(); gestionarPresion(tecla)"
     >
       {{ tecla }}
     </button>
   }
 </div>
-<!-- Botón para cobrar -->
-<app-boton texto="COBRAR" color="btn-success" (click)="cobrar()"> </app-boton>
 
 <!-- Botón para cancelar -->
 <app-boton texto="CANCELAR" color="btn-danger" (click)="limpiar()"> </app-boton>
+
+<!-- Este input USARÁ el teclado visual y el filtrado numérico 
+<input type="text" class="form-control usa-teclado-visual" [value]="monto()" readonly>
+
+<input type="text" class="form-control" placeholder="Buscar cliente...">
+ Este input es NORMAL (para buscar un nombre, por ejemplo) -->
