@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../services/api-service';
 import { VentaDto } from './ventaDto';
 
@@ -6,7 +6,7 @@ import { VentaDto } from './ventaDto';
   providedIn: 'root',
 })
 export class VentaService {
-  constructor(private api: ApiService) {}
+  private api = inject(ApiService);
 
   findAll() {
     return this.api.get<VentaDto[]>('ventas');

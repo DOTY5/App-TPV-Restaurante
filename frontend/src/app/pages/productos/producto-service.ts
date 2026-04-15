@@ -2,7 +2,6 @@ import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../services/api-service';
 import { CategoriaDto } from '../categorias/categoriaDto';
 import { ProductoDto } from './productoDto';
-import { forkJoin, map, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -18,7 +17,15 @@ export class ProductoService {
     return this.api.get<ProductoDto[]>('productos');
   }
 
-  findLista(): Observable<any[]> {
-    return this.api.get<any[]>('productos/lista');
+  save(producto: ProductoDto) {
+    return this.api.post<ProductoDto>('productos', producto);
+  }
+
+  saveAll(productos: ProductoDto[]) {
+    return this.api.post<ProductoDto[]>('productos/saveall', productos);
+  }
+
+  delete(id: number) {
+    return this.api.delete<void>(`productos/${id}`);
   }
 }

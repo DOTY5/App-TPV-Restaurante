@@ -1,5 +1,6 @@
 import { Component, HostListener, OnDestroy, inject } from '@angular/core';
 import { Location } from '@angular/common';
+import { Dialog } from '@angular/cdk/dialog';
 
 @Component({
   selector: 'app-boton-atras',
@@ -9,14 +10,24 @@ import { Location } from '@angular/common';
 })
 export class BotonAtras implements OnDestroy {
   private location = inject(Location);
+  private dialog = inject(Dialog);
 
   @HostListener('window:keydown.escape', ['$event'])
   handleKeyDown(event: Event) {
-    const keyEvent = event as KeyboardEvent;
+    if (this.dialog.openDialogs.length > 0) return;
 
-    keyEvent.stopPropagation();
-    keyEvent.preventDefault();
+    const activo = document.activeElement;
+    const esInput =
+      activo instanceof HTMLInputElement ||
+      activo instanceof HTMLSelectElement ||
+      activo instanceof HTMLTextAreaElement;
 
+    if (esInput) {
+      (activo as HTMLElement).blur();
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
     this.goBack();
   }
 

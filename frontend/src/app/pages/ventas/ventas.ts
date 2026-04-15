@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { VentaDto } from './ventaDto';
 import { VentaService } from './venta-service';
 import { CommonModule } from '@angular/common';
@@ -12,29 +12,25 @@ import { BotonAtras } from '../../components/boton-atras/boton-atras';
   styleUrl: './ventas.css',
 })
 export class Ventas implements OnInit {
-  public listaVentas: VentaDto[] = [];
+  private service = inject(VentaService);
 
-  constructor(
-    private service: VentaService,
-    private cdr: ChangeDetectorRef,
-  ) {}
+  public listaVentas = signal<VentaDto[]>([]);
 
   ngOnInit(): void {
+    this.cargarHistorial();
+  }
+
+  cargarHistorial(): void {
     this.service.findHistorial().subscribe({
       next: (data) => {
-        this.listaVentas = data;
-        this.cdr.detectChanges(); // 3. ¡Obliga a Angular a pintar!
+        this.listaVentas.set(data);
       },
-      error: (err) => {
-        console.error('Error al cargar ventas', err);
-      },
+      error: (err) => console.error('Error:', err),
     });
   }
 
-  getEtiqueta(venta: any): string {
-    if (venta.tipoServicio === 'DOMICILIO') {
-      return venta.referenciaId;
-    }
-    return `${venta.tipoServicio} - ${venta.referenciaId}`;
+  getEtiqueta(venta: VentaDto): string {
+    if (venta.tipoServicio === 'DOMICILIO') return venta.referenciaId || '';
+    return `${venta.tipoServicio} ${venta.referenciaId}`;
   }
 }

@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 
 import com.tpvrestaurante.tpv.modules.producto.join.ProductoCategoriaDTO;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class ProductoService {
     private final ProductoRepository repo;
@@ -25,6 +27,17 @@ public class ProductoService {
 
     public List<ProductoDto> findAll() {
         return repo.findAll().stream()
+            .map(mapper::toDto)
+            .collect(Collectors.toList());
+    }
+
+    @Transactional
+    public List<ProductoDto> saveAll(List<ProductoDto> dtos) {
+        List<ProductoEntity> entidades = dtos.stream()
+            .map(mapper::toEntity)
+            .collect(Collectors.toList());
+
+        return repo.saveAll(entidades).stream()
             .map(mapper::toDto)
             .collect(Collectors.toList());
     }

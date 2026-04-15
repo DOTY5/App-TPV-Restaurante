@@ -1,0 +1,23 @@
+import { inject, Injectable } from '@angular/core';
+import { ApiService } from '../../services/api-service';
+import { Observable } from 'rxjs';
+import { CategoriaDto } from './categoriaDto';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class CategoriasService {
+  private api = inject(ApiService);
+
+  findAll(): Observable<CategoriaDto[]> {
+    return this.api.get<CategoriaDto[]>('categorias');
+  }
+
+  save(categoria: any): Observable<CategoriaDto> {
+    return this.api.post<CategoriaDto>('categorias', categoria);
+  }
+
+  delete(id: number): Observable<CategoriaDto> {
+    return this.api.post<CategoriaDto>(`categorias/delete/${id}`, {});
+  }
+}

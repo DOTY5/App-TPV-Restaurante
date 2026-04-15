@@ -1,19 +1,118 @@
-<div class="container-fluid p-3">
-  <div class="d-flex mb-4">
-    <h2 class="ms-3">Productos</h2>
-  </div>
-
-  <div class="row row-cols-2 row-cols-md-4 row-cols-xl-6 g-3">
-    <div class="col" *ngFor="let prod of listaProductos">
-      <button
-        class="btn btn-white shadow-sm w-100 h-100 border p-3"
-        (click)="agregarAlPedido(prod)"
-      >
-        <small class="d-block text-muted text-uppercase">{{ prod.nombreCategoria }}</small>
-        <div class="fw-bold my-2">{{ prod.nombre }}</div>
-        <span class="badge bg-primary">{{ prod.precio | currency: 'EUR' }}</span>
-      </button>
+<div class="container d-flex flex-column align-items-center mt-4">
+  <div class="d-flex justify-content-between w-100 mb-4 px-3">
+    <h2 class="mb-0 fw-bold">Catálogo de Productos</h2>
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary fw-bold" (click)="crearFilaVacia()">+ NUEVO PRODUCTO</button>
+      @if (tieneCambios()) {
+        <button
+          class="btn btn-warning fw-bold shadow-sm"
+          (click)="guardarTodo()"
+          [disabled]="estadoValidacion().invalido"
+        >
+          @if (estadoValidacion().errores.duplicados) {
+            ⚠️ ID DUPLICADO
+          } @else if (estadoValidacion().errores.nombres) {
+            ⚠️ NOMBRE VACÍO
+          } @else if (estadoValidacion().errores.precios) {
+            ⚠️ PRECIO INVÁLIDO
+          } @else if (estadoValidacion().errores.categorias) {
+            ⚠️ ELIJA CATEGORÍA
+          } @else {
+            💾 GUARDAR {{ cambios().size }} CAMBIO(S)
+          }
+        </button>
+      }
+      <button class="btn btn-success fw-bold" (click)="cargar()">🔄 Recargar</button>
     </div>
   </div>
-  <app-boton-atras></app-boton-atras>
+
+  <div class="card w-100 shadow-sm overflow-hidden">
+    <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-3">
+      <div class="col-2">ID</div>
+      <div class="col-4">Producto</div>
+      <div class="col-2">Precio</div>
+      <div class="col-2">Categoría</div>
+      <div class="col-2">Acciones</div>
+    </div>
+
+    <cdk-virtual-scroll-viewport itemSize="60" class="viewport" style="height: 65vh">
+      @for (prod of listaProductos(); track $index) {
+        <div
+          class="row g-0 border-bottom align-items-center px-3 bg-white"
+          [class.bg-warning-subtle]="cambios().has($index)"
+          [class.bg-info-subtle]="prod.temp"
+          [class.bg-warning-subtle]="cambios().has($index) && !prod.temp"
+          style="height: 60px"
+        >
+          <div class="col-2 px-2">
+            <input
+              #inId
+              type="number"
+              min="0"
+              [value]="cambios().get($index)?.id ?? prod.id"
+              (change)="registrarCambio($index, prod, 'id', inId.value)"
+              class="form-control form-control-sm text-center fw-bold"
+              [class.bg-danger]="
+                estadoValidacion().idsDuplicados.has(cambios().get($index)?.id ?? prod.id)
+              "
+              [class.text-white]="
+                estadoValidacion().idsDuplicados.has(cambios().get($index)?.id ?? prod.id)
+              "
+            />
+          </div>
+
+          <div class="col-4 pe-2">
+            <input
+              #inNom
+              type="text"
+              [value]="cambios().get($index)?.nombre ?? prod.nombre"
+              (change)="registrarCambio($index, prod, 'nombre', inNom.value)"
+              (keydown.enter)="$event.preventDefault(); inPre.focus()"
+              class="form-control form-control-sm fw-bold"
+              [class.is-invalid]="(cambios().get($index)?.nombre ?? prod.nombre) === ''"
+            />
+          </div>
+
+          <div class="col-2 px-2">
+            <input
+              #inPre
+              type="number"
+              [value]="cambios().get($index)?.precio ?? prod.precio | number: '1.2-2'"
+              step="0.05"
+              (change)="registrarCambio($index, prod, 'precio', inPre.value)"
+              (keydown.enter)="$event.preventDefault(); inCat.focus()"
+              (focus)="$any($event.target).select()"
+              (blur)="inPre.value = (+inPre.value).toFixed(2)"
+              class="form-control form-control-sm text-center fw-bold"
+              [class.is-invalid]="(cambios().get($index)?.precio ?? prod.precio) <= 0"
+            />
+          </div>
+
+          <div class="col-2 ps-2">
+            <select
+              #inCat
+              [value]="cambios().get($index)?.categoriaId ?? prod.categoriaId"
+              (change)="cambiarCategoria($index, prod, inCat.value)"
+              class="form-select form-select-sm fw-bold"
+              [class.is-invalid]="(cambios().get($index)?.categoriaId ?? prod.categoriaId) === 0"
+            >
+              <option value="0" disabled>---</option>
+              @for (cat of listaCategorias(); track cat.id) {
+                <option [value]="cat.id" [selected]="cat.id === prod.categoriaId">
+                  {{ cat.nombre }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <div class="col-2 text-center d-flex justify-content-center gap-2">
+            <button class="btn btn-outline-danger btn-sm" (click)="borrar(prod, $index)">
+              Eliminar
+            </button>
+          </div>
+        </div>
+      }
+    </cdk-virtual-scroll-viewport>
+  </div>
+  <div class="mt-4"><app-boton-atras></app-boton-atras></div>
 </div>

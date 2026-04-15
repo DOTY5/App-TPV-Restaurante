@@ -1,6 +1,6 @@
 /* Altura del área de scroll */
 .viewport {
-  height: 700px;
+  height: 600px;
   width: 100%;
   background: white;
   overflow-x: hidden; /* Evita scroll horizontal innecesario */

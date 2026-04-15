@@ -1,71 +1,41 @@
--- 1. Maestros Básicos
-MERGE INTO calle (via_tipo, nombre) VALUES ('Calle', 'Mayor'), ('Avenida', 'Constitución'), ('Plaza', 'España');
-MERGE INTO categoria (nombre) VALUES ('Bebidas'), ('Entrantes'), ('Platos Principales'), ('Postres');
-MERGE INTO empresa (nombre, nif, direccion, telefono, email, iva_porcentaje) 
-VALUES ('Mi TPV Restaurante SL', 'B12345678', 'Calle Mayor 1, Madrid', '910000000', 'info@mitpv.com', 10.00);
+-- 1. MAESTROS BÁSICOS
+MERGE INTO categoria (id, nombre) KEY(id) VALUES 
+(1, 'Bebidas'), (2, 'Entrantes'), (3, 'Hamburguesas'), (4, 'Pizzas'), 
+(5, 'Ensaladas'), (6, 'Postres'), (7, 'Cafés'), (8, 'Vinos');
 
--- 2. Usuarios (Contraseña '1234' como ejemplo)
-MERGE INTO usuario (nombre, usuario, contrasena, rol) VALUES 
-('Juan Admin', 'admin', 'hash_1234', 'ADMIN'),
-('Ana Camarera', 'ana', 'hash_1234', 'CAMARERO'),
-('Carlos Repartidor', 'carlos', 'hash_1234', 'REPARTIDOR');
+MERGE INTO usuario (id, nombre, usuario, contrasena, rol) KEY(id) VALUES 
+(1, 'Admin', 'admin', 'hash_1234', 'ADMIN'),
+(2, 'Camarero 1', 'ana', 'hash_1234', 'CAMARERO'),
+(3, 'Camarero 2', 'carlos', 'hash_1234', 'CAMARERO');
 
--- 3. Clientes y Direcciones
-MERGE INTO cliente (nombre_fiscal, nif, direccion_fiscal, telefono, email) 
-VALUES ('Empresa Cliente S.A.', 'A87654321', 'Av. Libertad 5', '600111222', 'cliente@empresa.com');
+-- 2. PRODUCTOS (20 REGISTROS)
+MERGE INTO producto (id, nombre, precio, categoria_id) KEY(id) VALUES 
+(1, 'Coca-Cola', 2.50, 1), (2, 'Agua 500ml', 1.50, 1), (3, 'Cerveza Caña', 2.00, 1), (4, 'Vino Copa', 3.50, 8),
+(5, 'Patatas Bravas', 6.50, 2), (6, 'Croquetas Jamón', 8.00, 2), (7, 'Calamares', 9.50, 2), (8, 'Nachos TPV', 7.50, 2),
+(9, 'Burger Clásica', 10.50, 3), (10, 'Burger Queso', 11.50, 3), (11, 'Burger Bacon', 12.50, 3), (12, 'Burger Veggie', 11.00, 3),
+(13, 'Pizza Margarita', 9.00, 4), (14, 'Pizza Carbonara', 11.50, 4), (15, 'Pizza Barbacoa', 12.00, 4), (16, 'Pizza 4 Quesos', 11.00, 4),
+(17, 'Ensalada César', 8.50, 5), (18, 'Tarta Queso', 5.50, 6), (19, 'Brownie Nutella', 5.00, 6), (20, 'Café Solo', 1.20, 7);
 
-MERGE INTO direccion (calle_id, nombre_lugar, numero, piso_puerta, codigo_postal) 
-VALUES (1, 'Edificio Centro', '10', '2B', '28001'), (2, 'Casa Unifamiliar', '45', NULL, '28002');
+-- 3. PEDIDOS (20 REGISTROS)
+MERGE INTO pedido (id, usuario_id, tipo_servicio, referencia_id) KEY(id) VALUES 
+(1, 1, 'MESA', '1'), (2, 2, 'MESA', '2'), (3, 2, 'MESA', '3'), (4, 1, 'DOMICILIO', '600111001'),
+(5, 3, 'RECOGER', '101'), (6, 2, 'MESA', '4'), (7, 1, 'MESA', '5'), (8, 3, 'DOMICILIO', '600111002'),
+(9, 2, 'RECOGER', '102'), (10, 1, 'MESA', '10'), (11, 2, 'MESA', '11'), (12, 2, 'MESA', '12'),
+(13, 1, 'DOMICILIO', '600111003'), (14, 3, 'RECOGER', '103'), (15, 2, 'MESA', '6'), (16, 1, 'MESA', '7'),
+(17, 3, 'DOMICILIO', '600111004'), (18, 2, 'RECOGER', '104'), (19, 1, 'MESA', '8'), (20, 2, 'MESA', '9');
 
--- 4. Productos
-MERGE INTO producto (nombre, precio, categoria_id) VALUES 
-('Coca-Cola', 2.50, 1), 
-('Bravas', 6.00, 2), 
-('Hamburguesa Pro', 12.50, 3), 
-('Tarta Queso', 5.50, 4);
+-- 4. VENTAS (20 REGISTROS)
+MERGE INTO venta (id, pedido_id, numero_ticket, monto_total) KEY(id) VALUES 
+(1, 1, 'T-001', 25.50), (2, 2, 'T-002', 12.00), (3, 3, 'T-003', 45.30), (4, 4, 'T-004', 30.00),
+(5, 5, 'T-005', 15.20), (6, 6, 'T-006', 8.50), (7, 7, 'T-007', 22.10), (8, 8, 'T-008', 40.00),
+(9, 9, 'T-009', 18.00), (10, 10, 'T-010', 55.40), (11, 11, 'T-011', 12.80), (12, 12, 'T-012', 33.20),
+(13, 13, 'T-013', 27.00), (14, 14, 'T-014', 14.50), (15, 15, 'T-015', 60.00), (16, 16, 'T-016', 9.90),
+(17, 17, 'T-017', 35.00), (18, 18, 'T-018', 21.30), (19, 19, 'T-019', 42.00), (20, 20, 'T-020', 16.50);
 
--- 5. Cachés (Pedidos en curso)
-MERGE INTO comer_cache (mesa, n_personas) VALUES (1, 4), (5, 2);
-MERGE INTO domicilio_cache (telefono, direccion_id, detalles) VALUES ('666555444', 1, 'Llamar al timbre que no funciona');
-MERGE INTO recoger_cache (n_ticket, nombre) VALUES (101, 'Laura G.');
-
--- 1. Pedidos (Creamos 10)
-MERGE INTO pedido (usuario_id, tipo_servicio, referencia_id) VALUES 
-(1, 'MESA', '12'), (1, 'MESA', '5'), (1, 'DOMICILIO', '600111222'), 
-(null, 'RECOGER', '102'), (1, 'MESA', '10'), (null, 'DOMICILIO', '666555444'),
-(1, 'RECOGER', '103'), (1, 'MESA', '3'), (1, 'MESA', '8'),
-(null, 'DOMICILIO', '699888777');
-
--- 2. Ventas (Omitimos monto_subtotal y monto_impuesto, H2 los genera)
-MERGE INTO venta (pedido_id, cliente_id, numero_ticket, monto_total) VALUES 
-(1, 1, 'T-002', 45.00),
-(2, NULL, 'T-003', 12.50),
-(3, NULL, 'T-004', 32.80),
-(4, NULL, 'T-005', 15.00),
-(5, 1, 'T-006', 60.50),
-(6, NULL, 'T-007', 22.00),
-(7, NULL, 'T-008', 8.50),
-(8, 1, 'T-009', 110.20),
-(9, NULL, 'T-010', 25.00),
-(10, NULL, 'T-011', 18.90);
-
--- 3. Detalles de Pedido (Omitimos columna 'subtotal', H2 la genera)
-MERGE INTO pedido_detalle (pedido_id, producto_id, cantidad, precio_unitario) VALUES 
-(1, 1, 2, 2.50), (1, 3, 3, 13.33),
-(2, 3, 1, 12.50),
-(3, 3, 2, 12.50), (3, 1, 3, 2.60),
-(4, 4, 2, 7.50),
-(5, 3, 4, 12.50), (5, 2, 1, 10.50);
-
--- 4. Transacciones (Omitimos monto_total_pagado, H2 la genera)
-MERGE INTO transaccion (venta_id, pago_efectivo, pago_tarjeta, pago_otro, referencia) VALUES 
-(1, 45.00, 0.00, 0.00, 'Efectivo'),
-(2, 0.00, 12.50, 0.00, 'Tarjeta'),
-(3, 32.80, 0.00, 0.00, 'Efectivo'),
-(4, 10.00, 5.00, 0.00, 'Mixto'),
-(5, 0.00, 60.50, 0.00, 'Tarjeta'),
-(6, 22.00, 0.00, 0.00, 'Efectivo'),
-(7, 8.50, 0.00, 0.00, 'Efectivo'),
-(8, 50.00, 60.20, 0.00, 'Dividido'),
-(9, 0.00, 25.00, 0.00, 'Datafono 1'),
-(10, 18.90, 0.00, 0.00, 'Caja');
+-- 5. TRANSACCIONES (20 REGISTROS - Evita el error de ID nulo)
+MERGE INTO transaccion (id, venta_id, pago_efectivo, pago_tarjeta, pago_otro, referencia) KEY(id) VALUES 
+(1, 1, 25.50, 0.00, 0.00, 'Efectivo'), (2, 2, 0.00, 12.00, 0.00, 'Tarjeta'), (3, 3, 45.30, 0.00, 0.00, 'Efectivo'), (4, 4, 30.00, 0.00, 0.00, 'Efectivo'),
+(5, 5, 0.00, 15.20, 0.00, 'Tarjeta'), (6, 6, 8.50, 0.00, 0.00, 'Efectivo'), (7, 7, 22.10, 0.00, 0.00, 'Efectivo'), (8, 8, 0.00, 40.00, 0.00, 'Tarjeta'),
+(9, 9, 18.00, 0.00, 0.00, 'Efectivo'), (10, 10, 55.40, 0.00, 0.00, 'Efectivo'), (11, 11, 0.00, 12.80, 0.00, 'Tarjeta'), (12, 12, 33.20, 0.00, 0.00, 'Efectivo'),
+(13, 13, 27.00, 0.00, 0.00, 'Efectivo'), (14, 14, 14.50, 0.00, 0.00, 'Efectivo'), (15, 15, 0.00, 60.00, 0.00, 'Tarjeta'), (16, 16, 9.90, 0.00, 0.00, 'Efectivo'),
+(17, 17, 35.00, 0.00, 0.00, 'Efectivo'), (18, 18, 0.00, 21.30, 0.00, 'Tarjeta'), (19, 19, 42.00, 0.00, 0.00, 'Efectivo'), (20, 20, 16.50, 0.00, 0.00, 'Efectivo');

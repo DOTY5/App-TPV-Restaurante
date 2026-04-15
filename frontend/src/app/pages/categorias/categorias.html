@@ -1,2 +1,44 @@
-<p>categorias works!</p>
-<app-boton-atras></app-boton-atras>
+<div class="container-fluid p-3">
+  <div class="d-flex align-items-center mb-4">
+    <h2 class="ms-3 text-dark fw-bold">Gestión de Categorías</h2>
+  </div>
+
+  <div class="row row-cols-2 row-cols-md-4 row-cols-xl-6 g-3">
+    <!-- Botón Añadir (Igual que antes) -->
+    <div class="col">
+      <button
+        (click)="agregar()"
+        class="btn btn-outline-primary w-100 h-100 p-3"
+        style="min-height: 150px; border: 2px dashed"
+      >
+        <span class="fs-1">+</span> <b>AÑADIR</b>
+      </button>
+    </div>
+
+    <!-- Nuevo bucle de Angular -->
+    @for (cat of lista(); track cat.id) {
+      <div class="col">
+        <div
+          class="card h-100 shadow-sm border-0 p-3 text-center d-flex flex-column justify-content-between"
+          style="min-height: 150px"
+        >
+          <div class="fw-bold fs-5 text-truncate">{{ cat.nombre }}</div>
+          <button class="btn btn-sm btn-outline-danger mt-3" (click)="eliminar(cat.id)">
+            Eliminar
+          </button>
+        </div>
+      </div>
+    } @empty {
+      <div class="col-12 text-center py-5 text-muted">No hay categorías.</div>
+    }
+  </div>
+
+  <!-- Estado vacío -->
+  @if (lista().length === 0) {
+    <div class="text-center py-5 text-muted">No hay categorías creadas todavía.</div>
+  }
+
+  <div class="mt-5">
+    <app-boton-atras></app-boton-atras>
+  </div>
+</div>

@@ -27,6 +27,10 @@ export class ApiService {
       .pipe(catchError(this.handleError));
   }
 
+  delete<T>(endpoint: string) {
+    return this.http.delete<T>(`${this.baseUrl}/${endpoint}`).pipe(catchError(this.handleError));
+  }
+
   private handleError(error: HttpErrorResponse) {
     console.error('Error en la petición:', error);
     return throwError(() => new Error('Error de conexión con el TPV local.'));
