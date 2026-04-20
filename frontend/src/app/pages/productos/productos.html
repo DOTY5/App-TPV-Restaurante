@@ -2,7 +2,11 @@
   <div class="d-flex justify-content-between w-100 mb-4 px-3">
     <h2 class="mb-0 fw-bold">Catálogo de Productos</h2>
     <div class="d-flex gap-2">
-      <button class="btn btn-primary fw-bold" (click)="crearFilaVacia()">+ NUEVO PRODUCTO</button>
+      @if (guardadoExitoso()) {
+        <div class="text-success fw-bold d-flex align-items-center animate-fade-in">
+          <i class="bi bi-check-circle-fill me-1"></i> ¡Guardado con éxito!
+        </div>
+      }
       @if (tieneCambios()) {
         <button
           class="btn btn-warning fw-bold shadow-sm"
@@ -13,8 +17,6 @@
             ⚠️ ID DUPLICADO
           } @else if (estadoValidacion().errores.nombres) {
             ⚠️ NOMBRE VACÍO
-          } @else if (estadoValidacion().errores.precios) {
-            ⚠️ PRECIO INVÁLIDO
           } @else if (estadoValidacion().errores.categorias) {
             ⚠️ ELIJA CATEGORÍA
           } @else {
@@ -22,26 +24,52 @@
           }
         </button>
       }
-      <button class="btn btn-success fw-bold" (click)="cargar()">🔄 Recargar</button>
+      <button class="btn btn-primary fw-bold" (click)="crearFilaVaciaYEnfocar()">
+        + NUEVO PRODUCTO
+      </button>
+      <button
+        class="btn btn-success fw-bold d-flex align-items-center justify-content-center"
+        (click)="cargar()"
+        [disabled]="cargando()"
+        style="min-width: 140px; height: 38px"
+      >
+        @if (cargando()) {
+          <span class="spinner-border spinner-border-sm me-2"></span> Cargando...
+        } @else {
+          <span class="me-2">🔄</span> Recargar
+        }
+      </button>
+
+      <select
+        class="form-select fw-bold"
+        style="width: 200px"
+        (change)="filtroCategoria.set(+$any($event.target).value)"
+      >
+        <option [value]="0">Todo</option>
+        @for (cat of listaCategorias(); track cat.id) {
+          <option [value]="cat.id">{{ cat.nombre }}</option>
+        }
+      </select>
     </div>
   </div>
 
   <div class="card w-100 shadow-sm overflow-hidden">
     <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-3">
-      <div class="col-2">ID</div>
+      <div class="col-2">Codigo</div>
       <div class="col-4">Producto</div>
       <div class="col-2">Precio</div>
       <div class="col-2">Categoría</div>
       <div class="col-2">Acciones</div>
     </div>
 
-    <cdk-virtual-scroll-viewport itemSize="60" class="viewport" style="height: 65vh">
-      @for (prod of listaProductos(); track $index) {
+    <cdk-virtual-scroll-viewport itemSize="60" class="viewport" style="height: 720px">
+      @for (prod of listaFiltrada(); track prod.id) {
+        @let prodEditado = cambios().get(prod.id) ?? prod;
         <div
           class="row g-0 border-bottom align-items-center px-3 bg-white"
-          [class.bg-warning-subtle]="cambios().has($index)"
+          [class.bg-warning-subtle]="cambios().has(prod.id)"
           [class.bg-info-subtle]="prod.temp"
-          [class.bg-warning-subtle]="cambios().has($index) && !prod.temp"
+          [class.bg-warning-subtle]="cambios().has(prod.id) && !prod.temp"
           style="height: 60px"
         >
           <div class="col-2 px-2">
@@ -49,15 +77,11 @@
               #inId
               type="number"
               min="0"
-              [value]="cambios().get($index)?.id ?? prod.id"
-              (change)="registrarCambio($index, prod, 'id', inId.value)"
+              [value]="prodEditado.codigo"
+              (change)="registrarCambio(prod.id, prod, 'codigo', inId.value)"
               class="form-control form-control-sm text-center fw-bold"
-              [class.bg-danger]="
-                estadoValidacion().idsDuplicados.has(cambios().get($index)?.id ?? prod.id)
-              "
-              [class.text-white]="
-                estadoValidacion().idsDuplicados.has(cambios().get($index)?.id ?? prod.id)
-              "
+              [class.bg-danger]="estadoValidacion().idsDuplicados.has(prodEditado.codigo)"
+              [class.text-white]="estadoValidacion().idsDuplicados.has(prodEditado.codigo)"
             />
           </div>
 
@@ -65,11 +89,11 @@
             <input
               #inNom
               type="text"
-              [value]="cambios().get($index)?.nombre ?? prod.nombre"
-              (change)="registrarCambio($index, prod, 'nombre', inNom.value)"
+              [value]="prodEditado.nombre"
+              (change)="registrarCambio(prod.id, prod, 'nombre', inNom.value)"
               (keydown.enter)="$event.preventDefault(); inPre.focus()"
               class="form-control form-control-sm fw-bold"
-              [class.is-invalid]="(cambios().get($index)?.nombre ?? prod.nombre) === ''"
+              [class.is-invalid]="prodEditado.nombre === ''"
             />
           </div>
 
@@ -77,28 +101,27 @@
             <input
               #inPre
               type="number"
-              [value]="cambios().get($index)?.precio ?? prod.precio | number: '1.2-2'"
+              [value]="prodEditado.precio | number: '1.2-2'"
               step="0.05"
-              (change)="registrarCambio($index, prod, 'precio', inPre.value)"
+              (change)="registrarCambio(prod.id, prod, 'precio', inPre.value)"
               (keydown.enter)="$event.preventDefault(); inCat.focus()"
               (focus)="$any($event.target).select()"
               (blur)="inPre.value = (+inPre.value).toFixed(2)"
               class="form-control form-control-sm text-center fw-bold"
-              [class.is-invalid]="(cambios().get($index)?.precio ?? prod.precio) <= 0"
             />
           </div>
 
           <div class="col-2 ps-2">
             <select
               #inCat
-              [value]="cambios().get($index)?.categoriaId ?? prod.categoriaId"
-              (change)="cambiarCategoria($index, prod, inCat.value)"
+              [value]="prodEditado.categoriaId"
+              (change)="cambiarCategoria(prod.id, prod, inCat.value)"
               class="form-select form-select-sm fw-bold"
-              [class.is-invalid]="(cambios().get($index)?.categoriaId ?? prod.categoriaId) === 0"
+              [class.is-invalid]="prodEditado.categoriaId === 0"
             >
               <option value="0" disabled>---</option>
               @for (cat of listaCategorias(); track cat.id) {
-                <option [value]="cat.id" [selected]="cat.id === prod.categoriaId">
+                <option [value]="cat.id" [selected]="cat.id === prodEditado.categoriaId">
                   {{ cat.nombre }}
                 </option>
               }
@@ -106,10 +129,33 @@
           </div>
 
           <div class="col-2 text-center d-flex justify-content-center gap-2">
-            <button class="btn btn-outline-danger btn-sm" (click)="borrar(prod, $index)">
-              Eliminar
+            <button
+              class="btn btn-sm"
+              [class.btn-outline-danger]="!cambios().has(prod.id)"
+              [class.btn-outline-warning]="cambios().has(prod.id)"
+              (click)="borrar(prod)"
+            >
+              @if (cambios().has(prod.id)) {
+                Descartar
+              } @else {
+                Eliminar
+              }
             </button>
           </div>
+        </div>
+      } @empty {
+        <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted">
+          <i class="bi bi-search mb-2" style="font-size: 2rem"></i>
+          <p class="fw-bold m-0">
+            @if (filtroCategoria() === 0) {
+              No hay productos registrados en el catálogo
+            } @else {
+              No hay productos en esta categoría
+            }
+          </p>
+          @if (filtroCategoria() !== 0) {
+            <small>Prueba seleccionando "Todo" o creando un producto nuevo.</small>
+          }
         </div>
       }
     </cdk-virtual-scroll-viewport>

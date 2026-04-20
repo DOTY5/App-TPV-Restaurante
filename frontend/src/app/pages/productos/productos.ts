@@ -18,7 +18,6 @@ import { CategoriaDto } from '../categorias/categoriaDto';
 import { FormsModule } from '@angular/forms';
 import { Ventana } from '../../components/ventana/ventana';
 import { Dialog } from '@angular/cdk/dialog';
-import { ENTER } from '@angular/cdk/keycodes';
 
 @Component({
   selector: 'app-productos',
@@ -34,16 +33,27 @@ export class Productos implements OnInit {
   public listaProductos = signal<ProductoDto[]>([]);
   public listaCategorias = signal<CategoriaDto[]>([]);
   public cambios = signal<Map<number, ProductoDto>>(new Map());
+  public guardadoExitoso = signal(false);
+  public cargando = signal(false);
+  public filtroCategoria = signal<number>(0);
 
   public tieneCambios = computed(() => this.cambios().size > 0);
 
-  // 1. Añade las referencias para Precio y Categoría
+  private idTempCounter = 0;
+
   @ViewChildren('inNom') inputsNombre!: QueryList<ElementRef>;
   @ViewChildren('inPre') inputsPrecio!: QueryList<ElementRef>;
   @ViewChildren('inCat') inputsCat!: QueryList<ElementRef>;
 
+  ngOnInit(): void {
+    this.service.getCategorias().subscribe((cats) => {
+      this.listaCategorias.set(cats);
+      this.cargar();
+    });
+  }
+
   @HostListener('window:keydown', ['$event'])
-  manejarEnterGlobal(event: KeyboardEvent) {
+  manejarTeclas(event: KeyboardEvent) {
     if (event.key === 'Enter') {
       const activo = document.activeElement?.tagName;
       if (
@@ -61,117 +71,141 @@ export class Productos implements OnInit {
 
   crearFilaVaciaYEnfocar() {
     this.crearFilaVacia();
-    // El pequeño delay es vital para que el Virtual Scroll renderice la nueva fila
     setTimeout(() => {
-      this.inputsNombre.last?.nativeElement.focus();
-    }, 50);
+      const ultimoInput = this.inputsNombre.last?.nativeElement;
+      if (ultimoInput) {
+        ultimoInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        ultimoInput.focus();
+      }
+    }, 100);
   }
 
-  cambiarCategoria(index: number, prod: ProductoDto, valor: any) {
-    // 1. Ejecutamos la lógica que ya tenías para guardar el cambio
-    this.registrarCambio(index, prod, 'categoriaId', valor);
-
-    // 2. Solo si el valor es válido (distinto de 0), saltamos a la nueva fila
-    if (valor !== '0') {
-      this.crearFilaVaciaYEnfocar();
-    }
-  }
-
-  ngOnInit(): void {
-    this.service.getCategorias().subscribe((cats) => {
-      this.listaCategorias.set(cats);
-      this.cargar();
-    });
+  cambiarCategoria(id: number, prod: ProductoDto, valor: any) {
+    this.registrarCambio(id, prod, 'categoriaId', valor);
+    if (valor !== '0') (document.activeElement as HTMLElement)?.blur();
   }
 
   cargar(): void {
-    this.listaProductos.set([]);
-    this.cambios.set(new Map());
-    this.service.getProductos().subscribe((prods) => this.listaProductos.set(prods));
+    this.cargando.set(true);
+    this.service.getProductos().subscribe({
+      next: (prods) => {
+        this.listaProductos.set(prods);
+        this.cambios.set(new Map());
+        setTimeout(() => this.cargando.set(false), 500);
+      },
+      error: () => this.cargando.set(false),
+    });
   }
 
   crearFilaVacia(): void {
-    const actuales = this.listaProductos();
-    const maxId = actuales.reduce(
-      (max, p, i) => Math.max(max, this.cambios().get(i)?.id ?? p.id),
-      0,
-    );
+    const todosLosProductos = this.listaProductos();
+    const filtroActual = this.filtroCategoria();
 
-    this.listaProductos.update((list) => [
-      ...list,
-      { id: maxId + 1, nombre: '', precio: 0, categoriaId: 0, temp: true } as any,
-    ]);
+    const maxCodigo = todosLosProductos.reduce((max, p) => {
+      const editado = this.cambios().get(p.id);
+      const codigoActual = editado ? editado.codigo : p.codigo;
+      return Math.max(max, codigoActual);
+    }, 0);
+
+    const nuevaFila: ProductoDto = {
+      id: --this.idTempCounter,
+      codigo: maxCodigo + 1,
+      nombre: '',
+      precio: 0,
+      estado: 1,
+      categoriaId: filtroActual,
+      temp: true,
+    };
+
+    this.listaProductos.update((list) => [...list, nuevaFila]);
   }
 
-  registrarCambio(index: number, prodOriginal: ProductoDto, campo: keyof ProductoDto, valor: any) {
-    const nuevosCambios = new Map(this.cambios());
-    const llave = index;
-    const editado = nuevosCambios.get(llave) || { ...prodOriginal };
+  public listaFiltrada = computed(() => {
+    const filtro = this.filtroCategoria();
+    const productos = this.listaProductos();
+    const cambiosMap = this.cambios();
 
-    if (campo === 'precio') editado.precio = parseFloat(valor) || 0;
-    else if (campo === 'categoriaId' || campo === 'id')
-      (editado as any)[campo] = parseInt(valor, 10) || 0;
-    else (editado as any)[campo] = valor;
+    if (filtro === 0) return productos;
 
-    const esIgual = JSON.stringify(editado) === JSON.stringify(prodOriginal);
+    return productos.filter((p) => {
+      const editado = cambiosMap.get(p.id);
+      const catIdActual = editado ? editado.categoriaId : p.categoriaId;
+      return catIdActual === filtro || catIdActual === 0;
+    });
+  });
 
-    if (esIgual) {
-      nuevosCambios.delete(llave);
-    } else {
-      nuevosCambios.set(llave, editado);
-    }
+  registrarCambio(id: number, prodOriginal: ProductoDto, campo: keyof ProductoDto, valor: any) {
+    this.cambios.update((mapActual) => {
+      const nuevosCambios = new Map(mapActual);
+      const editado = { ...(nuevosCambios.get(id) || prodOriginal) };
 
-    this.cambios.set(nuevosCambios);
+      if (campo === 'precio') editado.precio = parseFloat(valor) || 0;
+      else if (campo === 'codigo' || campo === 'categoriaId' || campo === 'estado')
+        (editado as any)[campo] = parseInt(valor, 10) || 0;
+      else (editado as any)[campo] = valor;
+
+      if (prodOriginal.temp) nuevosCambios.set(id, editado as ProductoDto);
+      else {
+        const { temp, ...datosEditados } = editado;
+        const { temp: t, ...datosOriginales } = prodOriginal;
+
+        if (JSON.stringify(datosEditados) === JSON.stringify(datosOriginales))
+          nuevosCambios.delete(id);
+        else nuevosCambios.set(id, editado as ProductoDto);
+      }
+      return nuevosCambios;
+    });
   }
 
   public estadoValidacion = computed(() => {
     const productos = this.listaProductos();
     const cambiosMap = this.cambios();
-
-    const idsVistos = new Set<number>();
+    const codigosVistos = new Map<number, number>();
     const idsDuplicados = new Set<number>();
+    const errores = { duplicados: false, nombres: false, categorias: false };
 
-    const errores = { duplicados: false, nombres: false, precios: false, categorias: false };
+    productos.forEach((p) => {
+      const editado = cambiosMap.get(p.id) || p;
 
-    productos.forEach((p, i) => {
-      const editado = cambiosMap.get(i) || p;
-
-      if (editado.id !== 0) {
-        if (idsVistos.has(editado.id)) {
-          idsDuplicados.add(editado.id);
+      if (editado.codigo !== 0) {
+        if (codigosVistos.has(editado.codigo) && codigosVistos.get(editado.codigo) !== p.id) {
+          idsDuplicados.add(editado.codigo);
           errores.duplicados = true;
         }
-        idsVistos.add(editado.id);
+        codigosVistos.set(editado.codigo, p.id);
       }
 
       if (!editado.nombre || editado.nombre.trim() === '') errores.nombres = true;
-      if (editado.precio <= 0) errores.precios = true;
       if (editado.categoriaId === 0) errores.categorias = true;
     });
 
     return {
       errores,
       idsDuplicados,
-      invalido: errores.duplicados || errores.nombres || errores.precios || errores.categorias,
+      invalido: errores.duplicados || errores.nombres || errores.categorias,
     };
   });
 
   guardarTodo() {
     this.service.saveAll(Array.from(this.cambios().values())).subscribe(() => {
-      alert('¡Todo guardado con éxito!');
       this.cargar();
+      this.guardadoExitoso.set(true);
+
+      setTimeout(() => this.guardadoExitoso.set(false), 3000);
     });
   }
 
-  borrar(prod: any, index: number) {
+  borrar(prod: ProductoDto) {
+    const id = prod.id;
+
     if (prod.temp) {
-      this.listaProductos.update((lista) => lista.filter((p) => p !== prod));
-      this.limpiarCambioDeFila(index);
+      this.listaProductos.update((lista) => lista.filter((p) => p.id !== id));
+      this.limpiarCambioDeFila(id);
       return;
     }
 
-    if (this.cambios().has(index)) {
-      this.limpiarCambioDeFila(index);
+    if (this.cambios().has(id)) {
+      this.limpiarCambioDeFila(id);
       return;
     }
 
@@ -181,7 +215,7 @@ export class Productos implements OnInit {
         message: `¿Deseas eliminar ${prod.nombre}?`,
         btnClass: 'btn-danger',
       },
-      disableClose: true,
+      disableClose: false,
     });
 
     dialogRef.closed.subscribe((result) => {
@@ -189,9 +223,11 @@ export class Productos implements OnInit {
     });
   }
 
-  private limpiarCambioDeFila(index: number) {
-    const nuevosCambios = new Map(this.cambios());
-    nuevosCambios.delete(index);
-    this.cambios.set(nuevosCambios);
+  private limpiarCambioDeFila(key: number) {
+    this.cambios.update((map) => {
+      const nuevo = new Map(map);
+      nuevo.delete(key);
+      return nuevo;
+    });
   }
 }

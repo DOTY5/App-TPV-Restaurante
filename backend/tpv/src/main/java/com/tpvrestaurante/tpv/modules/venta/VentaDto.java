@@ -7,8 +7,11 @@ public class VentaDto {
     private Long id;
     private Long pedidoId;
     private Integer clienteId;
-    private String numeroTicket;
+    private String nTicket;
+    private BigDecimal montoTotalBruto;
+    private BigDecimal montoDescuento;
     private BigDecimal montoTotal;
+    private BigDecimal iva;
     private BigDecimal montoSubtotal;
     private BigDecimal montoImpuesto;
     private LocalDateTime fechaEmision;
@@ -21,10 +24,16 @@ public class VentaDto {
     public void setPedidoId(Long pedidoId) { this.pedidoId = pedidoId; }
     public Integer getClienteId() { return clienteId; }
     public void setClienteId(Integer clienteId) { this.clienteId = clienteId; }
-    public String getNumeroTicket() { return numeroTicket; }
-    public void setNumeroTicket(String numeroTicket) { this.numeroTicket = numeroTicket; }
+    public String getNTicket() { return nTicket; }
+    public void setNTicket(String numeroTicket) { this.nTicket = numeroTicket; }
+    public BigDecimal getMontoTotalBruto() { return montoTotalBruto; }
+    public void setMontoTotalBruto(BigDecimal montoTotalBruto) { this.montoTotalBruto = montoTotalBruto; }
+    public BigDecimal getMontoDescuento() { return montoDescuento; }
+    public void setMontoDescuento(BigDecimal montoDescuento) { this.montoDescuento = montoDescuento; }
     public BigDecimal getMontoTotal() { return montoTotal; }
     public void setMontoTotal(BigDecimal montoTotal) { this.montoTotal = montoTotal; }
+    public BigDecimal getIva() { return iva; }
+    public void setIva(BigDecimal iva) { this.iva = iva; }
     public BigDecimal getMontoSubtotal() { return montoSubtotal; }
     public void setMontoSubtotal(BigDecimal montoSubtotal) { this.montoSubtotal = montoSubtotal; }
     public BigDecimal getMontoImpuesto() { return montoImpuesto; }

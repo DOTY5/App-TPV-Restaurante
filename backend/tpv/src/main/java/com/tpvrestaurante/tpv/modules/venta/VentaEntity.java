@@ -15,7 +15,7 @@ public class VentaEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "pedido_id", nullable = false)
     private PedidoEntity pedido;
 
@@ -23,10 +23,19 @@ public class VentaEntity {
     @JoinColumn(name = "cliente_id")
     private ClienteEntity cliente;
 
-    @Column(name = "numero_ticket", nullable = false, unique = true, length = 45)
-    private String numeroTicket;
+    @Column(name = "n_ticket", nullable = false, unique = true, length = 45)
+    private String nTicket;
 
-    @Column(name = "monto_total", nullable = false, precision = 10, scale = 2)
+    @Column(name = "monto_total_bruto", nullable = false, precision = 10, scale = 2)
+    private BigDecimal montoTotalBruto;
+
+    @Column(name = "monto_descuento", precision = 10, scale = 2)
+    private BigDecimal montoDescuento = BigDecimal.ZERO;
+
+    @Column(name = "iva", nullable = false, precision = 5, scale = 2)
+    private BigDecimal iva = new BigDecimal("10.00");
+
+    @Column(name = "monto_total", insertable = false, updatable = false)
     private BigDecimal montoTotal;
 
     @Column(name = "monto_subtotal", insertable = false, updatable = false)
@@ -47,10 +56,15 @@ public class VentaEntity {
     public void setPedido(PedidoEntity pedido) { this.pedido = pedido; }
     public ClienteEntity getCliente() { return cliente; }
     public void setCliente(ClienteEntity cliente) { this.cliente = cliente; }
-    public String getNumeroTicket() { return numeroTicket; }
-    public void setNumeroTicket(String numeroTicket) { this.numeroTicket = numeroTicket; }
+    public String getNTicket() { return nTicket; }
+    public void setNTicket(String nTicket) { this.nTicket = nTicket; }
+    public BigDecimal getMontoTotalBruto() { return montoTotalBruto; }
+    public void setMontoTotalBruto(BigDecimal montoTotalBruto) { this.montoTotalBruto = montoTotalBruto; }
+    public BigDecimal getMontoDescuento() { return montoDescuento; }
+    public void setMontoDescuento(BigDecimal montoDescuento) { this.montoDescuento = montoDescuento; }
+    public BigDecimal getIva() { return iva; }
+    public void setIva(BigDecimal iva) { this.iva = iva; }
     public BigDecimal getMontoTotal() { return montoTotal; }
-    public void setMontoTotal(BigDecimal montoTotal) { this.montoTotal = montoTotal; }
     public BigDecimal getMontoSubtotal() { return montoSubtotal; }
     public BigDecimal getMontoImpuesto() { return montoImpuesto; }
     public LocalDateTime getFechaEmision() { return fechaEmision; }

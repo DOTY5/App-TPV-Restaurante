@@ -1,11 +1,46 @@
-<div class="p-4 bg-white rounded shadow-lg border" style="width: 480px">
-  <h3 class="fw-bold mb-3 text-dark">{{ data.title }}</h3>
-  <p class="fs-5 mb-4 text-secondary">{{ data.message }}</p>
+<div
+  class="p-4 bg-white rounded shadow-lg border"
+  style="width: 480px"
+  cdkDrag
+  cdkDragRootElement=".cdk-overlay-pane"
+  cdkDragBoundary=".cdk-overlay-container"
+>
+  <div
+    cdkDragHandle
+    class="d-flex justify-content-between align-items-start mb-4"
+    style="cursor: move; margin: -1rem -1rem 0 -1rem; padding: 1rem 1rem 0 1rem"
+  >
+    <h4 class="fw-bold text-dark m-0">{{ data.title }}</h4>
+    <button
+      class="btn-close shadow-none"
+      style="font-size: 0.7rem; cursor: pointer"
+      (click)="ref.close(false)"
+    ></button>
+  </div>
+
+  <p class="fs-5 mb-4 text-secondary">
+    {{ data.message }}
+  </p>
 
   <div class="d-flex justify-content-end gap-2">
-    <button class="btn btn-outline-secondary px-4" (click)="ref.close(false)">Cancelar</button>
-    <button class="btn px-4 text-white shadow-sm" [class]="data.btnClass" (click)="ref.close(true)">
-      Confirmar
-    </button>
+    <div class="d-flex justify-content-end gap-2">
+      <button
+        #btnCancelar
+        type="button"
+        class="btn btn-outline-secondary px-4 shadow-none"
+        (click)="ref.close(false)"
+      >
+        Cancelar
+      </button>
+      <button
+        #btnConfirmar
+        type="button"
+        class="btn px-4 text-white shadow-sm"
+        [class]="data.btnClass"
+        (click)="ref.close(true)"
+      >
+        Confirmar
+      </button>
+    </div>
   </div>
 </div>

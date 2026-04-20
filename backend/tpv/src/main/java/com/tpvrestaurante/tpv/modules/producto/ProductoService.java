@@ -34,8 +34,11 @@ public class ProductoService {
     @Transactional
     public List<ProductoDto> saveAll(List<ProductoDto> dtos) {
         List<ProductoEntity> entidades = dtos.stream()
-            .map(mapper::toEntity)
-            .collect(Collectors.toList());
+            .map(dto -> {
+            if (dto.getId() != null && dto.getId() < 0) dto.setId(null);
+            return mapper.toEntity(dto);
+        })
+        .collect(Collectors.toList());
 
         return repo.saveAll(entidades).stream()
             .map(mapper::toDto)

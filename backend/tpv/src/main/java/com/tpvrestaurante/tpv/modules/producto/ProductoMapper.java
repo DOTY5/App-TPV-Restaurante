@@ -9,8 +9,10 @@ public class ProductoMapper {
         if (entity == null) return null;
         ProductoDto dto = new ProductoDto();
         dto.setId(entity.getId());
+        dto.setCodigo(entity.getCodigo());
         dto.setNombre(entity.getNombre());
         dto.setPrecio(entity.getPrecio());
+        dto.setEstado(entity.getEstado());
         if (entity.getCategoria() != null) dto.setCategoriaId(entity.getCategoria().getId());
         return dto;
     }
@@ -18,12 +20,19 @@ public class ProductoMapper {
     public ProductoEntity toEntity(ProductoDto dto) {
         if (dto == null) return null;
         ProductoEntity entity = new ProductoEntity();
-        entity.setId(dto.getId());
+        if (dto.getId() != null) entity.setId(dto.getId());
+        
+        entity.setCodigo(dto.getCodigo());
         entity.setNombre(dto.getNombre());
         entity.setPrecio(dto.getPrecio());
-        CategoriaEntity cat = new CategoriaEntity();
-        cat.setId(dto.getCategoriaId());
-        entity.setCategoria(cat);
+        entity.setEstado(dto.getEstado() != null ? dto.getEstado() : true);
+
+        if (dto.getCategoriaId() != null) {
+            CategoriaEntity cat = new CategoriaEntity();
+            cat.setId(dto.getCategoriaId());
+            entity.setCategoria(cat);
+        }
         return entity;
     }
 }
+

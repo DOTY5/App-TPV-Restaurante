@@ -1,6 +1,6 @@
 -- H2 no requiere especificar CHARSET en el CREATE SCHEMA
-CREATE SCHEMA IF NOT EXISTS db_tpv;
-SET SCHEMA db_tpv;
+-- CREATE SCHEMA IF NOT EXISTS db_tpv;
+-- SET SCHEMA db_tpv;
 
 -- 1. TABLAS CON PK INTEGRADAS
 
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS usuario (
   usuario VARCHAR(45) NOT NULL,
   contrasena VARCHAR(255) NOT NULL,
   rol ENUM('ADMIN', 'CAMARERO', 'COCINA', 'REPARTIDOR') NOT NULL,
-  CONSTRAINT usuario_idx UNIQUE (usuario)
+  CONSTRAINT idx_usuario UNIQUE (usuario)
 );
 
 CREATE TABLE IF NOT EXISTS cliente (
@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS domicilio (
   hora_deseada TIMESTAMP,
   detalles VARCHAR(255)
 );
-CREATE INDEX telefono_idx ON domicilio(telefono);
+CREATE INDEX idx_telefono ON domicilio(telefono);
 
 CREATE TABLE IF NOT EXISTS domicilio_cache (
   telefono VARCHAR(20) NOT NULL PRIMARY KEY,
@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS recoger (
   nombre VARCHAR(45),
   hora_recogida TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-CREATE INDEX n_ticket_idx ON recoger(n_ticket);
+CREATE INDEX idx_n_ticket ON recoger(n_ticket);
 
 CREATE TABLE IF NOT EXISTS recoger_cache (
   n_ticket SMALLINT NOT NULL PRIMARY KEY,
@@ -106,13 +106,16 @@ CREATE TABLE IF NOT EXISTS comer (
   n_personas SMALLINT NOT NULL,
   hora_terminado TIMESTAMP
 );
-CREATE INDEX mesa_idx ON comer(mesa);
+CREATE INDEX idx_mesa ON comer(mesa);
 
 CREATE TABLE IF NOT EXISTS producto (
-  id INT NOT NULL PRIMARY KEY,
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   nombre VARCHAR(45) NOT NULL,
   precio DECIMAL(10,2) NOT NULL,
-  categoria_id SMALLINT NOT NULL
+  categoria_id SMALLINT NOT NULL,
+  codigo INT NOT NULL,
+  estado BOOLEAN NOT NULL DEFAULT TRUE,
+  CONSTRAINT idx_codigo UNIQUE (codigo)
 );
 
 CREATE TABLE IF NOT EXISTS pedido (
@@ -122,29 +125,36 @@ CREATE TABLE IF NOT EXISTS pedido (
   referencia_id VARCHAR(20) NOT NULL,
   fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-CREATE INDEX tipo_servicio_idx ON pedido(tipo_servicio);
+CREATE INDEX idx_tipo_servicio ON pedido(tipo_servicio);
+CREATE INDEX idx_pedido_fecha ON pedido(fecha);
 
 CREATE TABLE IF NOT EXISTS pedido_detalle (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   pedido_id BIGINT NOT NULL,
   producto_id INT NOT NULL,
+  nombre_producto VARCHAR(45) NOT NULL,
   cantidad SMALLINT NOT NULL,
   precio_unitario DECIMAL(10,2) NOT NULL,
-  -- Sintaxis H2 para columnas generadas
-  subtotal DECIMAL(10,2) AS (cantidad * precio_unitario)
+  descuento DECIMAL(10,2) DEFAULT 0.00,
+  subtotal DECIMAL(10,2) AS ((cantidad * precio_unitario) - descuento)
 );
 
 CREATE TABLE IF NOT EXISTS venta (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   pedido_id BIGINT NOT NULL,
   cliente_id INT,
-  numero_ticket VARCHAR(45) NOT NULL,
-  monto_total DECIMAL(10,2) NOT NULL,
-  monto_subtotal DECIMAL(10,2) AS (monto_total / 1.10),
-  monto_impuesto DECIMAL(10,2) AS (monto_total - (monto_total / 1.10)),
+  n_ticket VARCHAR(45) NOT NULL,
+  monto_total_bruto DECIMAL(10,2) NOT NULL,
+  monto_descuento DECIMAL(10,2) DEFAULT 0.00,
+  monto_total DECIMAL(10,2) AS (monto_total_bruto - monto_descuento),
+  iva DECIMAL(5,2) NOT NULL DEFAULT 10.00,
+  monto_subtotal DECIMAL(10,2) AS ((monto_total_bruto - monto_descuento) / (1 + (iva / 100))),
+  monto_impuesto DECIMAL(10,2) AS ((monto_total_bruto - monto_descuento) - ((monto_total_bruto - monto_descuento) / (1 + (iva / 100)))),
   fecha_emision DATETIME DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT numero_ticket_idx UNIQUE (numero_ticket)
+  CONSTRAINT idx_n_ticket UNIQUE (n_ticket)
 );
+
+CREATE INDEX idx_venta_fecha ON venta(fecha_emision);
 
 CREATE TABLE IF NOT EXISTS transaccion (
   id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -156,6 +166,7 @@ CREATE TABLE IF NOT EXISTS transaccion (
   referencia VARCHAR(45),
   fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+CREATE INDEX idx_transaccion_fecha ON transaccion(fecha);
 
 -- 2. SEPARACIÓN DE LLAVES FORÁNEAS (FK)
 

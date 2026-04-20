@@ -25,12 +25,10 @@ public class ProductoController {
         return service.getList();
     }
 
-    // En ProductoController.java
-@PostMapping("/saveall")
-public List<ProductoDto> saveAll(@RequestBody List<ProductoDto> dtos) {
-    return service.saveAll(dtos);
-}
-
+    @PostMapping("/saveall")
+    public List<ProductoDto> saveAll(@RequestBody List<ProductoDto> dtos) {
+        return service.saveAll(dtos);
+    }
 
     @GetMapping("/{id}")
     public ProductoDto getById(@PathVariable Integer id) {

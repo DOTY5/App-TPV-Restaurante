@@ -1,16 +1,24 @@
 package com.tpvrestaurante.tpv.modules.venta;
 
+import com.tpvrestaurante.tpv.modules.cliente.ClienteEntity;
+import com.tpvrestaurante.tpv.modules.pedido.PedidoEntity;
 import org.springframework.stereotype.Component;
+import java.math.BigDecimal;
 
 @Component
 public class VentaMapper {
+
     public VentaDto toDto(VentaEntity entity) {
         if (entity == null) return null;
         VentaDto dto = new VentaDto();
         dto.setId(entity.getId());
         if (entity.getPedido() != null) dto.setPedidoId(entity.getPedido().getId());
         if (entity.getCliente() != null) dto.setClienteId(entity.getCliente().getId());
-        dto.setNumeroTicket(entity.getNumeroTicket());
+        
+        dto.setNTicket(entity.getNTicket());
+        dto.setMontoTotalBruto(entity.getMontoTotalBruto());
+        dto.setMontoDescuento(entity.getMontoDescuento());
+        dto.setIva(entity.getIva());
         dto.setMontoTotal(entity.getMontoTotal());
         dto.setMontoSubtotal(entity.getMontoSubtotal());
         dto.setMontoImpuesto(entity.getMontoImpuesto());
@@ -22,8 +30,23 @@ public class VentaMapper {
         if (dto == null) return null;
         VentaEntity entity = new VentaEntity();
         entity.setId(dto.getId());
-        entity.setNumeroTicket(dto.getNumeroTicket());
-        entity.setMontoTotal(dto.getMontoTotal());
+        entity.setNTicket(dto.getNTicket());
+        entity.setMontoTotalBruto(dto.getMontoTotalBruto());
+        entity.setMontoDescuento(dto.getMontoDescuento() != null ? dto.getMontoDescuento() : BigDecimal.ZERO);
+        entity.setIva(dto.getIva() != null ? dto.getIva() : new BigDecimal("10.00"));
+
+        if (dto.getPedidoId() != null) {
+            PedidoEntity pedido = new PedidoEntity();
+            pedido.setId(dto.getPedidoId());
+            entity.setPedido(pedido);
+        }
+        
+        if (dto.getClienteId() != null) {
+            ClienteEntity cliente = new ClienteEntity();
+            cliente.setId(dto.getClienteId());
+            entity.setCliente(cliente);
+        }
+        
         return entity;
     }
 }
