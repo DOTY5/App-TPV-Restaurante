@@ -2,7 +2,6 @@ package com.tpvrestaurante.tpv.modules.recoger;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import org.hibernate.annotations.CreationTimestamp;
 
 @Entity
 @Table(name = "recoger")
@@ -18,7 +17,6 @@ public class RecogerEntity {
     @Column(name = "nombre", length = 45)
     private String nombre;
 
-    @CreationTimestamp
     @Column(name = "hora_recogida", updatable = false)
     private LocalDateTime horaRecogida;
 

@@ -13,5 +13,6 @@ public interface VentaHistorialDto {
     BigDecimal getPagoEfectivo();
     BigDecimal getPagoTarjeta();
     BigDecimal getPagoOtro();
+    Double getMontoTotalBruto();
     BigDecimal getMontoTotalPagado();
 }

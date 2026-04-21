@@ -1,0 +1,90 @@
+/* --- TABLA Y VIRTUAL SCROLL --- */
+.viewport {
+  height: 700px; /* Ajustado a tu estilo en línea del HTML */
+  width: 100%;
+  background: white;
+  overflow-x: hidden;
+}
+
+.data-row {
+  height: 50px;
+  transition: background-color 0.2s;
+}
+
+.data-row:hover {
+  background-color: #f8f9fa !important;
+  cursor: pointer;
+}
+
+/* --- BOTONES CABECERA (Estilo btn-primary cuadrado) --- */
+.btn-header {
+  height: 60px;
+  width: 180px;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0 !important;
+  background-color: #0d6efd;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-header:hover {
+  background-color: #0b5ed7;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-header:active {
+  background-color: #0a58ca;
+  transform: translateY(1px);
+}
+
+.btn-header:last-child {
+  border-right: none;
+}
+
+/* --- CALENDARIO DROPDOWN --- */
+.calendario-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  justify-items: center;
+}
+
+.btn-celda {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #dee2e6;
+  background: #fff;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-celda:hover {
+  background-color: #0d6efd;
+  color: white;
+  border-color: #0d6efd;
+}
+
+.dia-sem {
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #6c757d;
+  padding-bottom: 5px;
+}
+
+.btn-celda.active {
+  background-color: #0d6efd !important; /* Azul primario */
+  color: white !important;
+  border-color: #0d6efd !important;
+  font-weight: bold;
+}

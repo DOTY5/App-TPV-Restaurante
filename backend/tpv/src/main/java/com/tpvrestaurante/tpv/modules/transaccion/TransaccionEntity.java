@@ -4,7 +4,6 @@ import com.tpvrestaurante.tpv.modules.venta.VentaEntity;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import org.hibernate.annotations.CreationTimestamp;
 
 @Entity
 @Table(name = "transaccion")
@@ -33,7 +32,6 @@ public class TransaccionEntity {
     @Column(name = "referencia", length = 45)
     private String referencia;
 
-    @CreationTimestamp
     @Column(name = "fecha", updatable = false)
     private LocalDateTime fecha;
 

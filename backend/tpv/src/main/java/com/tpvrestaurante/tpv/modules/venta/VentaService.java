@@ -1,5 +1,7 @@
 package com.tpvrestaurante.tpv.modules.venta;
 
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -9,35 +11,63 @@ import com.tpvrestaurante.tpv.modules.venta.historial.VentaHistorialDto;
 
 @Service
 public class VentaService {
-    private final VentaRepository ventaRepo;
-    private final VentaMapper ventaMapper;
+    private final VentaRepository repo;
+    private final VentaMapper mapper;
 
     public VentaService(VentaRepository vr, VentaMapper vm) {
-        this.ventaRepo = vr;
-        this.ventaMapper = vm;
+        this.repo = vr;
+        this.mapper = vm;
     }
 
     public VentaDto findById(Long id) {
-        return ventaRepo.findById(id)
-            .map(ventaMapper::toDto)
+        return repo.findById(id)
+            .map(mapper::toDto)
             .orElseThrow(() -> new RuntimeException("Venta no encontrada"));
     }
 
     public List<VentaHistorialDto> getHistorial() {
-        return ventaRepo.findHistorialCompleto();
+        return repo.findHistorialCompleto();
+    }
+
+    public List<VentaHistorialDto> getHistorialDia() {
+        LocalDateTime ahora = LocalDateTime.now();
+        LocalDateTime inicio;
+
+        if (ahora.toLocalTime().isBefore(LocalTime.of(1, 0))) 
+            inicio = ahora.minusDays(1).with(LocalTime.of(1, 0, 0, 0));
+        else inicio = ahora.with(LocalTime.of(1, 0, 0, 0));
+        
+        LocalDateTime fin = inicio.plusDays(1);
+        return repo.findHistorialPorRango(inicio, fin);
+    }
+
+    public List<VentaHistorialDto> getHistorialMes() {
+        LocalDateTime ahora = LocalDateTime.now();
+        LocalDateTime inicio;
+
+        if (ahora.toLocalTime().isBefore(LocalTime.of(1, 0))) 
+            inicio = ahora.minusDays(1).withDayOfMonth(1).with(LocalTime.of(1, 0, 0, 0));
+        else inicio = ahora.withDayOfMonth(1).with(LocalTime.of(1, 0, 0, 0));
+        
+        LocalDateTime fin = inicio.plusMonths(1);
+        return repo.findHistorialPorRango(inicio, fin);
+    }
+
+    public List<VentaHistorialDto> getHistorialRango(LocalDateTime inicio, LocalDateTime fin) {
+        return repo.findHistorialPorRango(inicio, fin);
     }
 
     public List<VentaDto> findAll() {
-        return ventaRepo.findAll().stream()
-            .map(ventaMapper::toDto)
+        return repo.findAll().stream()
+            .map(mapper::toDto)
             .collect(Collectors.toList());
     }
 
     public VentaDto save(VentaDto dto) {
-        return ventaMapper.toDto(ventaRepo.save(ventaMapper.toEntity(dto)));
+        return mapper.toDto(repo.save(mapper.toEntity(dto)));
     }
 
     public void delete(Long id) {
-        ventaRepo.deleteById(id);
+        repo.deleteById(id);
     }
 }

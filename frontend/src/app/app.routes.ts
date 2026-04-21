@@ -8,11 +8,21 @@ import { Perfil } from './pages/perfil/perfil';
 import { Clientes } from './pages/clientes/clientes';
 import { Categorias } from './pages/categorias/categorias';
 import { Calles } from './pages/calles/calles';
+import { Dia } from './pages/ventas/dia/dia';
+import { Mes } from './pages/ventas/mes/mes';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'caja', component: Caja },
-  { path: 'ventas', component: Ventas },
+  {
+    path: 'ventas',
+    component: Ventas,
+    children: [
+      { path: '', redirectTo: 'dia', pathMatch: 'full' },
+      { path: 'dia', component: Dia },
+      { path: 'mes', component: Mes },
+    ],
+  },
   { path: 'productos', component: Productos },
   { path: 'detalles/:id', component: Detalles },
   { path: 'perfil', component: Perfil },

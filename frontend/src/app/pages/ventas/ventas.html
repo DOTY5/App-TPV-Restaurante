@@ -1,39 +1,33 @@
 <div class="container d-flex flex-column align-items-center mt-4">
-  <h2 class="mb-4">Historial de Ventas</h2>
-
-  <div class="card w-100 shadow-sm overflow-hidden" style="max-width: 100%">
-    <!-- Encabezado Fijo -->
-    <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-3">
-      <div class="col-1">ID</div>
-      <div class="col-2">Referencia</div>
-      <div class="col-2">Fecha</div>
-      <div class="col-1">Efectivo</div>
-      <div class="col-1">Tarjeta</div>
-      <div class="col-1">Otro</div>
-      <div class="col-2">Total pagado</div>
-      <div class="col-2">Total</div>
-    </div>
-
-    <!-- El Virtual Scroll necesita una altura definida para funcionar -->
-    <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
-      <div
-        *cdkVirtualFor="let venta of listaVentas()"
-        class="row g-0 data-row border-bottom text-center align-items-center px-3"
-        style="height: 50px"
+  <div class="d-flex justify-content-between w-100 mb-4 px-5">
+    <h2 class="mb-0 fw-bold">Historial de Ventas</h2>
+    <div class="btn-group mx-3">
+      <a routerLink="dia" routerLinkActive="btn-primary text-white" class="btn btn-outline-primary"
+        >Dia</a
       >
-        <div class="col-1 text-truncate small text-muted">{{ venta.id }}</div>
-        <div class="col-2 text-truncate">{{ getEtiqueta(venta) }}</div>
-        <div class="col-2 small">{{ venta.fechaEmision | date: 'dd/MM/yyyy - HH:mm:ss' }}</div>
-        <div class="col-1">{{ venta.pagoEfectivo | number: '1.2-2' }}</div>
-        <div class="col-1">{{ venta.pagoTarjeta | number: '1.2-2' }}</div>
-        <div class="col-1">{{ venta.pagoOtro | number: '1.2-2' }}</div>
-        <div class="col-2 text-success fw-bold">{{ venta.montoTotalPagado | currency: 'EUR' }}</div>
-        <div class="col-2 fw-bold text-dark">{{ venta.montoTotal | currency: 'EUR' }}</div>
+      <a routerLink="mes" routerLinkActive="btn-primary text-white" class="btn btn-outline-primary"
+        >Mes</a
+      >
+    </div>
+  </div>
+
+  <div class="w-100 overflow-hidden" style="max-width: 100%">
+    <router-outlet></router-outlet>
+    <div class="row g-0 bg-dark text-white fw-bold text-center py-3 px-3 border-top shadow-lg">
+      <div class="col-3 text-start ps-4">BALANCE TOTAL</div>
+      <div class="col-2">
+        <small class="d-block text-secondary" style="font-size: 0.7rem">EFECTIVO</small>
+        {{ totales().efectivo | number: '1.2-2' }}€
       </div>
-      @if (listaVentas().length === 0) {
-        <div class="text-muted mt-3">No hay ventas registradas.</div>
-      }
-    </cdk-virtual-scroll-viewport>
+      <div class="col-2">
+        <small class="d-block text-secondary" style="font-size: 0.7rem">TARJETA</small>
+        {{ totales().tarjeta | number: '1.2-2' }}€
+      </div>
+      <div class="col-5 text-end pe-4">
+        <span class="text-secondary me-2 small">RECAUDACIÓN TOTAL:</span>
+        <span class="fs-5 text-warning">{{ totales().total | currency: 'EUR' }}</span>
+      </div>
+    </div>
   </div>
 
   <div class="mt-4">

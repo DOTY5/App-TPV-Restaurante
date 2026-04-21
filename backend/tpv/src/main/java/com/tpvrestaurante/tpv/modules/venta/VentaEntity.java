@@ -5,7 +5,6 @@ import com.tpvrestaurante.tpv.modules.pedido.PedidoEntity;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import org.hibernate.annotations.CreationTimestamp;
 
 @Entity
 @Table(name = "venta")
@@ -44,7 +43,6 @@ public class VentaEntity {
     @Column(name = "monto_impuesto", insertable = false, updatable = false)
     private BigDecimal montoImpuesto;
 
-    @CreationTimestamp
     @Column(name = "fecha_emision", updatable = false)
     private LocalDateTime fechaEmision;
 

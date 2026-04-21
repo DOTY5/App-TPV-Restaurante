@@ -1,0 +1,104 @@
+<div class="card shadow-sm mb-1">
+  <div class="d-flex justify-content-between align-items-center w-100 px-5 py-2">
+    <h3 class="mb-0 fw-bold">Detalles del dia</h3>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-primary fw-bold" style="width: 180px" (click)="filtrarHoy()">
+        📅 Ventas de Hoy
+      </button>
+
+      <div class="dropdown btn-group shadow-sm">
+        <button class="btn btn-outline-primary fw-bold" (click)="navegarDia(-1)">◀</button>
+        <button
+          class="btn btn-outline-primary fw-bold dropdown-toggle shadow-sm"
+          style="width: 120px; border-radius: 0"
+          data-bs-toggle="dropdown"
+        >
+          📅 {{ textoBotonDia }}
+        </button>
+        <button class="btn btn-outline-primary fw-bold rounded-end" (click)="navegarDia(1)">
+          ▶
+        </button>
+
+        <div class="dropdown-menu p-3 shadow border-0" style="min-width: 300px">
+          <h6 class="dropdown-header text-center mb-2 text-primary fw-bold">Días del Mes</h6>
+          <div class="calendario-grid">
+            <div class="dia-sem">L</div>
+            <div class="dia-sem">M</div>
+            <div class="dia-sem">X</div>
+            <div class="dia-sem">J</div>
+            <div class="dia-sem">V</div>
+            <div class="dia-sem">S</div>
+            <div class="dia-sem">D</div>
+
+            @for (d of diasDelMes; track d) {
+              <button class="btn-celda" [class.active]="d === dia" (click)="cambiarDia(d)">
+                {{ d }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <select
+        class="form-select fw-bold border-primary text-primary"
+        style="width: 180px"
+        (change)="cambiarMes($any($event.target).value)"
+      >
+        @for (m of meses; track m.valor) {
+          <option [value]="m.valor" [selected]="m.valor === mesActual">
+            {{ m.nombre }}
+          </option>
+        }
+      </select>
+
+      <div class="btn-group shadow-sm">
+        <button class="btn btn-outline-primary fw-bold" (click)="cambiarAnio(-1)">◀</button>
+        <button class="btn btn-primary fw-bold" style="width: 100px" disabled>
+          {{ anioActual }}
+        </button>
+        <button class="btn btn-outline-primary fw-bold" (click)="cambiarAnio(1)">▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-3">
+    <div class="col-1">ID</div>
+    <div class="col-2">Referencia</div>
+    <div class="col-2">Fecha</div>
+    <div class="col-1">Efectivo</div>
+    <div class="col-1">Tarjeta</div>
+    <div class="col-1">Otro</div>
+    <div class="col-2">Total pagado</div>
+    <div class="col-2">Total</div>
+  </div>
+
+  <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
+    @for (venta of service.listaVentas(); track venta.id) {
+      <div
+        class="row g-0 data-row border-bottom text-center align-items-center px-3 bg-white"
+        style="height: 50px"
+      >
+        <div class="col-1 text-truncate small text-muted">{{ venta.id }}</div>
+        <div class="col-2 text-truncate">{{ getEtiqueta(venta) }}</div>
+        <div class="col-2 small">{{ venta.fechaEmision | date: 'dd/MM/yyyy - HH:mm' }}</div>
+        <div class="col-1">{{ venta.pagoEfectivo ?? 0 | number: '1.2-2' }}</div>
+        <div class="col-1">{{ venta.pagoTarjeta ?? 0 | number: '1.2-2' }}</div>
+        <div class="col-1">{{ venta.pagoOtro ?? 0 | number: '1.2-2' }}</div>
+        <div class="col-2 text-success fw-bold">
+          {{ venta.montoTotalPagado ?? 0 | currency: 'EUR' }}
+        </div>
+        <div class="col-2 fw-bold text-dark">
+          {{ venta.montoTotalBruto ?? 0 | currency: 'EUR' }}
+        </div>
+      </div>
+    } @empty {
+      <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted">
+        <i class="bi bi-receipt-cutoff mb-2" style="font-size: 2rem"></i>
+        <p class="fw-bold">No hay ventas registradas en el historial</p>
+      </div>
+    }
+  </cdk-virtual-scroll-viewport>
+</div>

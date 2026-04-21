@@ -5,7 +5,6 @@ import com.tpvrestaurante.tpv.modules.usuario.UsuarioEntity;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.List;
-import org.hibernate.annotations.CreationTimestamp;
 
 @Entity
 @Table(name = "pedido")
@@ -26,7 +25,6 @@ public class PedidoEntity {
     @Column(name = "referencia_id", nullable = false, length = 20)
     private String referenciaId;
 
-    @CreationTimestamp
     @Column(name = "fecha", updatable = false)
     private LocalDateTime fecha;
 

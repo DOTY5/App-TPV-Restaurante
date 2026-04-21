@@ -153,7 +153,6 @@ CREATE TABLE IF NOT EXISTS venta (
   fecha_emision DATETIME DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT idx_n_ticket UNIQUE (n_ticket)
 );
-
 CREATE INDEX idx_venta_fecha ON venta(fecha_emision);
 
 CREATE TABLE IF NOT EXISTS transaccion (
@@ -180,3 +179,31 @@ ALTER TABLE pedido ADD CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id) REF
 ALTER TABLE venta ADD CONSTRAINT fk_venta_cliente FOREIGN KEY (cliente_id) REFERENCES cliente (id);
 ALTER TABLE venta ADD CONSTRAINT fk_venta_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id);
 ALTER TABLE transaccion ADD CONSTRAINT fk_venta_transaccion FOREIGN KEY (venta_id) REFERENCES venta (id);
+
+-- Para el historial
+CREATE OR REPLACE VIEW vista_historial_ventas AS
+SELECT 
+    v.id, 
+    v.n_ticket, 
+    v.monto_total_bruto, 
+    v.fecha_emision,
+    p.referencia_id, 
+    p.tipo_servicio,
+    t.pago_efectivo, 
+    t.pago_tarjeta, 
+    t.pago_otro, 
+    t.monto_total_pagado
+FROM venta v
+JOIN pedido p ON v.pedido_id = p.id
+LEFT JOIN transaccion t ON v.id = t.venta_id;
+
+-- Para los productos
+CREATE OR REPLACE VIEW vista_productos_categorias AS
+SELECT 
+    p.id, 
+    p.nombre, 
+    p.precio, 
+    c.nombre AS nombre_categoria
+FROM producto p
+LEFT JOIN categoria c ON p.categoria_id = c.id;
+

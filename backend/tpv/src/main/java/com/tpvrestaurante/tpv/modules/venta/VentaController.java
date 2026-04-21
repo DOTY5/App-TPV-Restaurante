@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.tpvrestaurante.tpv.modules.venta.historial.VentaHistorialDto;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -16,7 +17,25 @@ public class VentaController {
         this.ventaService = vs;
     }
     
-    @GetMapping("/historial")
+    @GetMapping("/reporte/dia") 
+    public List<VentaHistorialDto> getDia() {
+        return ventaService.getHistorialDia();
+    }
+
+    @GetMapping("/reporte/mes")
+    public List<VentaHistorialDto> getMes() {
+        return ventaService.getHistorialMes();
+    }
+
+    @GetMapping("/reporte/rango")
+    public List<VentaHistorialDto> getPorRango(
+        @RequestParam LocalDateTime inicio, 
+        @RequestParam LocalDateTime fin) {
+        return ventaService.getHistorialRango(inicio, fin);
+    }
+
+
+    @GetMapping("/reporte/historial")
     public List<VentaHistorialDto> getHistorial() {
         return ventaService.getHistorial();
     }

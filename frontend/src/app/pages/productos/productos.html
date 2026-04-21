@@ -62,7 +62,7 @@
       <div class="col-2">Acciones</div>
     </div>
 
-    <cdk-virtual-scroll-viewport itemSize="60" class="viewport" style="height: 720px">
+    <cdk-virtual-scroll-viewport itemSize="60" class="viewport" style="height: 700px">
       @for (prod of listaFiltrada(); track prod.id) {
         @let prodEditado = cambios().get(prod.id) ?? prod;
         <div

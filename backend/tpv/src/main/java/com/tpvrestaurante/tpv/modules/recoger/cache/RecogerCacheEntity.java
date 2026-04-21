@@ -2,7 +2,6 @@ package com.tpvrestaurante.tpv.modules.recoger.cache;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import org.hibernate.annotations.CreationTimestamp;
 
 @Entity
 @Table(name = "recoger_cache")
@@ -15,7 +14,6 @@ public class RecogerCacheEntity {
     @Column(name = "nombre", length = 45)
     private String nombre;
 
-    @CreationTimestamp
     @Column(name = "hora_recogida")
     private LocalDateTime horaRecogida;
 

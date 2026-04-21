@@ -10,10 +10,7 @@ import com.tpvrestaurante.tpv.modules.producto.join.ProductoCategoriaDTO;
 
 @Repository
 public interface ProductoRepository extends JpaRepository<ProductoEntity, Integer> {
-    @Query(value = """
-        SELECT p.id, p.nombre, p.precio, c.nombre as nombreCategoria
-        FROM producto p
-        LEFT JOIN categoria c ON p.categoria_id = c.id
-        """, nativeQuery = true)
+    @Query(value = "SELECT id, nombre, precio, nombre_categoria FROM vista_productos_categorias", nativeQuery = true)
     List<ProductoCategoriaDTO> findLista();
+
 }

@@ -1,36 +1,32 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { VentaDto } from './ventaDto';
-import { VentaService } from './venta-service';
+import { Component, computed, inject, OnInit } from '@angular/core';
+
 import { CommonModule } from '@angular/common';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { BotonAtras } from '../../components/boton-atras/boton-atras';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { VentaService } from './venta-service';
 
 @Component({
   selector: 'app-ventas',
-  imports: [CommonModule, BotonAtras, ScrollingModule],
+  imports: [CommonModule, BotonAtras, ScrollingModule, RouterOutlet, RouterLink],
   templateUrl: './ventas.html',
   styleUrl: './ventas.css',
 })
 export class Ventas implements OnInit {
-  private service = inject(VentaService);
+  public service = inject(VentaService);
 
-  public listaVentas = signal<VentaDto[]>([]);
+  ngOnInit(): void {}
 
-  ngOnInit(): void {
-    this.cargarHistorial();
-  }
+  totales = computed(() => {
+    const ventas = this.service.listaVentas();
 
-  cargarHistorial(): void {
-    this.service.findHistorial().subscribe({
-      next: (data) => {
-        this.listaVentas.set(data);
-      },
-      error: (err) => console.error('Error:', err),
-    });
-  }
-
-  getEtiqueta(venta: VentaDto): string {
-    if (venta.tipoServicio === 'DOMICILIO') return venta.referenciaId || '';
-    return `${venta.tipoServicio} ${venta.referenciaId}`;
-  }
+    return ventas.reduce(
+      (acc, v) => ({
+        efectivo: acc.efectivo + (v.pagoEfectivo ?? 0),
+        tarjeta: acc.tarjeta + (v.pagoTarjeta ?? 0),
+        total: acc.total + (v.montoTotalPagado ?? 0),
+      }),
+      { efectivo: 0, tarjeta: 0, total: 0 },
+    );
+  });
 }
