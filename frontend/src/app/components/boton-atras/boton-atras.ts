@@ -1,41 +1,37 @@
-import { Component, HostListener, OnDestroy, inject } from '@angular/core';
-import { Location } from '@angular/common';
+import { Component, HostListener, inject, OnDestroy } from '@angular/core';
 import { Dialog } from '@angular/cdk/dialog';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-boton-atras',
+  standalone: true,
   imports: [],
   templateUrl: './boton-atras.html',
   styleUrl: './boton-atras.css',
 })
 export class BotonAtras implements OnDestroy {
-  private location = inject(Location);
+  private router = inject(Router);
   private dialog = inject(Dialog);
 
   @HostListener('window:keydown.escape', ['$event'])
   handleKeyDown(event: Event) {
-    if (this.dialog.openDialogs.length > 0) return;
+    if (this.dialog.openDialogs.length) return;
 
     const activo = document.activeElement;
     const esInput =
       activo instanceof HTMLInputElement ||
-      activo instanceof HTMLSelectElement ||
-      activo instanceof HTMLTextAreaElement;
+      activo instanceof HTMLTextAreaElement ||
+      activo instanceof HTMLSelectElement;
 
-    if (esInput) {
-      (activo as HTMLElement).blur();
-      event.preventDefault();
-      event.stopPropagation();
-      return;
-    }
-    this.goBack();
+    if (esInput) (activo as HTMLElement).blur();
+    else this.goBack();
   }
 
-  goBack(): void {
-    this.location.back();
+  goBack() {
+    this.router.navigate(['/']);
   }
 
   ngOnDestroy(): void {
-    console.log('Botón eliminado y memoria liberada');
+    console.log('Botón eliminado');
   }
 }

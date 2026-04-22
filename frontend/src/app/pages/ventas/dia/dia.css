@@ -1,6 +1,6 @@
 /* --- TABLA Y VIRTUAL SCROLL --- */
 .viewport {
-  height: 700px; /* Ajustado a tu estilo en línea del HTML */
+  height: 600px;
   width: 100%;
   background: white;
   overflow-x: hidden;
@@ -16,98 +16,13 @@
   cursor: pointer;
 }
 
-/* --- BOTONES CABECERA (Estilo btn-primary cuadrado) --- */
+/* --- BOTONES EXTRA (Si usas btn-header fuera del selector) --- */
 .btn-header {
-  height: 60px;
-  width: 180px;
+  height: 40px; /* Ajustado para que combine con el selector */
+  padding: 0 20px;
   border: none;
-  border-right: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 0 !important;
   background-color: #0d6efd;
   color: white;
   font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-}
-
-.btn-header:hover {
-  background-color: #0b5ed7;
-  color: white;
-  cursor: pointer;
-}
-
-.btn-header:active {
-  background-color: #0a58ca;
-  transform: translateY(1px);
-}
-
-.btn-header:last-child {
-  border-right: none;
-}
-
-/* --- CALENDARIO DROPDOWN --- */
-.calendario-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
-  justify-items: center;
-}
-
-.btn-celda {
-  width: 35px;
-  height: 35px;
-  border: 1px solid #dee2e6;
-  background: #fff;
   border-radius: 4px;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-celda:hover {
-  background-color: #0d6efd;
-  color: white;
-  border-color: #0d6efd;
-}
-
-.dia-sem {
-  font-size: 0.7rem;
-  font-weight: bold;
-  color: #6c757d;
-  padding-bottom: 5px;
-}
-
-.btn-celda.active {
-  background-color: #0d6efd !important; /* Azul primario */
-  color: white !important;
-  border-color: #0d6efd !important;
-  font-weight: bold;
-}
-
-/* Para los espacios vacíos del calendario */
-.btn-celda.vacio {
-  border: none;
-  background: transparent;
-  cursor: default;
-  pointer-events: none;
-}
-
-.scroll-anio {
-  max-height: 200px; /* AQUÍ LIMITAS LA ALTURA */
-  overflow-y: auto; /* ACTIVA EL SCROLL */
-  min-width: 110px;
-}
-
-/* Opcional: estilizar el scroll para que sea fino */
-.scroll-anio::-webkit-scrollbar {
-  width: 5px;
-}
-.scroll-anio::-webkit-scrollbar-thumb {
-  background: #0d6efd;
-  border-radius: 10px;
 }

@@ -1,14 +1,28 @@
-.scroll-anio {
-  max-height: 200px; /* AQUÍ LIMITAS LA ALTURA */
-  overflow-y: auto; /* ACTIVA EL SCROLL */
-  min-width: 110px;
+/* --- TABLA Y VIRTUAL SCROLL --- */
+.viewport {
+  height: 600px;
+  width: 100%;
+  background: white;
+  overflow-x: hidden;
 }
 
-/* Opcional: estilizar el scroll para que sea fino */
-.scroll-anio::-webkit-scrollbar {
-  width: 5px;
+.data-row {
+  height: 50px;
+  transition: background-color 0.2s;
 }
-.scroll-anio::-webkit-scrollbar-thumb {
-  background: #0d6efd;
-  border-radius: 10px;
+
+.data-row:hover {
+  background-color: #f8f9fa !important;
+  cursor: pointer;
+}
+
+/* --- BOTONES EXTRA (Si usas btn-header fuera del selector) --- */
+.btn-header {
+  height: 40px; /* Ajustado para que combine con el selector */
+  padding: 0 20px;
+  border: none;
+  background-color: #0d6efd;
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
 }

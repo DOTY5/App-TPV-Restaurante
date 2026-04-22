@@ -2,99 +2,59 @@
   <div class="d-flex justify-content-between align-items-center w-100 px-5 py-2">
     <h3 class="mb-0 fw-bold">Resumen del mes</h3>
     <div class="d-flex gap-2">
-      <button class="btn btn-outline-primary fw-bold" style="width: 180px" (click)="filtrarMes()">
+      <button
+        class="btn btn-outline-primary fw-bold"
+        style="width: 180px"
+        (click)="filtrarMes(selector)"
+      >
         🗓️ Este Mes
       </button>
 
-      <div class="btn-group shadow-sm">
-        <button class="btn btn-outline-primary fw-bold" (click)="navegarMes(-1)">◀</button>
-
-        <select
-          class="form-select fw-bold border-primary text-primary"
-          style="width: 140px; border-radius: 0"
-          (change)="cambiarMes($any($event.target).value)"
-        >
-          @for (m of meses; track m.valor) {
-            <option [value]="m.valor" [selected]="m.valor === mesActual">
-              {{ m.nombre }}
-            </option>
-          }
-        </select>
-
-        <button class="btn btn-outline-primary fw-bold" (click)="navegarMes(1)">▶</button>
-      </div>
-
-      <div class="dropdown btn-group shadow-sm">
-        <button class="btn btn-outline-primary fw-bold" (click)="cambiarAnio(-1)">◀</button>
-
-        <button
-          class="btn btn-outline-primary fw-bold dropdown-toggle"
-          style="width: 110px; border-radius: 0"
-          data-bs-toggle="dropdown"
-          (click)="centrarAnio(menu)"
-        >
-          {{ anioActual }}
-        </button>
-
-        <div class="dropdown-menu shadow border-primary scroll-anio" #menu>
-          @for (a of anios; track a) {
-            <button
-              class="dropdown-item text-center fw-bold"
-              [class.active]="a === anioActual"
-              (click)="seleccionarAnio(a)"
-            >
-              {{ a }}
-            </button>
-          }
-        </div>
-
-        <button class="btn btn-outline-primary fw-bold" (click)="cambiarAnio(1)">▶</button>
-      </div>
+      <app-selector-fechas #selector [verDia]="false" (cambioFecha)="manejarCambioFecha($event)" />
 
       <button class="btn btn-primary fw-bold" style="width: 180px" (click)="cargarHistorial()">
         📋 Todo el Historial
       </button>
     </div>
   </div>
-</div>
 
-<div class="card shadow-sm">
-  <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-3">
-    <div class="col-2">Fecha</div>
-    <div class="col-1">Tickets</div>
-    <div class="col-2">Efectivo</div>
-    <div class="col-2">Tarjeta</div>
-    <div class="col-1">Otro</div>
-    <div class="col-2">Total Pagado</div>
-    <div class="col-2">Total Bruto</div>
+  <div class="card shadow-sm">
+    <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-3">
+      <div class="col-2">Fecha</div>
+      <div class="col-1">Tickets</div>
+      <div class="col-2">Efectivo</div>
+      <div class="col-2">Tarjeta</div>
+      <div class="col-1">Otro</div>
+      <div class="col-2">Total Pagado</div>
+      <div class="col-2">Total Bruto</div>
+    </div>
+
+    <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
+      @for (resumen of service.datos(); track resumen.fecha) {
+        <div
+          class="row g-0 data-row border-bottom text-center align-items-center px-3 bg-white"
+          style="height: 50px"
+        >
+          <div class="col-2 fw-bold text-primary">{{ resumen.fecha | date: 'dd/MM/yyyy' }}</div>
+          <div class="col-1">
+            <span class="badge bg-secondary rounded-pill">{{ resumen.cantidadTickets }}</span>
+          </div>
+          <div class="col-2">{{ resumen.totalEfectivo | number: '1.2-2' }}€</div>
+          <div class="col-2">{{ resumen.totalTarjeta | number: '1.2-2' }}€</div>
+          <div class="col-1">{{ resumen.totalOtro | number: '1.2-2' }}€</div>
+          <div class="col-2 text-success fw-bold">
+            {{ resumen.totalPagado | currency: 'EUR' }}
+          </div>
+          <div class="col-2 fw-bold text-dark">
+            {{ resumen.totalBruto | currency: 'EUR' }}
+          </div>
+        </div>
+      } @empty {
+        <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted">
+          <i class="bi bi-calendar-x mb-2" style="font-size: 2rem"></i>
+          <p class="fw-bold">No hay datos para este mes</p>
+        </div>
+      }
+    </cdk-virtual-scroll-viewport>
   </div>
-
-  <!-- Importante: Usar listaResumen() que es la señal computed -->
-  <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
-    @for (resumen of service.datos(); track resumen.fecha) {
-      <div
-        class="row g-0 data-row border-bottom text-center align-items-center px-3 bg-white"
-        style="height: 50px"
-      >
-        <div class="col-2 fw-bold text-primary">{{ resumen.fecha | date: 'dd/MM/yyyy' }}</div>
-        <div class="col-1">
-          <span class="badge bg-secondary rounded-pill">{{ resumen.cantidadTickets }}</span>
-        </div>
-        <div class="col-2">{{ resumen.totalEfectivo | number: '1.2-2' }}€</div>
-        <div class="col-2">{{ resumen.totalTarjeta | number: '1.2-2' }}€</div>
-        <div class="col-1">{{ resumen.totalOtro | number: '1.2-2' }}€</div>
-        <div class="col-2 text-success fw-bold">
-          {{ resumen.totalPagado | currency: 'EUR' }}
-        </div>
-        <div class="col-2 fw-bold text-dark">
-          {{ resumen.totalBruto | currency: 'EUR' }}
-        </div>
-      </div>
-    } @empty {
-      <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted">
-        <i class="bi bi-calendar-x mb-2" style="font-size: 2rem"></i>
-        <p class="fw-bold">No hay datos para este mes</p>
-      </div>
-    }
-  </cdk-virtual-scroll-viewport>
 </div>

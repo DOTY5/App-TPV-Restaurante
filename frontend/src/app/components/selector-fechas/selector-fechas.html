@@ -1,0 +1,87 @@
+<div class="d-flex gap-2">
+  @if (verDia) {
+    <div class="btn-group shadow-sm">
+      <button class="btn btn-outline-primary fw-bold" (click)="navegarDia(-1)">◀</button>
+
+      <!-- Este contenedor maneja el dropdown -->
+      <div class="btn-group">
+        <button
+          class="btn btn-outline-primary fw-bold dropdown-toggle"
+          style="width: 120px; border-radius: 0"
+          data-bs-toggle="dropdown"
+        >
+          📅 {{ textoDia }}
+        </button>
+        <div class="dropdown-menu p-3 shadow border-0" style="min-width: 300px">
+          <h6 class="dropdown-header text-center mb-2 text-primary fw-bold">Días del Mes</h6>
+          <div class="calendario-grid">
+            <div class="dia-sem">L</div>
+            <div class="dia-sem">M</div>
+            <div class="dia-sem">X</div>
+            <div class="dia-sem">J</div>
+            <div class="dia-sem">V</div>
+            <div class="dia-sem">S</div>
+            <div class="dia-sem">D</div>
+            @for (d of diasDelMes; track $index) {
+              @if (d) {
+                <button class="btn-celda" [class.active]="d === diaActual" (click)="cambiarDia(d)">
+                  {{ d }}
+                </button>
+              } @else {
+                <div class="btn-celda vacio"></div>
+              }
+            }
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-outline-primary fw-bold" (click)="navegarDia(1)">▶</button>
+    </div>
+  }
+
+  @if (verMes) {
+    <div class="btn-group shadow-sm">
+      <button class="btn btn-outline-primary fw-bold" (click)="navegarMes(-1)">◀</button>
+      <select
+        class="form-select fw-bold border-primary text-primary"
+        style="width: 140px; border-radius: 0"
+        (change)="cambiarMes($any($event.target).value)"
+      >
+        @for (m of meses; track m.valor) {
+          <option [value]="m.valor" [selected]="m.valor === mesActual">{{ m.nombre }}</option>
+        }
+      </select>
+      <button class="btn btn-outline-primary fw-bold" (click)="navegarMes(1)">▶</button>
+    </div>
+  }
+
+  @if (verAnio) {
+    <div class="btn-group shadow-sm">
+      <button class="btn btn-outline-primary fw-bold" (click)="cambiarAnio(-1)">◀</button>
+
+      <div class="btn-group">
+        <button
+          class="btn btn-outline-primary fw-bold dropdown-toggle"
+          style="width: 110px; border-radius: 0"
+          data-bs-toggle="dropdown"
+          (click)="centrarAnio(menu)"
+        >
+          {{ anioActual }}
+        </button>
+        <div class="dropdown-menu shadow border-primary scroll-anio" #menu>
+          @for (a of anios; track a) {
+            <button
+              class="dropdown-item text-center fw-bold"
+              [class.active]="a === anioActual"
+              (click)="seleccionarAnio(a)"
+            >
+              {{ a }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <button class="btn btn-outline-primary fw-bold" (click)="cambiarAnio(1)">▶</button>
+    </div>
+  }
+</div>

@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 @Component({
@@ -8,34 +8,24 @@ import { Router, RouterLink } from '@angular/router';
   styleUrl: './inicio.css',
 })
 export class Inicio {
-  constructor(private router: Router) {}
+  private router = inject(Router);
 
   @HostListener('window:keydown', ['$event'])
   handleKeyDown(event: KeyboardEvent) {
     if (event.target instanceof HTMLInputElement) return;
 
-    switch (event.key) {
-      case 'Escape':
-        this.router.navigate(['/caja']);
-        break;
-      case '1':
-        this.router.navigate(['/ventas']);
-        break;
-      case '2':
-        this.router.navigate(['/productos']);
-        break;
-      case '3':
-        this.router.navigate(['/categorias']);
-        break;
-      case '4':
-        this.router.navigate(['/perfil']);
-        break;
-      case '5':
-        this.router.navigate(['/clientes']);
-        break;
-      case '6':
-        this.router.navigate(['/calles']);
-        break;
+    const routes: Record<string, string> = {
+      Escape: '/caja',
+      '1': '/ventas',
+      '2': '/productos',
+      '3': '/categorias',
+      '4': '/perfil',
+      '5': '/clientes',
+      '6': '/calles',
+    };
+
+    if (routes[event.key]) {
+      this.router.navigate([routes[event.key]]);
     }
   }
 }
