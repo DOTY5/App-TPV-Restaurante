@@ -3,6 +3,7 @@ package com.tpvrestaurante.tpv.modules.venta;
 import org.springframework.web.bind.annotation.*;
 
 import com.tpvrestaurante.tpv.modules.venta.historial.VentaHistorialDto;
+import com.tpvrestaurante.tpv.modules.venta.historial.VentaResumenMensualDto;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -25,6 +26,11 @@ public class VentaController {
     @GetMapping("/reporte/mes")
     public List<VentaHistorialDto> getMes() {
         return ventaService.getHistorialMes();
+    }
+
+    @GetMapping("/reporte/agrupado")
+    public List<VentaResumenMensualDto> getHistorialAgrupado() {
+        return ventaService.getHistorialAgrupado();
     }
 
     @GetMapping("/reporte/rango")

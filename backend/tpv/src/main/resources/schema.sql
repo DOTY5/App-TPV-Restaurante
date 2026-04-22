@@ -207,3 +207,17 @@ SELECT
 FROM producto p
 LEFT JOIN categoria c ON p.categoria_id = c.id;
 
+CREATE OR REPLACE VIEW vista_resumen_mensual AS
+SELECT 
+    YEAR(v.fecha_emision) AS anio,
+    MONTH(v.fecha_emision) AS mes_num,
+    COUNT(v.id) AS cantidad_tickets,
+    SUM(t.pago_efectivo) AS total_efectivo,
+    SUM(t.pago_tarjeta) AS total_tarjeta,
+    SUM(t.pago_otro) AS total_otro,
+    SUM(t.monto_total_pagado) AS total_pagado,
+    SUM(v.monto_total_bruto) AS total_bruto
+FROM venta v
+LEFT JOIN transaccion t ON v.id = t.venta_id
+GROUP BY YEAR(v.fecha_emision), MONTH(v.fecha_emision)
+ORDER BY anio DESC, mes_num DESC;

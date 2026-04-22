@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.tpvrestaurante.tpv.modules.venta.historial.VentaHistorialDto;
+import com.tpvrestaurante.tpv.modules.venta.historial.VentaResumenMensualDto;
 
 @Repository
 public interface VentaRepository extends JpaRepository<VentaEntity, Long> {
@@ -17,5 +18,8 @@ public interface VentaRepository extends JpaRepository<VentaEntity, Long> {
 
     @Query(value = "SELECT * FROM vista_historial_ventas WHERE fecha_emision BETWEEN :inicio AND :fin ORDER BY fecha_emision ASC", nativeQuery = true)
     List<VentaHistorialDto> findHistorialPorRango(@Param("inicio") LocalDateTime inicio, @Param("fin") LocalDateTime fin);
+
+    @Query(value = "SELECT * FROM vista_resumen_mensual", nativeQuery = true)
+    List<VentaResumenMensualDto> findHistorialAgrupado();
 
 }

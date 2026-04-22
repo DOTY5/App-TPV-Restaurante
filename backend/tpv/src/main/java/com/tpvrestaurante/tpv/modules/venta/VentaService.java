@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 
 import com.tpvrestaurante.tpv.modules.venta.historial.VentaHistorialDto;
+import com.tpvrestaurante.tpv.modules.venta.historial.VentaResumenMensualDto;
 
 @Service
 public class VentaService {
@@ -27,6 +28,10 @@ public class VentaService {
 
     public List<VentaHistorialDto> getHistorial() {
         return repo.findHistorialCompleto();
+    }
+    
+    public List<VentaResumenMensualDto> getHistorialAgrupado() {
+        return repo.findHistorialAgrupado();
     }
 
     public List<VentaHistorialDto> getHistorialDia() {

@@ -26,6 +26,10 @@ export class VentaService {
     return this.api.get<VentaDto[]>('ventas/reporte/mes');
   }
 
+  getHistorialAgrupado() {
+    return this.api.get<VentaDto[]>('ventas/reporte/agrupado');
+  }
+
   filtrarPorFecha(fecha: string) {
     const inicio = `${fecha}T01:00:00`;
     const d = new Date(fecha);
@@ -42,6 +46,17 @@ export class VentaService {
 
     const d = new Date(fecha);
     d.setMonth(d.getMonth() + 1);
+    const fin = `${d.toISOString().split('T')[0]}T01:00:00`;
+
+    return this.api.get<VentaDto[]>(`ventas/reporte/rango?inicio=${inicio}&fin=${fin}`);
+  }
+
+  filtrarPorAnio(fecha: string) {
+    const inicio = `${fecha}T01:00:00`;
+
+    const d = new Date(fecha);
+    d.setFullYear(d.getFullYear() + 1);
+
     const fin = `${d.toISOString().split('T')[0]}T01:00:00`;
 
     return this.api.get<VentaDto[]>(`ventas/reporte/rango?inicio=${inicio}&fin=${fin}`);

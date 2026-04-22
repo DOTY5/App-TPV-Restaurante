@@ -10,6 +10,7 @@ import { Categorias } from './pages/categorias/categorias';
 import { Calles } from './pages/calles/calles';
 import { Dia } from './pages/ventas/dia/dia';
 import { Mes } from './pages/ventas/mes/mes';
+import { Anio } from './pages/ventas/anio/anio';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -21,6 +22,7 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dia', pathMatch: 'full' },
       { path: 'dia', component: Dia },
       { path: 'mes', component: Mes },
+      { path: 'anio', component: Anio },
     ],
   },
   { path: 'productos', component: Productos },

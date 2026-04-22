@@ -30,18 +30,12 @@ export class Mes implements OnInit {
     });
   }
 
-  cargarHistorial() {
-    this.service.findHistorial().subscribe((data) => {
-      this.service.datos.set(this.procesarVentas(data));
-    });
-  }
-
   private procesarVentas(ventas: VentaDto[]): ResumenVentaDto[] {
-    const mapa = new Map<string, ResumenVentaDto>();
-    ventas.forEach((v) => {
-      if (!v.fechaEmision) return;
-      const fecha = v.fechaEmision.split('T')[0];
-      const item = mapa.get(fecha) || {
+    const mapa = ventas.reduce((acc, v) => {
+      const fecha = v.fechaEmision?.split('T')[0];
+      if (!fecha) return acc;
+
+      const item = acc.get(fecha) ?? {
         fecha,
         totalEfectivo: 0,
         totalTarjeta: 0,
@@ -50,14 +44,17 @@ export class Mes implements OnInit {
         totalBruto: 0,
         cantidadTickets: 0,
       };
+
       item.totalEfectivo += v.pagoEfectivo ?? 0;
       item.totalTarjeta += v.pagoTarjeta ?? 0;
       item.totalOtro += v.pagoOtro ?? 0;
       item.totalPagado += v.montoTotalPagado ?? 0;
       item.totalBruto += v.montoTotalBruto ?? 0;
       item.cantidadTickets++;
-      mapa.set(fecha, item);
-    });
-    return Array.from(mapa.values()).sort((a, b) => b.fecha.localeCompare(a.fecha));
+
+      return acc.set(fecha, item);
+    }, new Map<string, ResumenVentaDto>());
+
+    return [...mapa.values()].sort((a, b) => b.fecha.localeCompare(a.fecha));
   }
 }
