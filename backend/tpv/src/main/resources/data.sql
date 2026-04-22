@@ -16,7 +16,7 @@ MERGE INTO producto (id, nombre, precio, categoria_id, codigo, estado) KEY(id) V
 (17, 'Ensalada César', 8.50, 5, 17, TRUE), (18, 'Tarta Queso', 5.50, 6, 18, TRUE), (19, 'Brownie Nutella', 5.00, 6, 19, TRUE), (20, 'Café Solo', 1.20, 7, 20, TRUE);
 
 
--- 1. Pedidos con lógica de teléfono
+-- 1. Pedidos (Teléfonos limpios)
 MERGE INTO pedido (id, usuario_id, tipo_servicio, referencia_id, fecha)
 KEY(id)
 SELECT id, uid, tipo, 
@@ -33,28 +33,37 @@ FROM (
     FROM SYSTEM_RANGE(0, 5474)
 );
 
--- 2. Ventas (Simple)
+-- 2. Ventas
 MERGE INTO venta (id, pedido_id, n_ticket, monto_total_bruto, monto_descuento, iva, fecha_emision)
 KEY(id)
 SELECT id, id, CAST(id AS VARCHAR), ROUND(RAND() * 50 + 10, 2), 0.00, 10.00, fecha
 FROM pedido;
 
--- 3. Transacciones (Cuadrando montos y etiquetas)
+-- 3. Transacciones (SIN NEGATIVOS y con suma exacta)
 MERGE INTO transaccion (id, venta_id, pago_efectivo, pago_tarjeta, pago_otro, referencia, fecha)
 KEY(id)
-SELECT v_id, v_id, efe, tar, 0.00,
-       CASE 
-           WHEN efe > 0 AND tar > 0 THEN 'Mixto'
-           WHEN efe > 0 THEN 'Efectivo'
-           ELSE 'Tarjeta'
-       END,
-       fec
+SELECT 
+    v_id, 
+    v_id, 
+    efe, 
+    (total - efe) AS tar, -- La tarjeta es el RESTO, nunca será negativa
+    0.00,
+    CASE 
+        WHEN efe = 0 THEN 'Tarjeta'
+        WHEN efe = total THEN 'Efectivo'
+        ELSE 'Mixto'
+    END,
+    fec
 FROM (
     SELECT 
-        id AS v_id,
-        monto_total_bruto AS total,
-        ROUND(RAND() * monto_total_bruto, 2) AS efe,
-        (monto_total_bruto - ROUND(RAND() * monto_total_bruto, 2)) AS tar,
-        fecha_emision AS fec
+        id AS v_id, 
+        monto_total_bruto AS total, 
+        fecha_emision AS fec,
+        -- Lógica de distribución:
+        CASE 
+            WHEN RAND() < 0.4 THEN 0.00           -- 40% Solo Tarjeta
+            WHEN RAND() < 0.8 THEN monto_total_bruto -- 40% Solo Efectivo
+            ELSE ROUND(RAND() * monto_total_bruto, 2) -- 20% Mixto
+        END AS efe
     FROM venta
 );

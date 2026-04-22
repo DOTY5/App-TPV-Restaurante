@@ -38,8 +38,10 @@
   <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
     @for (resumen of service.datos(); track $index) {
       <div
-        class="row g-0 data-row border-bottom text-center align-items-center px-3 bg-white"
-        style="height: 50px"
+        class="row g-0 data-row border-bottom text-center align-items-center px-3"
+        [class.fila-activa]="indiceSeleccionado === $index"
+        style="height: 50px; cursor: pointer"
+        (click)="manejarClic(resumen, $index)"
       >
         <div class="col-2 fw-bold text-primary">
           {{ resumen.mes }} <span class="text-muted fw-normal"> - {{ resumen.anio }}</span>

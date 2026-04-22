@@ -11,7 +11,13 @@
         🗓️ Este Mes
       </button>
 
-      <app-selector-fechas #selector [verDia]="false" (cambioFecha)="manejarCambioFecha($event)" />
+      <app-selector-fechas
+        #selector
+        [verDia]="false"
+        [anioActual]="anioUrl"
+        [mesActual]="mesUrl"
+        (cambioFecha)="manejarCambioFecha($event)"
+      />
     </div>
   </div>
 </div>
@@ -30,8 +36,10 @@
   <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
     @for (resumen of service.datos(); track resumen.fecha) {
       <div
-        class="row g-0 data-row border-bottom text-center align-items-center px-3 bg-white"
-        style="height: 50px"
+        class="row g-0 data-row border-bottom text-center align-items-center px-3"
+        [class.fila-activa]="indiceSeleccionado === $index"
+        style="height: 50px; cursor: pointer"
+        (click)="manejarClic(resumen, $index)"
       >
         <div class="col-2 fw-bold text-primary">{{ resumen.fecha | date: 'dd/MM/yyyy' }}</div>
         <div class="col-1">

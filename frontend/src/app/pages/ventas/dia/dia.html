@@ -11,7 +11,14 @@
         📅 Ventas de Hoy
       </button>
 
-      <app-selector-fechas #selector [verDia]="true" (cambioFecha)="manejarCambioFecha($event)" />
+      <app-selector-fechas
+        #selector
+        [verDia]="true"
+        [anioActual]="anioUrl"
+        [mesActual]="mesUrl"
+        [diaActual]="diaUrl"
+        (cambioFecha)="manejarCambioFecha($event)"
+      />
     </div>
   </div>
 </div>

@@ -15,11 +15,11 @@ export class SelectorFechas implements OnInit {
 
   @Output() cambioFecha = new EventEmitter<{ anio: number; mes: string; dia: number }>();
 
-  diaActual: number = new Date().getDate();
+  @Input() diaActual: number = new Date().getDate();
   diasDelMes: (number | null)[] = [];
   textoDia: string = '';
 
-  mesActual = String(new Date().getMonth() + 1).padStart(2, '0');
+  @Input() mesActual = String(new Date().getMonth() + 1).padStart(2, '0');
   meses = Array.from({ length: 12 }, (_, i) => ({
     valor: String(i + 1).padStart(2, '0'),
     nombre: new Intl.DateTimeFormat('es-ES', { month: 'long' })
@@ -27,7 +27,7 @@ export class SelectorFechas implements OnInit {
       .replace(/^\w/, (c) => c.toUpperCase()),
   }));
 
-  anioActual = new Date().getFullYear();
+  @Input() anioActual = new Date().getFullYear();
   anios: number[] = [];
 
   ngOnInit(): void {
@@ -115,7 +115,7 @@ export class SelectorFechas implements OnInit {
     this.notificarCambio();
   }
 
-  reseteatAHoy() {
+  resetHoy() {
     const hoy = new Date();
     this.anioActual = hoy.getFullYear();
     this.mesActual = String(hoy.getMonth() + 1).padStart(2, '0');
@@ -123,6 +123,7 @@ export class SelectorFechas implements OnInit {
     this.textoDia = `Día ${this.diaActual}`;
     this.generarAniosDinamicos();
     this.actualizarCalendario();
+    this.notificarCambio();
   }
 
   centrarAnio(contenedor: HTMLElement) {

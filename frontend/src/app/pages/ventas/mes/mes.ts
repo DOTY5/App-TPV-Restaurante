@@ -1,6 +1,7 @@
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { VentaService } from '../venta-service';
 import { ResumenVentaDto, VentaDto } from '../ventaDto';
 import { SelectorFechas } from '../../../components/selector-fechas/selector-fechas';
@@ -14,7 +15,44 @@ import { SelectorFechas } from '../../../components/selector-fechas/selector-fec
 export class Mes implements OnInit {
   public service = inject(VentaService);
 
-  ngOnInit() {}
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+
+  public anioUrl = new Date().getFullYear();
+  public mesUrl = String(new Date().getMonth() + 1).padStart(2, '0');
+
+  indiceSeleccionado: number | null = null;
+
+  ngOnInit() {
+    const params = this.route.snapshot.queryParams;
+    if (params['anio'] && params['mes']) {
+      this.anioUrl = Number(params['anio']);
+      this.mesUrl = params['mes'].toString().padStart(2, '0');
+
+      this.manejarCambioFecha({
+        anio: this.anioUrl,
+        mes: this.mesUrl,
+      });
+    }
+  }
+
+  manejarClic(resumen: ResumenVentaDto, index: number) {
+    if (this.indiceSeleccionado === index) this.irADetalleDia(resumen);
+    else this.indiceSeleccionado = index;
+  }
+
+  irADetalleDia(resumen: any) {
+    const [anio, mes, dia] = resumen.fecha.split('-');
+
+    this.router.navigate(['../dia'], {
+      relativeTo: this.route,
+      queryParams: {
+        anio: anio,
+        mes: mes,
+        dia: dia,
+      },
+    });
+  }
 
   manejarCambioFecha(event: { anio: number; mes: string }) {
     const fechaBusqueda = `${event.anio}-${event.mes}-01`;
@@ -24,10 +62,7 @@ export class Mes implements OnInit {
   }
 
   filtrarMes(selector: any) {
-    selector.reseteatAHoy();
-    this.service.getMes().subscribe((data) => {
-      this.service.datos.set(this.procesarVentas(data));
-    });
+    selector.resetHoy();
   }
 
   private procesarVentas(ventas: VentaDto[]): ResumenVentaDto[] {

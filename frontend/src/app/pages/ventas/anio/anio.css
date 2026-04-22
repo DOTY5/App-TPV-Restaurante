@@ -7,13 +7,19 @@
 }
 
 .data-row {
-  height: 50px;
-  transition: background-color 0.2s;
+  background-color: white;
+  transition: background-color 0.1s;
+  user-select: none; /* Para que el doble clic no seleccione el texto */
 }
 
 .data-row:hover {
-  background-color: #f8f9fa !important;
-  cursor: pointer;
+  background-color: #f8f9fa;
+}
+
+/* Esta es la clase que deja el color marcado */
+.fila-activa {
+  background-color: #e7f1ff !important; /* Azul claro */
+  box-shadow: inset 4px 0 0 0 #0d6efd; /* Línea azul a la izquierda */
 }
 
 /* --- BOTONES EXTRA (Si usas btn-header fuera del selector) --- */

@@ -4,6 +4,7 @@ import { VentaDto } from '../ventaDto';
 import { CommonModule } from '@angular/common';
 import { VentaService } from '../venta-service';
 import { SelectorFechas } from '../../../components/selector-fechas/selector-fechas';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-dia',
@@ -14,7 +15,27 @@ import { SelectorFechas } from '../../../components/selector-fechas/selector-fec
 export class Dia implements OnInit {
   public service = inject(VentaService);
 
-  ngOnInit(): void {}
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+
+  public anioUrl = new Date().getFullYear();
+  public mesUrl = String(new Date().getMonth() + 1).padStart(2, '0');
+  public diaUrl = new Date().getDate();
+
+  ngOnInit() {
+    const params = this.route.snapshot.queryParams;
+    if (params['anio'] && params['mes'] && params['dia']) {
+      this.anioUrl = Number(params['anio']);
+      this.mesUrl = params['mes'].toString().padStart(2, '0');
+      this.diaUrl = Number(params['dia']);
+
+      this.manejarCambioFecha({
+        anio: this.anioUrl,
+        mes: this.mesUrl,
+        dia: this.diaUrl,
+      });
+    }
+  }
 
   manejarCambioFecha(event: { anio: number; mes: string; dia: number }) {
     const fecha = `${event.anio}-${event.mes}-${String(event.dia).padStart(2, '0')}`;
@@ -24,7 +45,7 @@ export class Dia implements OnInit {
   }
 
   filtrarHoy(selector: any): void {
-    selector.reseteatAHoy();
+    selector.resetHoy();
 
     this.service.getDia().subscribe((data) => {
       this.service.datos.set(data);

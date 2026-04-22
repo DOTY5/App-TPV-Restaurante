@@ -4,6 +4,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { VentaService } from '../venta-service';
 import { VentaDto } from '../ventaDto';
 import { SelectorFechas } from '../../../components/selector-fechas/selector-fechas';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-anio',
@@ -15,8 +16,28 @@ import { SelectorFechas } from '../../../components/selector-fechas/selector-fec
 export class Anio implements OnInit {
   public service = inject(VentaService);
 
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+
+  indiceSeleccionado: number | null = null;
+
   ngOnInit() {
     this.filtrarEsteAnio;
+  }
+
+  manejarClic(resumen: any, index: number) {
+    if (this.indiceSeleccionado === index) this.irADetalleMes(resumen);
+    else this.indiceSeleccionado = index;
+  }
+
+  irADetalleMes(resumen: any) {
+    this.router.navigate(['../mes'], {
+      relativeTo: this.route,
+      queryParams: {
+        mes: resumen.mesNum,
+        anio: resumen.anio,
+      },
+    });
   }
 
   private agruparVentasManual(ventas: VentaDto[]): any[] {
@@ -75,7 +96,7 @@ export class Anio implements OnInit {
   }
 
   filtrarEsteAnio(selector: any) {
-    selector.reseteatAHoy();
+    selector.resetHoy();
 
     const anioActual = new Date().getFullYear();
     const fechaInicio = `${anioActual}-01-01`;
