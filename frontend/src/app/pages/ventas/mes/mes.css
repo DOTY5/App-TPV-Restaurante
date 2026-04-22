@@ -1,0 +1,14 @@
+.scroll-anio {
+  max-height: 200px; /* AQUÍ LIMITAS LA ALTURA */
+  overflow-y: auto; /* ACTIVA EL SCROLL */
+  min-width: 110px;
+}
+
+/* Opcional: estilizar el scroll para que sea fino */
+.scroll-anio::-webkit-scrollbar {
+  width: 5px;
+}
+.scroll-anio::-webkit-scrollbar-thumb {
+  background: #0d6efd;
+  border-radius: 10px;
+}

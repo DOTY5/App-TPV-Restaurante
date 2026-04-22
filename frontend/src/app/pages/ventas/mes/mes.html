@@ -5,6 +5,52 @@
       <button class="btn btn-outline-primary fw-bold" style="width: 180px" (click)="filtrarMes()">
         🗓️ Este Mes
       </button>
+
+      <div class="btn-group shadow-sm">
+        <button class="btn btn-outline-primary fw-bold" (click)="navegarMes(-1)">◀</button>
+
+        <select
+          class="form-select fw-bold border-primary text-primary"
+          style="width: 140px; border-radius: 0"
+          (change)="cambiarMes($any($event.target).value)"
+        >
+          @for (m of meses; track m.valor) {
+            <option [value]="m.valor" [selected]="m.valor === mesActual">
+              {{ m.nombre }}
+            </option>
+          }
+        </select>
+
+        <button class="btn btn-outline-primary fw-bold" (click)="navegarMes(1)">▶</button>
+      </div>
+
+      <div class="dropdown btn-group shadow-sm">
+        <button class="btn btn-outline-primary fw-bold" (click)="cambiarAnio(-1)">◀</button>
+
+        <button
+          class="btn btn-outline-primary fw-bold dropdown-toggle"
+          style="width: 110px; border-radius: 0"
+          data-bs-toggle="dropdown"
+          (click)="centrarAnio(menu)"
+        >
+          {{ anioActual }}
+        </button>
+
+        <div class="dropdown-menu shadow border-primary scroll-anio" #menu>
+          @for (a of anios; track a) {
+            <button
+              class="dropdown-item text-center fw-bold"
+              [class.active]="a === anioActual"
+              (click)="seleccionarAnio(a)"
+            >
+              {{ a }}
+            </button>
+          }
+        </div>
+
+        <button class="btn btn-outline-primary fw-bold" (click)="cambiarAnio(1)">▶</button>
+      </div>
+
       <button class="btn btn-primary fw-bold" style="width: 180px" (click)="cargarHistorial()">
         📋 Todo el Historial
       </button>
@@ -25,7 +71,7 @@
 
   <!-- Importante: Usar listaResumen() que es la señal computed -->
   <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
-    @for (resumen of listaResumen(); track resumen.fecha) {
+    @for (resumen of service.datos(); track resumen.fecha) {
       <div
         class="row g-0 data-row border-bottom text-center align-items-center px-3 bg-white"
         style="height: 50px"

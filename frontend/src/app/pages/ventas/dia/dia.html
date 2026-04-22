@@ -14,7 +14,7 @@
           style="width: 120px; border-radius: 0"
           data-bs-toggle="dropdown"
         >
-          📅 {{ textoBotonDia }}
+          📅 {{ textoDia }}
         </button>
         <button class="btn btn-outline-primary fw-bold rounded-end" (click)="navegarDia(1)">
           ▶
@@ -31,32 +31,61 @@
             <div class="dia-sem">S</div>
             <div class="dia-sem">D</div>
 
-            @for (d of diasDelMes; track d) {
-              <button class="btn-celda" [class.active]="d === dia" (click)="cambiarDia(d)">
-                {{ d }}
-              </button>
+            @for (d of diasDelMes; track $index) {
+              @if (d) {
+                <button class="btn-celda" [class.active]="d === diaActual" (click)="cambiarDia(d)">
+                  {{ d }}
+                </button>
+              } @else {
+                <div class="btn-celda vacio"></div>
+              }
             }
           </div>
         </div>
       </div>
 
-      <select
-        class="form-select fw-bold border-primary text-primary"
-        style="width: 180px"
-        (change)="cambiarMes($any($event.target).value)"
-      >
-        @for (m of meses; track m.valor) {
-          <option [value]="m.valor" [selected]="m.valor === mesActual">
-            {{ m.nombre }}
-          </option>
-        }
-      </select>
-
       <div class="btn-group shadow-sm">
+        <button class="btn btn-outline-primary fw-bold" (click)="navegarMes(-1)">◀</button>
+
+        <select
+          class="form-select fw-bold border-primary text-primary"
+          style="width: 140px; border-radius: 0"
+          (change)="cambiarMes($any($event.target).value)"
+        >
+          @for (m of meses; track m.valor) {
+            <option [value]="m.valor" [selected]="m.valor === mesActual">
+              {{ m.nombre }}
+            </option>
+          }
+        </select>
+
+        <button class="btn btn-outline-primary fw-bold" (click)="navegarMes(1)">▶</button>
+      </div>
+
+      <div class="dropdown btn-group shadow-sm">
         <button class="btn btn-outline-primary fw-bold" (click)="cambiarAnio(-1)">◀</button>
-        <button class="btn btn-primary fw-bold" style="width: 100px" disabled>
+
+        <button
+          class="btn btn-outline-primary fw-bold dropdown-toggle"
+          style="width: 110px; border-radius: 0"
+          data-bs-toggle="dropdown"
+          (click)="centrarAnio(menu)"
+        >
           {{ anioActual }}
         </button>
+
+        <div class="dropdown-menu shadow border-primary scroll-anio" #menu>
+          @for (a of anios; track a) {
+            <button
+              class="dropdown-item text-center fw-bold"
+              [class.active]="a === anioActual"
+              (click)="seleccionarAnio(a)"
+            >
+              {{ a }}
+            </button>
+          }
+        </div>
+
         <button class="btn btn-outline-primary fw-bold" (click)="cambiarAnio(1)">▶</button>
       </div>
     </div>
@@ -76,7 +105,7 @@
   </div>
 
   <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
-    @for (venta of service.listaVentas(); track venta.id) {
+    @for (venta of service.datos(); track venta.id) {
       <div
         class="row g-0 data-row border-bottom text-center align-items-center px-3 bg-white"
         style="height: 50px"

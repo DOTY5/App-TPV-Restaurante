@@ -17,15 +17,22 @@ export class Ventas implements OnInit {
 
   ngOnInit(): void {}
 
+  // En ventas.ts
   totales = computed(() => {
-    const ventas = this.service.listaVentas();
+    const datos = this.service.datos();
 
-    return ventas.reduce(
-      (acc, v) => ({
-        efectivo: acc.efectivo + (v.pagoEfectivo ?? 0),
-        tarjeta: acc.tarjeta + (v.pagoTarjeta ?? 0),
-        total: acc.total + (v.montoTotalPagado ?? 0),
-      }),
+    return datos.reduce(
+      (acc, v) => {
+        const pagado = v.montoTotalPagado ?? v.totalPagado ?? 0;
+        const efectivo = v.pagoEfectivo ?? v.totalEfectivo ?? 0;
+        const tarjeta = v.pagoTarjeta ?? v.totalTarjeta ?? 0;
+
+        return {
+          efectivo: acc.efectivo + efectivo,
+          tarjeta: acc.tarjeta + tarjeta,
+          total: acc.total + pagado,
+        };
+      },
       { efectivo: 0, tarjeta: 0, total: 0 },
     );
   });

@@ -1,7 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { ApiService } from '../../services/api-service';
 import { VentaDto } from './ventaDto';
-import { tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -9,33 +8,25 @@ import { tap } from 'rxjs';
 export class VentaService {
   private api = inject(ApiService);
 
-  listaVentas = signal<any[]>([]);
+  datos = signal<any[]>([]);
 
   findAll() {
     return this.api.get<VentaDto[]>('ventas');
   }
 
   findHistorial() {
-    return this.api
-      .get<VentaDto[]>('ventas/reporte/historial')
-      .pipe(tap((data) => this.listaVentas.set(data)));
+    return this.api.get<VentaDto[]>('ventas/reporte/historial');
   }
 
   getDia() {
-    return this.api
-      .get<VentaDto[]>('ventas/reporte/dia')
-      .pipe(tap((data) => this.listaVentas.set(data)));
+    return this.api.get<VentaDto[]>('ventas/reporte/dia');
   }
 
   getMes() {
-    return this.api
-      .get<VentaDto[]>('ventas/reporte/mes')
-      .pipe(tap((data) => this.listaVentas.set(data)));
+    return this.api.get<VentaDto[]>('ventas/reporte/mes');
   }
 
   filtrarPorFecha(fecha: string) {
-    if (!fecha) return;
-
     const inicio = `${fecha}T01:00:00`;
     const d = new Date(fecha);
     d.setDate(d.getDate() + 1);
@@ -43,9 +34,17 @@ export class VentaService {
     const fechaFin = d.toISOString().split('T')[0];
     const fin = `${fechaFin}T01:00:00`;
 
-    return this.api
-      .get<VentaDto[]>(`ventas/reporte/rango?inicio=${inicio}&fin=${fin}`)
-      .pipe(tap((data) => this.listaVentas.set(data)));
+    return this.api.get<VentaDto[]>(`ventas/reporte/rango?inicio=${inicio}&fin=${fin}`);
+  }
+
+  filtrarPorMes(fecha: string) {
+    const inicio = `${fecha}T01:00:00`;
+
+    const d = new Date(fecha);
+    d.setMonth(d.getMonth() + 1);
+    const fin = `${d.toISOString().split('T')[0]}T01:00:00`;
+
+    return this.api.get<VentaDto[]>(`ventas/reporte/rango?inicio=${inicio}&fin=${fin}`);
   }
 
   create(venta: VentaDto) {
