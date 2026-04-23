@@ -18,6 +18,6 @@ export class CategoriasService {
   }
 
   delete(id: number): Observable<CategoriaDto> {
-    return this.api.post<CategoriaDto>(`categorias/delete/${id}`, {});
+    return this.api.delete<CategoriaDto>(`categorias/${id}`);
   }
 }

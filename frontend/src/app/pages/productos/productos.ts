@@ -45,13 +45,6 @@ export class Productos implements OnInit {
   @ViewChildren('inPre') inputsPrecio!: QueryList<ElementRef>;
   @ViewChildren('inCat') inputsCat!: QueryList<ElementRef>;
 
-  ngOnInit(): void {
-    this.service.getCategorias().subscribe((cats) => {
-      this.listaCategorias.set(cats);
-      this.cargar();
-    });
-  }
-
   @HostListener('window:keydown', ['$event'])
   manejarTeclas(event: KeyboardEvent) {
     if (event.key === 'Enter') {
@@ -67,6 +60,13 @@ export class Productos implements OnInit {
       event.preventDefault();
       this.crearFilaVaciaYEnfocar();
     }
+  }
+
+  ngOnInit(): void {
+    this.service.getCategorias().subscribe((cats) => {
+      this.listaCategorias.set(cats);
+      this.cargar();
+    });
   }
 
   crearFilaVaciaYEnfocar() {
@@ -196,31 +196,25 @@ export class Productos implements OnInit {
   }
 
   borrar(prod: ProductoDto) {
-    const id = prod.id;
+    const { id, temp, nombre } = prod;
 
-    if (prod.temp) {
-      this.listaProductos.update((lista) => lista.filter((p) => p.id !== id));
+    if (temp || this.cambios().has(id)) {
+      if (temp) this.listaProductos.update((l) => l.filter((p) => p.id !== id));
       this.limpiarCambioDeFila(id);
       return;
     }
 
-    if (this.cambios().has(id)) {
-      this.limpiarCambioDeFila(id);
-      return;
-    }
-
-    const dialogRef = this.dialog.open<boolean>(Ventana, {
-      data: {
-        title: 'Confirmar eliminación',
-        message: `¿Deseas eliminar ${prod.nombre}?`,
-        btnClass: 'btn-danger',
-      },
-      disableClose: false,
-    });
-
-    dialogRef.closed.subscribe((result) => {
-      if (result) this.service.delete(prod.id!).subscribe(() => this.cargar());
-    });
+    this.dialog
+      .open<boolean>(Ventana, {
+        data: {
+          title: 'Confirmar eliminación',
+          message: `¿Deseas eliminar ${nombre}?`,
+          btnClass: 'btn-danger',
+        },
+      })
+      .closed.subscribe((confirm) => {
+        if (confirm) this.service.delete(id!).subscribe(() => this.cargar());
+      });
   }
 
   private limpiarCambioDeFila(key: number) {

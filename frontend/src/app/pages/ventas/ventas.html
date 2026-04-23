@@ -26,19 +26,51 @@
 
   <div class="w-100 overflow-hidden" style="max-width: 100%">
     <router-outlet></router-outlet>
-    <div class="row g-0 bg-dark text-white fw-bold text-center py-3 px-3 border-top shadow-lg">
-      <div class="col-3 text-start ps-4">BALANCE TOTAL</div>
-      <div class="col-2">
-        <small class="d-block text-secondary" style="font-size: 0.7rem">EFECTIVO</small>
-        {{ totales().efectivo | number: '1.2-2' }}€
+
+    <div
+      class="row g-0 bg-dark text-white align-items-center shadow-lg border-top border-primary"
+      style="height: 100px; border-width: 3px !important"
+    >
+      <div class="col-3 ps-5">
+        <h5 class="mb-0 fw-bold text-uppercase tracking-wider">Balance total</h5>
       </div>
-      <div class="col-2">
-        <small class="d-block text-secondary" style="font-size: 0.7rem">TARJETA</small>
-        {{ totales().tarjeta | number: '1.2-2' }}€
+
+      <div class="col-6">
+        <div class="row g-0 w-100">
+          <div class="col-4 text-center">
+            <small class="d-block text-secondary text-uppercase mb-1" style="font-size: 0.65rem"
+              >Efectivo</small
+            >
+            <span class="fs-6 fw-semibold d-block text-truncate px-1">
+              {{ totales().efectivo | number: '1.2-2' }}€
+            </span>
+          </div>
+
+          <div class="col-4 text-center border-start border-white border-opacity-10">
+            <small class="d-block text-secondary text-uppercase mb-1" style="font-size: 0.65rem"
+              >Tarjeta</small
+            >
+            <span class="fs-6 fw-semibold d-block text-truncate px-1">
+              {{ totales().tarjeta | number: '1.2-2' }}€
+            </span>
+          </div>
+
+          <div class="col-4 text-center border-start border-white border-opacity-10">
+            <small class="d-block text-secondary text-uppercase mb-1" style="font-size: 0.65rem"
+              >Otro</small
+            >
+            <span class="fs-6 fw-semibold text-info d-block text-truncate px-1">
+              {{ totales().otro | number: '1.2-2' }}€
+            </span>
+          </div>
+        </div>
       </div>
-      <div class="col-5 text-end pe-4">
-        <span class="text-secondary me-2 small">RECAUDACIÓN TOTAL:</span>
-        <span class="fs-5 text-warning">{{ totales().total | currency: 'EUR' }}</span>
+
+      <div class="col-3 pe-5 text-end">
+        <div class="d-block text-secondary text-uppercase">Total</div>
+        <span class="fs-2 fw-bold text-warning">
+          {{ totales().total | currency: 'EUR' }}
+        </span>
       </div>
     </div>
   </div>

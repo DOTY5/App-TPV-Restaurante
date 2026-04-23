@@ -1,0 +1,76 @@
+/* 1. Contenedor Principal (El Marco) */
+.ventana-modal {
+  width: 480px;
+  background-color: white;
+  border-radius: 0.5rem;
+
+  /* Único borde grueso de 2px */
+  border: 2px solid #adb5bd !important;
+  overflow: hidden;
+  padding: 1.5rem;
+}
+
+/* 2. Cabecera (Línea interna fina) */
+.ventana-header {
+  cursor: move;
+  margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+  padding: 1.2rem 1.5rem;
+  background-color: #f1f3f5;
+  /* Borde fino para no saturar el centro */
+  border-bottom: 1px solid #dee2e6 !important;
+}
+
+/* 3. Área de Contenido */
+.ventana-body {
+  max-height: 450px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0.5rem;
+}
+
+.campo-grupo {
+  margin-bottom: 1.5rem;
+}
+
+.form-label-custom {
+  display: block;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.input-custom {
+  font-size: 1rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #ced4da !important;
+}
+
+.input-custom:focus {
+  border-color: #0d6efd !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+/* 4. Pie de Ventana (Línea interna fina) */
+.ventana-footer {
+  margin: 1rem -1.5rem -1.5rem -1.5rem;
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  /* Borde fino para no saturar el centro */
+  border-top: 1px solid #dee2e6 !important;
+}
+
+.btn-accion {
+  padding: 0.5rem 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* 5. Scrollbar minimalista */
+.ventana-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ventana-body::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 10px;
+}

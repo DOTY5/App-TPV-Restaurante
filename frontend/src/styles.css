@@ -80,3 +80,7 @@ body {
   overflow: hidden; /* Bloqueo total */
   position: fixed; /* Evita el efecto rebote en WebViews */
 }
+
+.cdk-overlay-backdrop.cdk-overlay-backdrop-showing {
+  opacity: 0 !important;
+}

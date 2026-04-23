@@ -6,6 +6,7 @@ import {
   ViewChild,
   ElementRef,
   AfterViewInit,
+  inject,
 } from '@angular/core';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 
@@ -17,16 +18,18 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
   styleUrl: './ventana.css',
 })
 export class Ventana implements AfterViewInit {
+  public ref = inject(DialogRef<boolean | null>);
+  public data = inject<{ title: string; message: string; btnClass: string }>(DIALOG_DATA);
+
   @ViewChild('btnConfirmar') btnConfirmar!: ElementRef<HTMLButtonElement>;
   @ViewChild('btnCancelar') btnCancelar!: ElementRef<HTMLButtonElement>;
 
-  constructor(
-    public ref: DialogRef<boolean>,
-    @Inject(DIALOG_DATA) public data: { title: string; message: string; btnClass: string },
-  ) {}
+  constructor() {
+    this.ref.disableClose = true;
 
-  ngAfterViewInit() {
-    setTimeout(() => this.btnConfirmar.nativeElement.focus(), 50);
+    this.ref.backdropClick.subscribe(() => {
+      this.ref.close(null);
+    });
   }
 
   @HostListener('window:keydown', ['$event'])
@@ -43,5 +46,9 @@ export class Ventana implements AfterViewInit {
         this.btnCancelar.nativeElement.focus();
       else this.btnConfirmar.nativeElement.focus();
     }
+  }
+
+  ngAfterViewInit() {
+    setTimeout(() => this.btnConfirmar.nativeElement.focus(), 50);
   }
 }

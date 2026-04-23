@@ -1,5 +1,5 @@
 <div
-  class="p-4 bg-white rounded shadow-lg border"
+  class="ventana-modal"
   style="width: 480px"
   cdkDrag
   cdkDragRootElement=".cdk-overlay-pane"
@@ -23,24 +23,20 @@
   </p>
 
   <div class="d-flex justify-content-end gap-2">
-    <div class="d-flex justify-content-end gap-2">
-      <button
-        #btnCancelar
-        type="button"
-        class="btn btn-outline-secondary px-4 shadow-none"
-        (click)="ref.close(false)"
-      >
-        Cancelar
-      </button>
-      <button
-        #btnConfirmar
-        type="button"
-        class="btn px-4 text-white shadow-sm"
-        [class]="data.btnClass"
-        (click)="ref.close(true)"
-      >
-        Confirmar
-      </button>
-    </div>
+    <button
+      type="button"
+      class="btn btn-outline-secondary px-4 shadow-none"
+      (click)="ref.close(false)"
+    >
+      Cancelar
+    </button>
+    <button
+      type="button"
+      class="btn px-4 text-white shadow-sm"
+      [class]="data.btnClass"
+      (click)="ref.close(true)"
+    >
+      Confirmar
+    </button>
   </div>
 </div>

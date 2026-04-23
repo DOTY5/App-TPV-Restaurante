@@ -1,3 +1,27 @@
+/* Estilos para el contenedor de Scroll CDK */
+.viewport {
+  width: 100%;
+  background-color: white;
+  /* Personalización del scrollbar (opcional) */
+}
+
+.viewport::-webkit-scrollbar {
+  width: 8px;
+}
+
+.viewport::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.viewport::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.viewport::-webkit-scrollbar-thumb:hover {
+  background: #bbb;
+}
+
 .producto-card {
   cursor: pointer;
   transition:

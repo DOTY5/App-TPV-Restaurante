@@ -1,10 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { OverlayModule } from '@angular/cdk/overlay';
+import { CdkVirtualScrollViewport, ScrollingModule } from '@angular/cdk/scrolling';
 
 @Component({
   selector: 'app-selector-fechas',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, OverlayModule, ScrollingModule],
   templateUrl: './selector-fechas.html',
   styleUrl: './selector-fechas.css',
 })
@@ -29,6 +31,11 @@ export class SelectorFechas implements OnInit {
 
   @Input() anioActual = new Date().getFullYear();
   anios: number[] = [];
+
+  @ViewChild(CdkVirtualScrollViewport) viewport?: CdkVirtualScrollViewport;
+
+  isDiaOpen = false;
+  isAnioOpen = false;
 
   ngOnInit(): void {
     this.generarAniosDinamicos();
@@ -92,6 +99,7 @@ export class SelectorFechas implements OnInit {
   cambiarDia(d: number) {
     this.diaActual = d;
     this.textoDia = `Día ${d}`;
+    this.isDiaOpen = false;
     this.notificarCambio();
   }
 
@@ -110,6 +118,7 @@ export class SelectorFechas implements OnInit {
 
   seleccionarAnio(a: number) {
     this.anioActual = a;
+    this.isAnioOpen = false;
     this.generarAniosDinamicos();
     this.actualizarCalendario();
     this.notificarCambio();
@@ -126,13 +135,15 @@ export class SelectorFechas implements OnInit {
     this.notificarCambio();
   }
 
-  centrarAnio(contenedor: HTMLElement) {
-    setTimeout(() => {
-      const activo = contenedor.querySelector('.active') as HTMLElement;
-      if (activo) {
-        const posicion = activo.offsetTop - contenedor.clientHeight / 2 + activo.clientHeight / 2;
-        contenedor.scrollTo({ top: posicion, behavior: 'smooth' });
-      }
-    }, 150);
+  abrirAnio() {
+    this.isAnioOpen = !this.isAnioOpen;
+
+    if (this.isAnioOpen) {
+      const index = this.anios.indexOf(this.anioActual);
+
+      setTimeout(() => {
+        if (this.viewport) this.viewport.scrollToIndex(index - 2);
+      }, 10);
+    }
   }
 }

@@ -1,10 +1,10 @@
 export interface VentaDto {
-  id?: number;
-  clienteId?: number;
-  n_ticket?: string;
-  montoTotalBruto?: number;
-  montoSubtotal?: number;
-  montoImpuesto?: number;
+  id: number;
+  clienteId: number;
+  n_ticket: string;
+  montoTotalBruto: number;
+  montoSubtotal: number;
+  montoImpuesto: number;
   fechaEmision?: string;
 
   referenciaId?: string;

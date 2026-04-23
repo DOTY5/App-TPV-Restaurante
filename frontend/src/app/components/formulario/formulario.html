@@ -1,1 +1,50 @@
-<p>formulario works!</p>
+<div
+  class="ventana-modal shadow-lg border rounded-2"
+  cdkDrag
+  cdkDragRootElement=".cdk-overlay-pane"
+>
+  <div
+    cdkDragHandle
+    class="ventana-header d-flex justify-content-between align-items-center border-bottom"
+  >
+    <h4 class="fw-bold text-dark m-0">{{ data.title }}</h4>
+    <button class="btn-close" (click)="ref.close(null)"></button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="confirmar()" class="px-1">
+    <div class="ventana-body pe-2">
+      @for (campo of data.campos; track campo.nombre) {
+        <div class="campo-grupo">
+          <label class="form-label-custom small fw-bold text-primary text-uppercase">
+            {{ campo.label }}
+          </label>
+          <input
+            #inputCampo
+            [type]="campo.tipo"
+            [formControlName]="campo.nombre"
+            [placeholder]="campo.placeholder || ''"
+            class="form-control form-control-lg input-custom shadow-sm border-2 rounded-1"
+            (keydown.enter)="manejarEnter($event, $index)"
+          />
+        </div>
+      }
+    </div>
+
+    <div class="ventana-footer d-flex justify-content-end gap-3 border-top">
+      <button
+        type="button"
+        class="btn btn-light btn-accion text-secondary rounded-2"
+        (click)="ref.close(null)"
+      >
+        CANCELAR
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary btn-accion shadow-sm rounded-2 text-uppercase"
+        [disabled]="form.invalid"
+      >
+        Confirmar
+      </button>
+    </div>
+  </form>
+</div>

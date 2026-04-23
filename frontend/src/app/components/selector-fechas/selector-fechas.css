@@ -1,10 +1,11 @@
-/* Calendario y Scroll */
+/* 1. Calendario (Día) */
 .calendario-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 5px;
   justify-items: center;
 }
+
 .btn-celda {
   width: 35px;
   height: 35px;
@@ -16,19 +17,21 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
 }
+
 .btn-celda:hover,
 .btn-celda.active {
   background-color: #0d6efd !important;
   color: white !important;
   border-color: #0d6efd !important;
 }
+
 .btn-celda.vacio {
   border: none;
   background: transparent;
   pointer-events: none;
 }
+
 .dia-sem {
   font-size: 0.7rem;
   font-weight: bold;
@@ -36,55 +39,33 @@
   padding-bottom: 5px;
 }
 
-.scroll-anio {
-  max-height: 200px;
-  overflow-y: auto;
-  min-width: 110px;
-}
-.scroll-anio::-webkit-scrollbar {
-  width: 5px;
-}
-.scroll-anio::-webkit-scrollbar-thumb {
-  background: #0d6efd;
-  border-radius: 10px;
-}
-
-/* Estructura de Grupos */
+/* 2. Estructura de Grupos (Uniones de botones) */
 .btn-group {
-  border-radius: 0.375rem;
   display: inline-flex;
   vertical-align: middle;
 }
 
-/* Reset para uniones internas rectas y líneas de 1px */
 .btn-group > .btn,
-.btn-group > .form-select,
-.btn-group > .btn-group > .btn {
+.btn-group > .form-select {
   border-radius: 0 !important;
   margin-left: -1px !important;
-  position: relative;
 }
 
-/* Redondeo exterior flechas */
 .btn-group > .btn:first-child {
-  margin-left: 0 !important;
   border-top-left-radius: 0.375rem !important;
   border-bottom-left-radius: 0.375rem !important;
-  border-right: none !important;
 }
 
 .btn-group > .btn:last-child {
   border-top-right-radius: 0.375rem !important;
   border-bottom-right-radius: 0.375rem !important;
-  border-left: none !important;
 }
 
-/* Elementos centrales (Dropdowns y Select) */
+/* 3. Elementos Centrales */
 .btn-group > .form-select,
-.btn-group > .btn-group > .btn-outline-primary {
+.btn-group > .btn-outline-primary {
   border-left: 1px solid #0d6efd !important;
   border-right: 1px solid #0d6efd !important;
-  z-index: 1;
 }
 
 .btn-group > .form-select {
@@ -94,4 +75,16 @@
 
 .dropdown-menu {
   z-index: 1050;
+}
+
+/* 4. Utilidades para Overlays */
+.p-0 {
+  padding: 0 !important;
+}
+.overflow-hidden {
+  overflow: hidden !important;
+}
+
+::ng-deep .cdk-overlay-transparent-backdrop {
+  background: transparent !important;
 }

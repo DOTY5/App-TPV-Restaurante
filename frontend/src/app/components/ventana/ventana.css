@@ -1,0 +1,7 @@
+.ventana-modal {
+  background-color: white;
+  border-radius: 0.5rem;
+  border: 2px solid #adb5bd !important;
+  overflow: hidden;
+  padding: 1.5rem;
+}

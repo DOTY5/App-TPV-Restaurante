@@ -15,6 +15,7 @@ export class BotonAtras implements OnDestroy {
 
   @HostListener('window:keydown.escape', ['$event'])
   handleKeyDown(event: Event) {
+    const keyEvent = event as KeyboardEvent;
     if (this.dialog.openDialogs.length) return;
 
     const activo = document.activeElement;
@@ -23,8 +24,11 @@ export class BotonAtras implements OnDestroy {
       activo instanceof HTMLTextAreaElement ||
       activo instanceof HTMLSelectElement;
 
-    if (esInput) (activo as HTMLElement).blur();
-    else this.goBack();
+    if (esInput) {
+      (activo as HTMLElement).blur();
+      keyEvent.preventDefault();
+      keyEvent.stopPropagation();
+    } else this.goBack();
   }
 
   goBack() {

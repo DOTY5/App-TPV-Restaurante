@@ -1,0 +1,70 @@
+/* --- Contenedor de Scroll CDK --- */
+.viewport {
+  width: 100%;
+  background-color: white;
+}
+
+/* --- Personalización del Scrollbar --- */
+.viewport::-webkit-scrollbar {
+  width: 8px;
+}
+
+.viewport::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.viewport::-webkit-scrollbar-thumb {
+  background: #dee2e6;
+  border-radius: 10px;
+}
+
+.viewport::-webkit-scrollbar-thumb:hover {
+  background: #bbb;
+}
+
+/* --- Efectos y Cards --- */
+.hover-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+.hover-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Estilo para las filas al pasar el mouse */
+.row.g-0.border-bottom:hover {
+  background-color: #f8f9fa !important;
+  transition: background-color 0.2s ease;
+}
+
+/* --- Animaciones --- */
+.animate-fade-in {
+  animation: fadeInOut 0.5s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --- Limpieza de Inputs Numéricos --- */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
