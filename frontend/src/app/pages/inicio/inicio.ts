@@ -15,17 +15,16 @@ export class Inicio {
     if (event.target instanceof HTMLInputElement) return;
 
     const routes: Record<string, string> = {
-      Escape: '/caja',
       '1': '/ventas',
       '2': '/productos',
       '3': '/categorias',
-      '4': '/perfil',
-      '5': '/clientes',
-      '6': '/calles',
+      '4': '/usuarios',
+      '5': '/perfil',
+      '6': '/clientes',
+      '7': '/calles',
+      Escape: '/caja',
     };
 
-    if (routes[event.key]) {
-      this.router.navigate([routes[event.key]]);
-    }
+    if (routes[event.key]) this.router.navigate([routes[event.key]]);
   }
 }

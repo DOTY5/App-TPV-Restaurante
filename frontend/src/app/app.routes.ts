@@ -11,6 +11,7 @@ import { Calles } from './pages/calles/calles';
 import { Dia } from './pages/ventas/dia/dia';
 import { Mes } from './pages/ventas/mes/mes';
 import { Anio } from './pages/ventas/anio/anio';
+import { Usuarios } from './pages/usuarios/usuarios';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -27,6 +28,7 @@ export const routes: Routes = [
   },
   { path: 'productos', component: Productos },
   { path: 'detalles/:id', component: Detalles },
+  { path: 'usuarios', component: Usuarios },
   { path: 'perfil', component: Perfil },
   { path: 'clientes', component: Clientes },
   { path: 'categorias', component: Categorias },
