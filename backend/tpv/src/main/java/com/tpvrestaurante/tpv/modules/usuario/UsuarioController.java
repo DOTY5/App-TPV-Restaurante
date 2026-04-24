@@ -6,24 +6,35 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/usuarios")
 public class UsuarioController {
-    private final UsuarioService usuarioService;
+    private final UsuarioService service;
 
     public UsuarioController(UsuarioService us) {
-        this.usuarioService = us;
+        this.service = us;
     }
 
     @GetMapping
     public List<UsuarioDto> getAll() {
-        return usuarioService.findAll();
+        return service.findAll();
     }
 
     @GetMapping("/{id}")
         public UsuarioDto getById(@PathVariable Integer id) {
-        return usuarioService.findById(id);
+        return service.findById(id);
+    }
+
+    @PutMapping("/{id}")
+    public UsuarioDto update(@PathVariable Integer id, @RequestBody UsuarioDto dto) {
+        dto.setId(id);
+        return service.save(dto);
+    }
+
+    @PutMapping("/{id}/activar")
+    public UsuarioDto activar(@PathVariable Integer id) {
+        return service.activarUsuario(id);
     }
 
     @PostMapping
     public UsuarioDto save(@RequestBody UsuarioDto dto) {
-        return usuarioService.save(dto);
+        return service.save(dto);
     }
 }

@@ -88,20 +88,6 @@ export class Perfil implements OnInit {
     ];
   }
 
-  editarPerfil() {
-    const empresa = this.empresaActual();
-    if (!empresa) return;
-
-    this.dialog
-      .open(Formulario, {
-        data: {
-          title: 'Editar Datos de Empresa',
-          campos: this.obtenerCamposEmpresa(empresa),
-        },
-      })
-      .closed.subscribe((res) => res && this.actualizarEmpresa(res));
-  }
-
   nuevaEmpresa() {
     this.dialog
       .open(Formulario, {
@@ -115,6 +101,20 @@ export class Perfil implements OnInit {
           this.service.save(res as EmpresaDto).subscribe(() => this.cargarEmpresas());
         }
       });
+  }
+
+  editarPerfil() {
+    const empresa = this.empresaActual();
+    if (!empresa) return;
+
+    this.dialog
+      .open(Formulario, {
+        data: {
+          title: 'Editar Datos de Empresa',
+          campos: this.obtenerCamposEmpresa(empresa),
+        },
+      })
+      .closed.subscribe((res) => res && this.actualizarEmpresa(res));
   }
 
   private actualizarEmpresa(datosDelFormulario: any) {

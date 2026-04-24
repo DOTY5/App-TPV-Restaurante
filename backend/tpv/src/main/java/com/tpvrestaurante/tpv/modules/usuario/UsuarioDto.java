@@ -6,6 +6,7 @@ public class UsuarioDto {
     private String usuario;
     private String contrasena;
     private String rol;
+    private Boolean activa;
 
     public UsuarioDto() {}
 
@@ -19,4 +20,6 @@ public class UsuarioDto {
     public void setContrasena(String contrasena) { this.contrasena = contrasena; }
     public String getRol() { return rol; }
     public void setRol(String rol) { this.rol = rol; }
+    public Boolean getActiva() { return activa; }
+    public void setActiva(Boolean activa) { this.activa = activa; }
 }

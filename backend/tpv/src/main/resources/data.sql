@@ -21,6 +21,12 @@ KEY(id) VALUES
 (2, 'Alimentos del Sur SL', 'B98765432', 'Av. de la Constitución 45, Sevilla', '954001122', 'info@alimentosur.es', 'www.alimentosur.es', 'https://placeholder.com', 10.00, FALSE),
 (3, 'Consultoría Express', 'C55667788', 'Paseo de Gracia 10, Barcelona', '933445566', 'admin@consexpress.cat', 'www.consexpress.cat', 'https://placeholder.com', 4.00, FALSE);
 
+-- Inserción de 3 usuarios de prueba
+MERGE INTO usuario (id, nombre, usuario, contrasena, rol, activa) 
+KEY(id) VALUES 
+(1, 'Administrador', 'admin', '1234', 'ADMIN', TRUE),
+(2, 'Ana Camarera', 'ana', '1234', 'CAMARERO', FALSE),
+(3, 'Roberto Cocina', 'rober', '1234', 'COCINA', FALSE);
 
 -- 1. Pedidos (Teléfonos limpios)
 MERGE INTO pedido (id, usuario_id, tipo_servicio, referencia_id, fecha)

@@ -18,14 +18,27 @@
           <label class="form-label-custom small fw-bold text-primary text-uppercase">
             {{ campo.label }}
           </label>
-          <input
-            #inputCampo
-            [type]="campo.tipo"
-            [formControlName]="campo.nombre"
-            [placeholder]="campo.placeholder || ''"
-            class="form-control form-control-lg input-custom shadow-sm border-2 rounded-1"
-            (keydown.enter)="manejarEnter($event, $index)"
-          />
+
+          @if (campo.tipo === 'select') {
+            <select
+              [formControlName]="campo.nombre"
+              class="form-select form-select-lg input-custom shadow-sm border-2 rounded-1"
+              (keydown.enter)="manejarEnter($event, $index)"
+            >
+              @for (opcion of campo.opciones; track opcion) {
+                <option [value]="opcion">{{ opcion }}</option>
+              }
+            </select>
+          } @else {
+            <input
+              #inputCampo
+              [type]="campo.tipo"
+              [formControlName]="campo.nombre"
+              [placeholder]="campo.placeholder || ''"
+              class="form-control form-control-lg input-custom shadow-sm border-2 rounded-1"
+              (keydown.enter)="manejarEnter($event, $index)"
+            />
+          }
         </div>
       }
     </div>

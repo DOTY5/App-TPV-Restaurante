@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS usuario (
   usuario VARCHAR(45) NOT NULL,
   contrasena VARCHAR(255) NOT NULL,
   rol ENUM('ADMIN', 'CAMARERO', 'COCINA', 'REPARTIDOR') NOT NULL,
+  activa BOOLEAN DEFAULT FALSE,
   CONSTRAINT idx_usuario UNIQUE (usuario)
 );
 

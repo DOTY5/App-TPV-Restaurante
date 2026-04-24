@@ -11,6 +11,7 @@ public class UsuarioMapper {
         dto.setNombre(entity.getNombre());
         dto.setUsuario(entity.getUsuario());
         dto.setRol(entity.getRol().name());
+        dto.setActiva(entity.getActiva());
         return dto;
     }
 
@@ -22,6 +23,7 @@ public class UsuarioMapper {
         entity.setUsuario(dto.getUsuario());
         entity.setContrasena(dto.getContrasena());
         entity.setRol(UsuarioEntity.Rol.valueOf(dto.getRol()));
+        entity.setActiva(dto.getActiva());
         return entity;
     }
 }

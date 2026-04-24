@@ -23,9 +23,10 @@ public class UsuarioEntity {
     @Column(nullable = false)
     private Rol rol;
 
-    public enum Rol {
-        ADMIN, CAMARERO, COCINA, REPARTIDOR
-    }
+    public enum Rol { ADMIN, CAMARERO, COCINA, REPARTIDOR }
+
+    @Column(name = "activa")
+    private Boolean activa;
 
     public UsuarioEntity() {}
 
@@ -39,4 +40,6 @@ public class UsuarioEntity {
     public void setContrasena(String contrasena) { this.contrasena = contrasena; }
     public Rol getRol() { return rol; }
     public void setRol(Rol rol) { this.rol = rol; }
+    public Boolean getActiva() { return activa; }
+    public void setActiva(Boolean activa) { this.activa = activa; }
 }
