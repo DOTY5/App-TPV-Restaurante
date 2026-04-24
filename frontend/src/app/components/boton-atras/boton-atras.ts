@@ -1,17 +1,20 @@
-import { Component, HostListener, inject, OnDestroy } from '@angular/core';
+import { Component, HostListener, inject, input, OnDestroy } from '@angular/core';
 import { Dialog } from '@angular/cdk/dialog';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Boton } from '../boton/boton';
 
 @Component({
   selector: 'app-boton-atras',
-  standalone: true,
-  imports: [],
+  imports: [Boton],
   templateUrl: './boton-atras.html',
   styleUrl: './boton-atras.css',
 })
 export class BotonAtras implements OnDestroy {
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private dialog = inject(Dialog);
+
+  ruta = input<string>('/');
 
   @HostListener('window:keydown.escape', ['$event'])
   handleKeyDown(event: Event) {
@@ -32,7 +35,7 @@ export class BotonAtras implements OnDestroy {
   }
 
   goBack() {
-    this.router.navigate(['/']);
+    this.router.navigate([this.ruta()], { relativeTo: this.route });
   }
 
   ngOnDestroy(): void {

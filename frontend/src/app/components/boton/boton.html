@@ -1,3 +1,12 @@
-<button type="button" [class]="'btn ' + color()" (click)="onClick()">
-  {{ texto() }}
+<button
+  type="button"
+  [class]="color()"
+  [disabled]="deshabilitado()"
+  (mousedown)="handleInteraction($event)"
+>
+  @if (icono()) {
+    <i class="bi" [class]="icono()"></i>
+  }
+
+  <span>{{ texto() }}</span>
 </button>

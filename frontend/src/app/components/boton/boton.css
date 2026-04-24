@@ -1,7 +1,51 @@
+:host {
+  display: block; /* Permite que acepte width y height */
+  width: var(--btn-width, 80px); /* Valor por defecto */
+  height: var(--btn-height, 80px); /* Valor por defecto */
+}
+
 button {
-  padding: 20px;
-  font-size: 1.2rem;
-  font-weight: bold;
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
   width: 100%;
-  margin-bottom: 10px;
+  height: 100%;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+button:active {
+  background-color: #e2e6ea;
+  transform: scale(0.95);
+  border-color: #adb5bd;
+}
+
+/* Añade esto a boton.css */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+  pointer-events: none; /* Evita cualquier interacción */
+}
+
+/* Variantes de color manteniendo la forma */
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+  border-color: #bd2130;
+}
+
+.btn-success {
+  background-color: #28a745;
+  color: white;
+  border-color: #1e7e34;
 }

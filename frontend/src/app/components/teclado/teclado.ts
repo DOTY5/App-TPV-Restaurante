@@ -1,10 +1,11 @@
 import { Component, ElementRef, HostListener, inject, signal, ViewChild } from '@angular/core';
 import { Boton } from '../boton/boton';
 import { Location } from '@angular/common';
+import { BotonAtras } from '../boton-atras/boton-atras';
 
 @Component({
   selector: 'app-teclado',
-  imports: [Boton],
+  imports: [Boton, BotonAtras],
   templateUrl: './teclado.html',
   styleUrl: './teclado.css',
 })
@@ -24,11 +25,8 @@ export class Teclado {
       activo instanceof HTMLTextAreaElement ||
       activo instanceof HTMLSelectElement;
 
-    if (enOtroInput) return;
-
     const acciones: Record<string, string> = {
       Enter: 'OK',
-      Backspace: 'C',
       c: 'C',
       C: 'C',
     };
@@ -37,12 +35,13 @@ export class Teclado {
     const esNumero = /^\d$/.test(tecla);
     const accion = acciones[tecla];
 
-    if (esNumero || accion) {
+    if ((esNumero && !enOtroInput) || accion) {
       event.preventDefault();
       this.gestionarPresion(accion || tecla);
+    } else if (tecla === 'Escape') {
+      event.preventDefault();
+      this.limpiar();
     }
-
-    if (tecla === 'Escape') this.limpiar();
   }
 
   limpiar() {

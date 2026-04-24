@@ -15,8 +15,44 @@
   </div>
 
   <div class="divider" role="separator" aria-label="Divider"></div>
-  <app-boton-atras></app-boton-atras>
-  <div class="right-side d-flex flex-column p-4">
-    <app-teclado class="mt-auto"></app-teclado>
+  <div
+    class="right-side d-flex flex-column justify-content-between p-4"
+    style="height: 100vh; width: 400px"
+  >
+    <div class="mt-auto">
+      <div class="d-flex flex-column align-items-center justify-content-center p-2 mb-2">
+        <div
+          class="rounded-circle bg-white shadow-sm d-flex align-items-center justify-content-center mb-2"
+          style="width: 75px; height: 75px; overflow: hidden; border: 1px solid #dee2e6"
+        >
+          @if (empresaActiva()?.logoUrl) {
+            <img [src]="empresaActiva()?.logoUrl" class="img-fluid" alt="Logo" />
+          } @else {
+            <i class="bi bi-image text-muted fs-4"></i>
+          }
+        </div>
+
+        <h5 class="text-center fw-bold mb-1">{{ empresaActiva()?.nombre }}</h5>
+
+        <span class="badge bg-secondary px-2 py-1" style="font-size: 0.75rem">
+          {{ empresaActiva()?.telefono }}
+        </span>
+      </div>
+
+      <app-teclado></app-teclado>
+      <div
+        class="d-flex align-items-center gap-2 border-start border-4 border-info ps-3 py-2 bg-light rounded-end shadow-sm"
+      >
+        <i class="bi bi-person-circle text-info fs-4"></i>
+        <div class="d-flex flex-column">
+          <span class="fw-bold small" style="line-height: 1">
+            {{ usuarioActivo()?.nombre || 'Sesión no iniciada' }}
+          </span>
+          <span class="text-info" style="font-size: 0.7rem; letter-spacing: 1px">
+            {{ usuarioActivo()?.rol }}
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
