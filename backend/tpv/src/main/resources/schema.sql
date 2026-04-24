@@ -24,7 +24,8 @@ CREATE TABLE IF NOT EXISTS empresa (
   email VARCHAR(45),
   web VARCHAR(45),
   logo_url VARCHAR(255),
-  iva_porcentaje DECIMAL(5,2) DEFAULT 10.00
+  iva_porcentaje DECIMAL(5,2) DEFAULT 10.00,
+  activa BOOLEAN DEFAULT FALSE
 );
 
 CREATE TABLE IF NOT EXISTS usuario (

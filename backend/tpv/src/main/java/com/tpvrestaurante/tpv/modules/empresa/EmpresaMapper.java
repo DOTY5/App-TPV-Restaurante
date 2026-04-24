@@ -16,6 +16,7 @@ public class EmpresaMapper {
         dto.setWeb(entity.getWeb());
         dto.setLogoUrl(entity.getLogoUrl());
         dto.setIvaPorcentaje(entity.getIvaPorcentaje());
+        dto.setActiva(entity.getActiva());
         return dto;
     }
 
@@ -31,6 +32,7 @@ public class EmpresaMapper {
         entity.setWeb(dto.getWeb());
         entity.setLogoUrl(dto.getLogoUrl());
         entity.setIvaPorcentaje(dto.getIvaPorcentaje());
+        entity.setActiva(dto.getActiva());
         return entity;
     }
 }

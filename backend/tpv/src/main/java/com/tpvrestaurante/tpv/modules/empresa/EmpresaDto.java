@@ -12,6 +12,7 @@ public class EmpresaDto {
     private String web;
     private String logoUrl;
     private BigDecimal ivaPorcentaje;
+    private Boolean activa;
 
     public EmpresaDto() {}
 
@@ -33,4 +34,6 @@ public class EmpresaDto {
     public void setLogoUrl(String logoUrl) { this.logoUrl = logoUrl; }
     public BigDecimal getIvaPorcentaje() { return ivaPorcentaje; }
     public void setIvaPorcentaje(BigDecimal ivaPorcentaje) { this.ivaPorcentaje = ivaPorcentaje; }
+    public Boolean getActiva() { return activa; }
+    public void setActiva(Boolean activa) { this.activa = activa; }
 }

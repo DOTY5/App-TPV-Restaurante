@@ -87,6 +87,7 @@ export class Productos implements OnInit {
 
   cargar(): void {
     this.cargando.set(true);
+    this.filtroCategoria.set(0);
     this.service.getProductos().subscribe({
       next: (prods) => {
         this.listaProductos.set(prods);
@@ -214,6 +215,23 @@ export class Productos implements OnInit {
       })
       .closed.subscribe((confirm) => {
         if (confirm) this.service.delete(id!).subscribe(() => this.cargar());
+      });
+  }
+
+  descartarTodosLosCambios() {
+    this.dialog
+      .open<boolean>(Ventana, {
+        data: {
+          title: 'Descartar cambios',
+          message: `¿Estás seguro de que quieres cancelar los ${this.cambios().size} cambios pendientes?`,
+          btnClass: 'btn-warning',
+        },
+      })
+      .closed.subscribe((confirm) => {
+        if (confirm) {
+          this.listaProductos.update((list) => list.filter((p) => !p.temp));
+          this.cambios.set(new Map());
+        }
       });
   }
 

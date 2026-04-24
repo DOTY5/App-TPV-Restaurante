@@ -62,7 +62,7 @@ export class VentaService {
     return this.api.get<VentaDto[]>(`ventas/reporte/rango?inicio=${inicio}&fin=${fin}`);
   }
 
-  create(venta: VentaDto) {
+  save(venta: VentaDto) {
     return this.api.post<VentaDto>('ventas', venta);
   }
 }

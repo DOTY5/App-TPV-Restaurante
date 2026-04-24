@@ -13,7 +13,7 @@ export class CategoriasService {
     return this.api.get<CategoriaDto[]>('categorias');
   }
 
-  save(categoria: any): Observable<CategoriaDto> {
+  save(categoria: CategoriaDto): Observable<CategoriaDto> {
     return this.api.post<CategoriaDto>('categorias', categoria);
   }
 

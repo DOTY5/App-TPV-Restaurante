@@ -15,6 +15,12 @@ MERGE INTO producto (id, nombre, precio, categoria_id, codigo, estado) KEY(id) V
 (13, 'Pizza Margarita', 9.00, 4, 13, TRUE), (14, 'Pizza Carbonara', 11.50, 4, 14, TRUE), (15, 'Pizza Barbacoa', 12.00, 4, 15, TRUE), (16, 'Pizza 4 Quesos', 11.00, 4, 16, TRUE),
 (17, 'Ensalada César', 8.50, 5, 17, TRUE), (18, 'Tarta Queso', 5.50, 6, 18, TRUE), (19, 'Brownie Nutella', 5.00, 6, 19, TRUE), (20, 'Café Solo', 1.20, 7, 20, TRUE);
 
+MERGE INTO empresa (id, nombre, nif, direccion, telefono, email, web, logo_url, iva_porcentaje, activa) 
+KEY(id) VALUES 
+(1, 'Tecnología Avanzada S.A.', 'A12345678', 'Calle Falsa 123, Madrid', '912345678', 'contacto@tecnologia.com', 'https://tecnologia.com', 'https://placeholder.com', 21.00, TRUE),
+(2, 'Alimentos del Sur SL', 'B98765432', 'Av. de la Constitución 45, Sevilla', '954001122', 'info@alimentosur.es', 'www.alimentosur.es', 'https://placeholder.com', 10.00, FALSE),
+(3, 'Consultoría Express', 'C55667788', 'Paseo de Gracia 10, Barcelona', '933445566', 'admin@consexpress.cat', 'www.consexpress.cat', 'https://placeholder.com', 4.00, FALSE);
+
 
 -- 1. Pedidos (Teléfonos limpios)
 MERGE INTO pedido (id, usuario_id, tipo_servicio, referencia_id, fecha)

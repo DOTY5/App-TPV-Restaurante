@@ -17,6 +17,15 @@ export class Teclado {
 
   @HostListener('window:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
+    const activo = document.activeElement;
+
+    const enOtroInput =
+      activo instanceof HTMLInputElement ||
+      activo instanceof HTMLTextAreaElement ||
+      activo instanceof HTMLSelectElement;
+
+    if (enOtroInput) return;
+
     const acciones: Record<string, string> = {
       Enter: 'OK',
       Backspace: 'C',
@@ -28,35 +37,41 @@ export class Teclado {
     const esNumero = /^\d$/.test(tecla);
     const accion = acciones[tecla];
 
-    if (esNumero || accion || tecla === 'Escape') {
+    if (esNumero || accion) {
       event.preventDefault();
-
-      if (esNumero || accion) {
-        this.gestionarPresion(accion || tecla);
-      } else if (tecla === 'Escape') {
-        this.texto() === '' ? this.location.back() : this.limpiar();
-        this.inputElement.nativeElement.blur();
-      }
+      this.gestionarPresion(accion || tecla);
     }
+
+    if (tecla === 'Escape') this.limpiar();
   }
 
   limpiar() {
     this.texto.set('');
+    this.verificarDesenfoque();
   }
 
-  cobrar() {}
-
   gestionarPresion(tecla: string) {
-    this.inputElement.nativeElement.focus();
+    if (tecla !== 'C' || this.texto().length > 0) this.inputElement.nativeElement.focus();
 
-    if (tecla === 'C') {
-      this.texto.update((s) => s.slice(0, -1));
-    } else if (tecla === 'OK') {
-      console.log('Finalizado:', this.texto());
-    } else {
-      this.texto.update((s) => s + tecla);
-    }
+    if (tecla === 'C') this.texto.update((s) => s.slice(0, -1));
+    else if (tecla === 'OK') console.log('Finalizado:', this.texto());
+    else this.texto.update((s) => s + tecla);
 
-    if (this.texto().length === 0) this.inputElement.nativeElement.blur();
+    this.verificarDesenfoque();
+  }
+
+  private verificarDesenfoque() {
+    setTimeout(() => {
+      if (this.texto().length === 0 && this.inputElement) {
+        this.inputElement.nativeElement.blur();
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      }
+    }, 0);
+  }
+
+  actualizarDesdeInput(event: Event) {
+    const el = event.target as HTMLInputElement;
+    this.texto.set(el.value);
+    if (el.value.length === 0) el.blur();
   }
 }

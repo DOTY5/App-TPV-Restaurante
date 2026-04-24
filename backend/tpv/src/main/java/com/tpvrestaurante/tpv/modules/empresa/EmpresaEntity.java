@@ -35,6 +35,9 @@ public class EmpresaEntity {
     @Column(name = "iva_porcentaje", precision = 5, scale = 2)
     private BigDecimal ivaPorcentaje = new BigDecimal("10.00");
 
+    @Column(name = "activa")
+    private Boolean activa;
+
     public EmpresaEntity() {}
 
     public Integer getId() { return id; }
@@ -55,4 +58,6 @@ public class EmpresaEntity {
     public void setLogoUrl(String logoUrl) { this.logoUrl = logoUrl; }
     public BigDecimal getIvaPorcentaje() { return ivaPorcentaje; }
     public void setIvaPorcentaje(BigDecimal ivaPorcentaje) { this.ivaPorcentaje = ivaPorcentaje; }
+    public Boolean getActiva() { return activa; }
+    public void setActiva(Boolean activa) { this.activa = activa; }
 }

@@ -27,6 +27,10 @@ export class ApiService {
       .pipe(catchError(this.handleError));
   }
 
+  put<T>(endpoint: string, data: any) {
+    return this.http.put<T>(`${this.baseUrl}/${endpoint}`, data).pipe(catchError(this.handleError));
+  }
+
   delete<T>(endpoint: string) {
     return this.http.delete<T>(`${this.baseUrl}/${endpoint}`).pipe(catchError(this.handleError));
   }
