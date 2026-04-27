@@ -1,5 +1,6 @@
 package com.tpvrestaurante.tpv.modules.transaccion;
 
+import com.tpvrestaurante.tpv.common.base.BaseEntity;
 import com.tpvrestaurante.tpv.modules.venta.VentaEntity;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
@@ -7,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "transaccion")
-public class TransaccionEntity {
+public class TransaccionEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

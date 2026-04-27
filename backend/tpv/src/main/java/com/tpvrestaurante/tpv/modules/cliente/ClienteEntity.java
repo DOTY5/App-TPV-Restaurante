@@ -4,9 +4,11 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 
+import com.tpvrestaurante.tpv.common.base.BaseEntity;
+
 @Entity
 @Table(name = "cliente")
-public class ClienteEntity {
+public class ClienteEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

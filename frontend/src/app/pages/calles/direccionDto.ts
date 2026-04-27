@@ -5,10 +5,22 @@ export interface DireccionDto {
   numero?: string;
   pisoPuerta?: string;
   codigoPostal?: string;
+  detalles?: string;
 }
 
 export interface CalleDto {
   id?: number;
   viaTipo?: string;
   nombre?: string;
+}
+
+export interface DireccionCompletaDTO {
+  direccionId: number;
+  viaTipo: string;
+  nombreCalle: string;
+  numero: string;
+  pisoPuerta?: string;
+  codigoPostal: string;
+  nombreLugar?: string;
+  detalles?: string;
 }

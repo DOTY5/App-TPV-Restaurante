@@ -7,6 +7,7 @@ public class DireccionDto {
     private String numero;
     private String pisoPuerta;
     private String codigoPostal;
+    private String detalles;
 
     public DireccionDto() {}
     
@@ -22,5 +23,7 @@ public class DireccionDto {
     public void setPisoPuerta(String pisoPuerta) { this.pisoPuerta = pisoPuerta; }
     public String getCodigoPostal() { return codigoPostal; }
     public void setCodigoPostal(String codigoPostal) { this.codigoPostal = codigoPostal; }
+    public String getDetalles() { return detalles; }
+    public void setDetalles(String detalles) { this.detalles = detalles; }
 }
 

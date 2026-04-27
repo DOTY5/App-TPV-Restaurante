@@ -24,7 +24,15 @@ export class Formulario implements OnInit {
   private fb = inject(FormBuilder);
   private cd = inject(ChangeDetectorRef);
   public ref = inject(DialogRef<any>);
-  public data = inject<{ title: string; campos: any[] }>(DIALOG_DATA);
+  public data = inject<{
+    title: string;
+    campos: any[];
+    botonExtra?: {
+      label: string;
+      clase: string;
+      callback: (formValue: any) => void;
+    };
+  }>(DIALOG_DATA);
 
   public form!: FormGroup;
 
@@ -65,9 +73,9 @@ export class Formulario implements OnInit {
 
     if (esUltimo) this.confirmar();
     else {
-      const siguienteInput = listaInputs[index + 1];
-      siguienteInput.nativeElement.focus();
-      siguienteInput.nativeElement.select();
+      const siguiente = listaInputs[index + 1].nativeElement;
+      siguiente.focus();
+      if (siguiente instanceof HTMLInputElement) siguiente.select();
     }
   }
 
@@ -90,5 +98,9 @@ export class Formulario implements OnInit {
   confirmar() {
     if (this.form.valid) this.ref.close(this.form.value);
     else this.form.markAllAsTouched();
+  }
+
+  ejecutarCallback() {
+    if (this.data.botonExtra?.callback) this.data.botonExtra.callback(this.form.value);
   }
 }

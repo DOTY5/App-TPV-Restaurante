@@ -1,6 +1,9 @@
 package com.tpvrestaurante.tpv.modules.direccion;
 
 import org.springframework.web.bind.annotation.*;
+
+import com.tpvrestaurante.tpv.modules.direccion.join.DireccionCompletaDTO;
+
 import java.util.List;
 
 @RestController
@@ -21,6 +24,11 @@ public class DireccionController {
     @GetMapping
     public List<DireccionDto> getAll() {
         return direccionService.findAll();
+    }
+
+    @GetMapping("/completo")
+    public List<DireccionCompletaDTO> getCompleto() {
+        return direccionService.getDireccionCompleta();
     }
 
     @PostMapping

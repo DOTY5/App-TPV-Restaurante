@@ -3,9 +3,11 @@ package com.tpvrestaurante.tpv.modules.reserva;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+import com.tpvrestaurante.tpv.common.base.BaseEntity;
+
 @Entity
 @Table(name = "reserva")
-public class ReservaEntity {
+public class ReservaEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

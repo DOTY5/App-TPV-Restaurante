@@ -1,6 +1,7 @@
 /* 1. Contenedor Principal (El Marco) */
 .ventana-modal {
-  width: var(--btn-width, 480px);
+  min-width: 480px;
+  width: 100%;
   /*height: var(--btn-height, 80px);*/
   background-color: white;
   border-radius: 0.5rem;
@@ -24,7 +25,8 @@
 /* 3. Área de Contenido */
 .ventana-body {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* La rejilla siempre tiene 2 columnas */
+  /* Definimos 6 columnas iguales */
+  grid-template-columns: repeat(12, 1fr);
   gap: 0 1rem;
   max-height: 450px;
   overflow-y: auto;
@@ -77,4 +79,40 @@
 .ventana-body::-webkit-scrollbar-thumb {
   background: #cbd5e0;
   border-radius: 10px;
+}
+
+/* --- Estilos para el tipo Botón en el Formulario --- */
+
+.campo-grupo.d-flex {
+  /* Permite que el botón se empuje al fondo de la fila 
+     si no tiene label arriba */
+  justify-content: flex-end;
+}
+
+.btn-form-custom {
+  height: 48px; /* Altura estándar de form-control-lg */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Ajuste de precisión para los 2px de desfase */
+  border: 2px solid transparent !important;
+  padding: 0.6rem 0.75rem;
+  line-height: 1;
+  box-sizing: border-box; /* Crucial para que el borde no sume tamaño extra */
+
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+/* Alineación específica cuando está en una fila con labels */
+.campo-grupo.d-flex button {
+  margin-top: auto;
+  /* Si tus labels miden aprox 24px, esto asegura que el botón 
+     se siente en la misma base que el input */
+}
+
+/* --- Ajuste para los inputs con border-2 (si los usas) --- */
+.input-custom.border-2 {
+  border-width: 2px !important;
 }

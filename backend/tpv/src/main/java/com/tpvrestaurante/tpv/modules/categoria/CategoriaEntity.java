@@ -1,10 +1,12 @@
 package com.tpvrestaurante.tpv.modules.categoria;
 
+import com.tpvrestaurante.tpv.common.base.BaseEntity;
+
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "categoria")
-public class CategoriaEntity {
+public class CategoriaEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -1,12 +1,13 @@
 package com.tpvrestaurante.tpv.modules.domicilio;
 
+import com.tpvrestaurante.tpv.common.base.BaseEntity;
 import com.tpvrestaurante.tpv.modules.direccion.DireccionEntity;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "domicilio")
-public class DomicilioEntity {
+public class DomicilioEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

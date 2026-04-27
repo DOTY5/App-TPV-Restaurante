@@ -70,7 +70,7 @@ export class Perfil implements OnInit {
         tipo: 'text',
         valorInicial: empresa?.nif,
         required: true,
-        cols: 1,
+        cols: 6,
       },
       {
         nombre: 'ivaPorcentaje',
@@ -78,7 +78,7 @@ export class Perfil implements OnInit {
         tipo: 'number',
         valorInicial: empresa?.ivaPorcentaje ?? 10,
         required: true,
-        cols: 1,
+        cols: 6,
       },
       {
         nombre: 'direccion',

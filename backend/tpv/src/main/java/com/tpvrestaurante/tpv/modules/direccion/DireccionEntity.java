@@ -1,11 +1,12 @@
 package com.tpvrestaurante.tpv.modules.direccion;
 
+import com.tpvrestaurante.tpv.common.base.BaseEntity;
 import com.tpvrestaurante.tpv.modules.calle.CalleEntity;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "direccion")
-public class DireccionEntity {
+public class DireccionEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,6 +28,10 @@ public class DireccionEntity {
     @Column(name = "codigo_postal", length = 10)
     private String codigoPostal;
 
+    @Column(name = "detalles", length = 255)
+    private String detalles;
+    
+
     public DireccionEntity() {}
 
     public Integer getId() { return id; }
@@ -41,4 +46,6 @@ public class DireccionEntity {
     public void setPisoPuerta(String pisoPuerta) { this.pisoPuerta = pisoPuerta; }
     public String getCodigoPostal() { return codigoPostal; }
     public void setCodigoPostal(String codigoPostal) { this.codigoPostal = codigoPostal; }
+    public String getDetalles() { return detalles; }
+    public void setDetalles(String detalles) { this.detalles = detalles; }
 }

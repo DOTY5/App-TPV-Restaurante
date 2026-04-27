@@ -1,5 +1,6 @@
 package com.tpvrestaurante.tpv.modules.detalle;
 
+import com.tpvrestaurante.tpv.common.base.BaseEntity;
 import com.tpvrestaurante.tpv.modules.pedido.PedidoEntity;
 import com.tpvrestaurante.tpv.modules.producto.ProductoEntity;
 import jakarta.persistence.*;
@@ -7,7 +8,7 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "pedido_detalle")
-public class DetalleEntity {
+public class DetalleEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

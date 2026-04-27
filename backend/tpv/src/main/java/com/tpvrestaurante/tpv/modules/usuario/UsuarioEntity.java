@@ -1,10 +1,12 @@
 package com.tpvrestaurante.tpv.modules.usuario;
 
+import com.tpvrestaurante.tpv.common.base.BaseEntity;
+
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "usuario")
-public class UsuarioEntity {
+public class UsuarioEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

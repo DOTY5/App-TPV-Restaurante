@@ -1,8 +1,9 @@
 /* --- Contenedor de Scroll CDK --- */
 .viewport {
+  height: 650px; /* De la segunda definición */
   width: 100%;
   background-color: white;
-  scrollbar-gutter: stable; /* Reserva el espacio de 10px para alinear */
+  scrollbar-gutter: stable;
   overflow-y: auto;
   overflow-x: hidden;
 }
@@ -17,8 +18,8 @@
 }
 
 .viewport::-webkit-scrollbar-thumb {
-  background: #ccc;
-  border-radius: 4px;
+  background: #dee2e6; /* Color más actual de la segunda definición */
+  border-radius: 10px; /* Radio más redondeado de la segunda definición */
 }
 
 .viewport::-webkit-scrollbar-thumb:hover {
@@ -73,4 +74,23 @@ input[type='number'] {
   -webkit-appearance: none;
   appearance: none;
   -moz-appearance: textfield;
+}
+
+/* --- Filas --- */
+.data-row {
+  background-color: white;
+  user-select: none;
+  margin-right: -10px; /* Mantenido para alineación */
+  padding-right: 10px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.data-row:hover {
+  background-color: #f8f9fa !important;
+  transition: background-color 0.2s ease;
+}
+
+.fila-activa {
+  background-color: #e7f1ff !important;
+  box-shadow: inset 4px 0 0 0 #0d6efd;
 }

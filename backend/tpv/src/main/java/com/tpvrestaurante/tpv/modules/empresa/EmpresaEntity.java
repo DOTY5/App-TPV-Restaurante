@@ -3,9 +3,11 @@ package com.tpvrestaurante.tpv.modules.empresa;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
+import com.tpvrestaurante.tpv.common.base.BaseEntity;
+
 @Entity
 @Table(name = "empresa")
-public class EmpresaEntity {
+public class EmpresaEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

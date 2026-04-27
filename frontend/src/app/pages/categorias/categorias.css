@@ -1,9 +1,11 @@
 /* --- Contenedor de Scroll CDK --- */
 .viewport {
+  height: 650px;
   width: 100%;
-  background-color: white;
+  background: white;
+  overflow-y: auto;
   overflow-x: hidden;
-  scrollbar-gutter: stable;
+  scrollbar-gutter: stable; /* Reserva el espacio del scrollbar */
 }
 
 /* --- Personalización del Scrollbar --- */
@@ -25,14 +27,41 @@
 }
 
 /* --- Filas --- */
+
+/* Estilo para filas con clases de Bootstrap */
 .row.g-0.border-bottom {
-  margin-right: -10px; /* Igual al ancho del scrollbar */
+  margin-right: -10px;
   padding-right: 10px;
 }
 
 .row.g-0.border-bottom:hover {
   background-color: #f8f9fa !important;
   transition: background-color 0.2s ease;
+}
+
+/* Estilo para filas personalizadas */
+.data-row {
+  background-color: white;
+  user-select: none;
+  margin-right: -10px;
+  padding-right: 10px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.data-row:hover {
+  background-color: #f8f9fa !important;
+  transition: background-color 0.2s ease;
+}
+
+.fila-activa {
+  background-color: #e7f1ff !important;
+  box-shadow: inset 4px 0 0 0 #0d6efd;
+}
+
+/* --- Columnas Especiales --- */
+.col-1-5 {
+  flex: 0 0 auto;
+  width: 12.5%;
 }
 
 /* --- Limpieza de Inputs Numéricos --- */

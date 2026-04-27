@@ -1,5 +1,6 @@
 package com.tpvrestaurante.tpv.modules.venta;
 
+import com.tpvrestaurante.tpv.common.base.BaseEntity;
 import com.tpvrestaurante.tpv.modules.cliente.ClienteEntity;
 import com.tpvrestaurante.tpv.modules.pedido.PedidoEntity;
 import jakarta.persistence.*;
@@ -8,7 +9,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "venta")
-public class VentaEntity {
+public class VentaEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -3,9 +3,11 @@ package com.tpvrestaurante.tpv.modules.recoger;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+import com.tpvrestaurante.tpv.common.base.BaseEntity;
+
 @Entity
 @Table(name = "recoger")
-public class RecogerEntity {
+public class RecogerEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -14,25 +14,36 @@
   <form [formGroup]="form" (ngSubmit)="confirmar()" class="px-1">
     <div class="ventana-body pe-2">
       @for (campo of data.campos; track campo.nombre) {
-        <div class="campo-grupo" [style.grid-column]="'span ' + (campo.cols || 2)">
-          <label class="form-label-custom small fw-bold text-primary text-uppercase">
-            {{ campo.label }}
-            @if (campo.required) {
-              <span class="text-danger ms-1">*</span>
-            }
-          </label>
+        <div
+          class="campo-grupo d-flex flex-column"
+          [style.grid-column]="'span ' + (campo.cols || 12)"
+        >
+          <!-- 1. LABEL: Solo para select y text -->
+          @if (campo.tipo === 'select' || campo.tipo === 'text') {
+            <label class="form-label-custom small fw-bold text-primary text-uppercase">
+              {{ campo.label }}
+              @if (campo.required) {
+                <span class="text-danger ms-1">*</span>
+              }
+            </label>
+          }
 
           @if (campo.tipo === 'select') {
             <select
+              #inputCampo
               [formControlName]="campo.nombre"
               class="form-select form-select-lg input-custom shadow-sm border-2 rounded-1"
               (keydown.enter)="manejarEnter($event, $index)"
             >
               @for (opcion of campo.opciones; track opcion) {
-                <option [value]="opcion">{{ opcion }}</option>
+                <option [value]="opcion.valor !== undefined ? opcion.valor : opcion">
+                  {{ opcion.label !== undefined ? opcion.label : opcion }}
+                </option>
               }
             </select>
-          } @else {
+          }
+
+          @if (campo.tipo === 'text') {
             <input
               #inputCampo
               [type]="campo.tipo"
@@ -41,6 +52,19 @@
               class="form-control form-control-lg input-custom shadow-sm border-2 rounded-1"
               (keydown.enter)="manejarEnter($event, $index)"
             />
+          }
+
+          @if (campo.tipo === 'boton') {
+            <button
+              type="button"
+              [class]="
+                'btn btn-form-custom w-100 shadow-sm fw-bold ' +
+                (campo.clase || 'btn-outline-secondary')
+              "
+              (click)="campo.callback(form.value)"
+            >
+              {{ campo.labelBoton || 'Ejecutar' }}
+            </button>
           }
         </div>
       }
