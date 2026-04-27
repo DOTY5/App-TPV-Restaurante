@@ -28,6 +28,16 @@ KEY(id) VALUES
 (2, 'Ana Camarera', 'ana', '1234', 'CAMARERO', FALSE),
 (3, 'Roberto Cocina', 'rober', '1234', 'COCINA', FALSE);
 
+MERGE INTO cliente (id, nombre_fiscal, nif, direccion_fiscal, telefono, email, registro) KEY(id)
+VALUES 
+  (1, 'Juan Pérez García', '12345678Z', 'Calle Mayor 1', '600111222', 'juan@email.com', CURRENT_TIMESTAMP),
+  (2, 'María Rodríguez López', '87654321X', 'Av. Libertad 20', '650333444', 'maria@email.com', CURRENT_TIMESTAMP),
+  (3, 'Carlos Ruiz Martínez', '11223344M', 'Plaza España 5', '620555666', 'carlos@email.com', CURRENT_TIMESTAMP),
+  (4, 'Ana Belén Sánchez', '55667788K', 'Calle Luna 12', '670777888', 'ana@email.com', CURRENT_TIMESTAMP),
+  (5, 'Diego Torres Vila', '99001122L', 'Polígono Ind. 4', '610999000', 'diego@email.com', CURRENT_TIMESTAMP);
+
+
+
 -- 1. Pedidos (Teléfonos limpios)
 MERGE INTO pedido (id, usuario_id, tipo_servicio, referencia_id, fecha)
 KEY(id)

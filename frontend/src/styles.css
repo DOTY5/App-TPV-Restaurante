@@ -84,3 +84,13 @@ body {
 .cdk-overlay-backdrop.cdk-overlay-backdrop-showing {
   opacity: 0 !important;
 }
+
+.col-1-5 {
+  flex: 0 0 auto;
+  width: 12.5%;
+}
+
+.col-2-5 {
+  flex: 0 0 auto;
+  width: 20.833333%;
+}

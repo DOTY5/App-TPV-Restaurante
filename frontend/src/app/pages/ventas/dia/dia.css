@@ -1,39 +1,45 @@
-/* --- TABLA Y VIRTUAL SCROLL --- */
+/* --- Contenedor de Scroll CDK --- */
 .viewport {
   height: 600px;
   width: 100%;
   background: white;
   overflow-x: hidden;
+  scrollbar-gutter: stable;
 }
 
+/* --- Diseño del Scrollbar --- */
+.viewport::-webkit-scrollbar {
+  width: 10px;
+}
+
+.viewport::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.viewport::-webkit-scrollbar-thumb {
+  background: #dee2e6;
+  border-radius: 10px;
+}
+
+.viewport::-webkit-scrollbar-thumb:hover {
+  background: #bbb;
+}
+
+/* --- Filas --- */
 .data-row {
   background-color: white;
-  transition: background-color 0.1s;
-  user-select: none; /* Para que el doble clic no seleccione el texto */
-}
-
-.data-row:hover {
-  background-color: #f8f9fa;
-}
-
-/* Esta es la clase que deja el color marcado */
-.fila-activa {
-  background-color: #e7f1ff !important; /* Azul claro */
-  box-shadow: inset 4px 0 0 0 #0d6efd; /* Línea azul a la izquierda */
-}
-
-/* --- BOTONES EXTRA (Si usas btn-header fuera del selector) --- */
-.btn-header {
-  height: 40px; /* Ajustado para que combine con el selector */
-  padding: 0 20px;
-  border: none;
-  background-color: #0d6efd;
-  color: white;
-  font-weight: bold;
-  border-radius: 4px;
+  user-select: none;
+  margin-right: -10px;
+  padding-right: 10px;
+  border-bottom: 1px solid #dee2e6;
 }
 
 .data-row:hover {
   background-color: #f8f9fa !important;
   transition: background-color 0.2s ease;
+}
+
+.fila-activa {
+  background-color: #e7f1ff !important;
+  box-shadow: inset 4px 0 0 0 #0d6efd;
 }

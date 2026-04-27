@@ -6,14 +6,6 @@ import { PerfilService } from './perfil-service';
 import { Formulario } from '../../components/formulario/formulario';
 import { Dialog } from '@angular/cdk/dialog';
 
-interface CampoForm {
-  nombre: string;
-  label: string;
-  tipo: string;
-  valorInicial?: any;
-  required?: boolean;
-}
-
 @Component({
   selector: 'app-perfil',
   standalone: true,
@@ -63,7 +55,7 @@ export class Perfil implements OnInit {
     });
   }
 
-  private obtenerCamposEmpresa(empresa?: EmpresaDto): CampoForm[] {
+  private obtenerCamposEmpresa(empresa?: EmpresaDto): any[] {
     return [
       {
         nombre: 'nombre',
@@ -72,19 +64,39 @@ export class Perfil implements OnInit {
         valorInicial: empresa?.nombre,
         required: true,
       },
-      { nombre: 'nif', label: 'NIF/CIF', tipo: 'text', valorInicial: empresa?.nif, required: true },
-      { nombre: 'direccion', label: 'Dirección', tipo: 'text', valorInicial: empresa?.direccion },
-      { nombre: 'telefono', label: 'Teléfono', tipo: 'text', valorInicial: empresa?.telefono },
-      { nombre: 'email', label: 'Correo Electrónico', tipo: 'email', valorInicial: empresa?.email },
-      { nombre: 'web', label: 'Sitio Web', tipo: 'text', valorInicial: empresa?.web },
-      { nombre: 'logoUrl', label: 'URL del Logo', tipo: 'text', valorInicial: empresa?.logoUrl },
+      {
+        nombre: 'nif',
+        label: 'NIF/CIF',
+        tipo: 'text',
+        valorInicial: empresa?.nif,
+        required: true,
+        cols: 1,
+      },
       {
         nombre: 'ivaPorcentaje',
         label: 'IVA (%)',
         tipo: 'number',
         valorInicial: empresa?.ivaPorcentaje ?? 10,
         required: true,
+        cols: 1,
       },
+      {
+        nombre: 'direccion',
+        label: 'Dirección',
+        tipo: 'text',
+        valorInicial: empresa?.direccion,
+        required: true,
+      },
+      {
+        nombre: 'telefono',
+        label: 'Teléfono',
+        tipo: 'text',
+        valorInicial: empresa?.telefono,
+        required: true,
+      },
+      { nombre: 'email', label: 'Correo Electrónico', tipo: 'email', valorInicial: empresa?.email },
+      { nombre: 'web', label: 'Sitio Web', tipo: 'text', valorInicial: empresa?.web },
+      { nombre: 'logoUrl', label: 'URL del Logo', tipo: 'text', valorInicial: empresa?.logoUrl },
     ];
   }
 

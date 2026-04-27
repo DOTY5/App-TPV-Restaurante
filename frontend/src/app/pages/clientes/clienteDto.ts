@@ -1,7 +1,9 @@
 export interface ClienteDto {
   id: number;
-  nombre: string;
-  telefono: string;
-  factura?: string;
+  nombreFiscal: string;
+  nif: string;
+  direccionFiscal?: string;
+  telefono?: string;
+  email?: string;
   registro?: string;
 }

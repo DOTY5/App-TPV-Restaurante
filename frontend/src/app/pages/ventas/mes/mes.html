@@ -24,11 +24,11 @@
 
 <div class="card shadow-sm">
   <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-3">
-    <div class="col-2">Fecha</div>
+    <div class="col-2-5">Fecha</div>
     <div class="col-1">Tickets</div>
-    <div class="col-2">Efectivo</div>
-    <div class="col-2">Tarjeta</div>
-    <div class="col-1">Otro</div>
+    <div class="col-1-5">Efectivo</div>
+    <div class="col-1-5">Tarjeta</div>
+    <div class="col-1-5">Otro</div>
     <div class="col-2">Total Pagado</div>
     <div class="col-2">Total Bruto</div>
   </div>
@@ -41,13 +41,13 @@
         style="height: 50px; cursor: pointer"
         (click)="manejarClic(resumen, $index)"
       >
-        <div class="col-2 fw-bold text-primary">{{ resumen.fecha | date: 'dd/MM/yyyy' }}</div>
+        <div class="col-2-5 fw-bold text-primary">{{ resumen.fecha | date: 'dd/MM/yyyy' }}</div>
         <div class="col-1">
           <span class="badge bg-secondary rounded-pill">{{ resumen.cantidadTickets }}</span>
         </div>
-        <div class="col-2">{{ resumen.totalEfectivo | number: '1.2-2' }}€</div>
-        <div class="col-2">{{ resumen.totalTarjeta | number: '1.2-2' }}€</div>
-        <div class="col-1">{{ resumen.totalOtro | number: '1.2-2' }}€</div>
+        <div class="col-1-5">{{ resumen.totalEfectivo | number: '1.2-2' }}€</div>
+        <div class="col-1-5">{{ resumen.totalTarjeta | number: '1.2-2' }}€</div>
+        <div class="col-1-5">{{ resumen.totalOtro | number: '1.2-2' }}€</div>
         <div class="col-2 text-success fw-bold">
           {{ resumen.totalPagado | currency: 'EUR' }}
         </div>

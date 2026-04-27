@@ -1,12 +1,15 @@
-/* Estilos para el contenedor de Scroll CDK */
+/* --- Contenedor de Scroll CDK --- */
 .viewport {
   width: 100%;
   background-color: white;
-  /* Personalización del scrollbar (opcional) */
+  scrollbar-gutter: stable; /* Reserva el espacio de 10px para alinear */
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
+/* --- Personalización del Scrollbar --- */
 .viewport::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 
 .viewport::-webkit-scrollbar-track {
@@ -22,6 +25,7 @@
   background: #bbb;
 }
 
+/* --- Efectos y Cards --- */
 .producto-card {
   cursor: pointer;
   transition:
@@ -42,6 +46,7 @@
   font-size: 1.1rem;
 }
 
+/* --- Animaciones --- */
 .animate-fade-in {
   animation: fadeInOut 0.5s ease-in-out;
 }
@@ -57,6 +62,7 @@
   }
 }
 
+/* --- Limpieza de Inputs Numéricos --- */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
   -webkit-appearance: none;

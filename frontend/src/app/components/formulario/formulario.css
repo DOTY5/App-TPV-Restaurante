@@ -1,6 +1,7 @@
 /* 1. Contenedor Principal (El Marco) */
 .ventana-modal {
-  width: 480px;
+  width: var(--btn-width, 480px);
+  /*height: var(--btn-height, 80px);*/
   background-color: white;
   border-radius: 0.5rem;
 
@@ -22,6 +23,9 @@
 
 /* 3. Área de Contenido */
 .ventana-body {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* La rejilla siempre tiene 2 columnas */
+  gap: 0 1rem;
   max-height: 450px;
   overflow-y: auto;
   overflow-x: hidden;

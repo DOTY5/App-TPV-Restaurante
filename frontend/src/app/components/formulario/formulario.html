@@ -14,9 +14,12 @@
   <form [formGroup]="form" (ngSubmit)="confirmar()" class="px-1">
     <div class="ventana-body pe-2">
       @for (campo of data.campos; track campo.nombre) {
-        <div class="campo-grupo">
+        <div class="campo-grupo" [style.grid-column]="'span ' + (campo.cols || 2)">
           <label class="form-label-custom small fw-bold text-primary text-uppercase">
             {{ campo.label }}
+            @if (campo.required) {
+              <span class="text-danger ms-1">*</span>
+            }
           </label>
 
           @if (campo.tipo === 'select') {

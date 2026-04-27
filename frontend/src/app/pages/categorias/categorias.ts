@@ -33,7 +33,7 @@ export class Categorias {
         return;
 
       event.preventDefault();
-      this.abrirFormulario();
+      this.nuevoCategoria();
     }
   }
 
@@ -41,17 +41,38 @@ export class Categorias {
     this.cargar();
   }
 
-  abrirFormulario() {
-    const dialogRef = this.dialog.open(Formulario, {
-      data: {
-        title: 'Nueva Categoría',
-        campos: [{ nombre: 'nombre', label: 'Nombre de Categoría', tipo: 'text', required: true }],
+  private obtenerCampos(c?: CategoriaDto) {
+    return [
+      {
+        nombre: 'nombre',
+        label: 'Nombre de Categoría',
+        tipo: 'text',
+        valorInicial: c?.nombre,
+        required: true,
       },
-    });
+    ];
+  }
 
-    dialogRef.closed.subscribe((resultado: any) => {
-      if (resultado?.nombre) this.guardar(resultado);
-    });
+  nuevoCategoria() {
+    this.dialog
+      .open(Formulario, {
+        data: { title: 'Nueva Categoría', campos: this.obtenerCampos() },
+      })
+      .closed.subscribe((res: any) => {
+        if (res) this.guardar(res);
+      });
+  }
+
+  editar(categoria: CategoriaDto) {
+    this.dialog
+      .open(Formulario, {
+        data: { title: 'Editar Categoría', campos: this.obtenerCampos(categoria) },
+      })
+      .closed.subscribe((res: any) => {
+        if (res) {
+          this.guardar({ ...categoria, ...res });
+        }
+      });
   }
 
   cargar(): void {
