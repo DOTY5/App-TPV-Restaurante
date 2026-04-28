@@ -21,7 +21,7 @@ export class Inicio {
       '4': '/usuarios',
       '5': '/perfil',
       '6': '/clientes',
-      '7': '/calles',
+      '7': '/direcciones',
       Escape: '/caja',
     };
 

@@ -94,3 +94,11 @@ body {
   flex: 0 0 auto;
   width: 20.833333%;
 }
+
+/* Estilo para mover el contenedor del diálogo a la esquina */
+.posicion-error-toast {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 20px !important;
+  margin: 0 !important;
+}
