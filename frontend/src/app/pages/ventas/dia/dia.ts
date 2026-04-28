@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ScrollingModule } from '@angular/cdk/scrolling';
-import { VentaDto } from '../ventaDto';
+import { VentaDto } from '../venta-dto';
 import { CommonModule } from '@angular/common';
 import { VentaService } from '../venta-service';
 import { SelectorFechas } from '../../../components/selector-fechas/selector-fechas';

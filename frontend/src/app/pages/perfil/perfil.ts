@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BotonAtras } from '../../components/boton-atras/boton-atras';
-import { EmpresaDto } from './perfilDto';
+import { EmpresaDto } from './perfil-dto';
 import { PerfilService } from './perfil-service';
 import { Formulario } from '../../components/formulario/formulario';
 import { Dialog } from '@angular/cdk/dialog';

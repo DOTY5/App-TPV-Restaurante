@@ -1,0 +1,74 @@
+<div class="container d-flex flex-column align-items-center mt-4">
+  <div class="d-flex justify-content-between w-100 mb-4 px-5">
+    <h2 class="mb-0 fw-bold">Historial de Ventas</h2>
+
+    <div class="btn-group w-50">
+      <a
+        routerLink="dia"
+        routerLinkActive="btn-primary text-white"
+        class="btn btn-outline-primary flex-fill"
+        >Dia</a
+      >
+      <a
+        routerLink="mes"
+        routerLinkActive="btn-primary text-white"
+        class="btn btn-outline-primary flex-fill"
+        >Mes</a
+      >
+      <a
+        routerLink="anio"
+        routerLinkActive="btn-primary text-white"
+        class="btn btn-outline-primary flex-fill"
+        >Año</a
+      >
+    </div>
+  </div>
+
+  <div class="w-100 overflow-hidden container-max-width">
+    <router-outlet></router-outlet>
+
+    <div
+      class="row g-0 bg-dark text-white align-items-center shadow-lg border-top border-primary footer-balance-bar"
+    >
+      <div class="col-3 ps-5">
+        <h5 class="mb-0 fw-bold text-uppercase tracking-wider">Balance total</h5>
+      </div>
+
+      <div class="col-6">
+        <div class="row g-0 w-100">
+          <div class="col-4 text-center">
+            <small class="d-block text-secondary text-uppercase mb-1 label-small">Efectivo</small>
+            <span class="fs-6 fw-semibold d-block text-truncate px-1">
+              {{ totales().efectivo | number: '1.2-2' }}€
+            </span>
+          </div>
+
+          <div class="col-4 text-center border-start border-white border-opacity-10">
+            <small class="d-block text-secondary text-uppercase mb-1 label-small">Tarjeta</small>
+            <span class="fs-6 fw-semibold d-block text-truncate px-1">
+              {{ totales().tarjeta | number: '1.2-2' }}€
+            </span>
+          </div>
+
+          <div class="col-4 text-center border-start border-white border-opacity-10">
+            <small class="d-block text-secondary text-uppercase mb-1 label-small">Otro</small>
+            <span class="fs-6 fw-semibold text-info d-block text-truncate px-1">
+              {{ totales().otro | number: '1.2-2' }}€
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-3 pe-5 text-end">
+        <div class="d-block text-secondary text-uppercase">Total</div>
+        <span class="fs-2 fw-bold text-warning">
+          {{ totales().total | currency: 'EUR' }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <app-boton-atras></app-boton-atras>
+  </div>
+</div>

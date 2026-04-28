@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { ApiService } from '../../services/api-service';
-import { VentaDto } from './ventaDto';
+import { VentaDto } from './venta-dto';
 
 @Injectable({
   providedIn: 'root',

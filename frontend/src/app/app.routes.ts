@@ -1,25 +1,26 @@
 import { Routes } from '@angular/router';
-import { Ventas } from './pages/ventas/ventas';
-import { Productos } from './pages/productos/productos';
+import { Venta } from './pages/ventas/venta';
+import { Producto } from './pages/productos/producto';
 import { Inicio } from './pages/inicio/inicio';
-import { Detalles } from './pages/detalles/detalles';
+import { Detalle } from './pages/detalle/detalle';
 import { Caja } from './pages/caja/caja';
 import { Perfil } from './pages/perfil/perfil';
-import { Clientes } from './pages/clientes/clientes';
-import { Categorias } from './pages/categorias/categorias';
-import { Calles } from './pages/calles/calles';
+import { Cliente } from './pages/cliente/cliente';
+import { Categorias } from './pages/categoria/categoria';
+import { Calle } from './pages/calle/calle';
 import { Dia } from './pages/ventas/dia/dia';
 import { Mes } from './pages/ventas/mes/mes';
 import { Anio } from './pages/ventas/anio/anio';
-import { Usuarios } from './pages/usuarios/usuarios';
+import { Usuario } from './pages/usuarios/usuario';
 import { Direccion } from './pages/direccion/direccion';
+import { Reserva } from './pages/reserva/reserva';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'caja', component: Caja },
   {
     path: 'ventas',
-    component: Ventas,
+    component: Venta,
     children: [
       { path: '', redirectTo: 'dia', pathMatch: 'full' },
       { path: 'dia', component: Dia },
@@ -27,12 +28,13 @@ export const routes: Routes = [
       { path: 'anio', component: Anio },
     ],
   },
-  { path: 'productos', component: Productos },
-  { path: 'detalles/:id', component: Detalles },
-  { path: 'usuarios', component: Usuarios },
-  { path: 'perfil', component: Perfil },
-  { path: 'clientes', component: Clientes },
+  { path: 'productos', component: Producto },
   { path: 'categorias', component: Categorias },
-  { path: 'calles', component: Calles },
+  { path: 'detalles/:id', component: Detalle },
+  { path: 'usuarios', component: Usuario },
+  { path: 'perfil', component: Perfil },
+  { path: 'clientes', component: Cliente },
+  { path: 'reservas', component: Reserva },
+  { path: 'calles', component: Calle },
   { path: 'direcciones', component: Direccion },
 ];

@@ -2,7 +2,7 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { VentaService } from '../venta-service';
-import { VentaDto } from '../ventaDto';
+import { VentaDto } from '../venta-dto';
 import { SelectorFechas } from '../../../components/selector-fechas/selector-fechas';
 import { ActivatedRoute, Router } from '@angular/router';
 

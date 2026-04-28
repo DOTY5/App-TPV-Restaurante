@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../services/api-service';
-import { CategoriaDto } from '../categorias/categoriaDto';
-import { ProductoDto } from './productoDto';
+import { CategoriaDto } from '../categoria/categoria-dto';
+import { ProductoDto } from './producto-dto';
 
 @Injectable({
   providedIn: 'root',

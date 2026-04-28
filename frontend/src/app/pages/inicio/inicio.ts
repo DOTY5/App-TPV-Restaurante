@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-inicio',
+  standalone: true,
   imports: [RouterLink],
   templateUrl: './inicio.html',
   styleUrl: './inicio.css',
@@ -12,7 +13,8 @@ export class Inicio {
 
   @HostListener('window:keydown', ['$event'])
   handleKeyDown(event: KeyboardEvent) {
-    if (event.target instanceof HTMLInputElement) return;
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)
+      return;
 
     const routes: Record<string, string> = {
       '1': '/ventas',
@@ -20,8 +22,9 @@ export class Inicio {
       '3': '/categorias',
       '4': '/usuarios',
       '5': '/perfil',
-      '6': '/clientes',
-      '7': '/direcciones',
+      '6': '/reservas',
+      '7': '/clientes',
+      '8': '/direcciones',
       Escape: '/caja',
     };
 

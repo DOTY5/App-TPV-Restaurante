@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { Teclado } from '../../components/teclado/teclado';
 import { RouterLink } from '@angular/router';
-import { EmpresaDto } from '../perfil/perfilDto';
-import { UsuarioDto } from '../usuarios/usuariosDto';
-import { UsuariosService } from '../usuarios/usuarios-service';
+import { EmpresaDto } from '../perfil/perfil-dto';
+import { UsuarioDto } from '../usuarios/usuario-dto';
+import { UsuarioService } from '../usuarios/usuario-service';
 import { PerfilService } from '../perfil/perfil-service';
 
 @Component({
@@ -14,7 +14,7 @@ import { PerfilService } from '../perfil/perfil-service';
 })
 export class Caja {
   private empresaService = inject(PerfilService);
-  private usuarioService = inject(UsuariosService);
+  private usuarioService = inject(UsuarioService);
 
   empresaActiva = signal<EmpresaDto | null>(null);
   usuarioActivo = signal<UsuarioDto | null>(null);

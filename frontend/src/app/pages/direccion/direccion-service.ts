@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../services/api-service';
-import { DireccionCompletaDTO, DireccionDto } from './direccionDto';
+import { DireccionCompletaDTO, DireccionDto } from './direccion-dto';
 
 @Injectable({
   providedIn: 'root',

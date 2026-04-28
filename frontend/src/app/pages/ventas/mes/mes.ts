@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { VentaService } from '../venta-service';
-import { ResumenVentaDto, VentaDto } from '../ventaDto';
+import { ResumenVentaDto, VentaDto } from '../venta-dto';
 import { SelectorFechas } from '../../../components/selector-fechas/selector-fechas';
 
 @Component({

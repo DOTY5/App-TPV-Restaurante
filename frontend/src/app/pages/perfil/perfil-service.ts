@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { EmpresaDto } from './perfilDto';
+import { EmpresaDto } from './perfil-dto';
 import { ApiService } from '../../services/api-service';
 
 @Injectable({

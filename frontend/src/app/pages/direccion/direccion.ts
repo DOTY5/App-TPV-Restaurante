@@ -2,8 +2,8 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Dialog } from '@angular/cdk/dialog';
 import { ScrollingModule } from '@angular/cdk/scrolling';
-import { CallesService } from '../calles/calles-service';
-import { CalleDto, DireccionCompletaDTO, DireccionDto } from './direccionDto';
+import { CalleService } from '../calle/calle-service';
+import { CalleDto, DireccionCompletaDTO, DireccionDto } from './direccion-dto';
 import { BotonAtras } from '../../components/boton-atras/boton-atras';
 import { Formulario } from '../../components/formulario/formulario';
 import { Ventana } from '../../components/ventana/ventana';
@@ -18,7 +18,7 @@ import { RouterLink } from '@angular/router';
 })
 export class Direccion implements OnInit {
   private direccionService = inject(DireccionService);
-  private calleService = inject(CallesService);
+  private calleService = inject(CalleService);
   private dialog = inject(Dialog);
 
   public listaDirecciones = signal<DireccionCompletaDTO[]>([]);
