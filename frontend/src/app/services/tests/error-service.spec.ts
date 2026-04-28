@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { SyncService } from './sync-service';
+import { ErrorService } from '../error-service';
 
-describe('SyncService', () => {
-  let service: SyncService;
+describe('ErrorService', () => {
+  let service: ErrorService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(SyncService);
+    service = TestBed.inject(ErrorService);
   });
 
   it('should be created', () => {

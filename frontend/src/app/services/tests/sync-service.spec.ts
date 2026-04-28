@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ApiService } from './api-service';
+import { SyncService } from '../core/sync-service';
 
-describe('ApiService', () => {
-  let service: ApiService;
+describe('SyncService', () => {
+  let service: SyncService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(ApiService);
+    service = TestBed.inject(SyncService);
   });
 
   it('should be created', () => {
