@@ -54,6 +54,21 @@
   text-align: center;
 }
 
+input.time-text.input-edit {
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 0;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input.time-text.input-edit::-webkit-outer-spin-button,
+input.time-text.input-edit::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 .btn-nav {
   background: none;
   border: none;

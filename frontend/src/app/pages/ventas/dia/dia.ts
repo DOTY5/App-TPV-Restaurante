@@ -4,7 +4,7 @@ import { VentaDto } from '../venta-dto';
 import { CommonModule } from '@angular/common';
 import { VentaService } from '../venta-service';
 import { SelectorFechas } from '../../../components/selector-fechas/selector-fechas';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-dia',
@@ -15,7 +15,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 export class Dia implements OnInit {
   public service = inject(VentaService);
 
-  private router = inject(Router);
   private route = inject(ActivatedRoute);
 
   public anioUrl = new Date().getFullYear();

@@ -59,13 +59,9 @@ export class Reserva implements OnInit {
       {
         tipo: 'fecha',
         nombre: 'fecha',
-        label: 'Fecha',
-        configCalendario: {
-          verCalendario: true,
-          verMes: true,
-          verAnio: true,
-          verTiempo: true,
-        },
+        label: 'Fecha y Hora',
+        valorInicial: r?.fecha ? new Date(r.fecha) : new Date(),
+        cols: 12,
       },
       {
         nombre: 'nPersonas',

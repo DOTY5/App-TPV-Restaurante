@@ -1,8 +1,7 @@
-/* 1. Contenedor Principal (El Marco) */
+/* 1. Contenedor Principal */
 .ventana-modal {
   min-width: 480px;
   width: 100%;
-  /*height: var(--btn-height, 80px);*/
   background-color: white;
   border-radius: 0.5rem;
   border: 2px solid #adb5bd !important;
@@ -10,20 +9,16 @@
   padding: 1.5rem;
 }
 
-/* 2. Cabecera (Línea interna fina) */
 .ventana-header {
   cursor: move;
   margin: -1.5rem -1.5rem 1.5rem -1.5rem;
   padding: 1.2rem 1.5rem;
   background-color: #f1f3f5;
-  /* Borde fino para no saturar el centro */
   border-bottom: 1px solid #dee2e6 !important;
 }
 
-/* 3. Área de Contenido */
 .ventana-body {
   display: grid;
-  /* Definimos 6 columnas iguales */
   grid-template-columns: repeat(12, 1fr);
   gap: 0 1rem;
   max-height: 450px;
@@ -32,8 +27,17 @@
   padding-right: 0.5rem;
 }
 
+/* 2. Elementos de Formulario */
 .campo-grupo {
   margin-bottom: 1.5rem;
+}
+
+.campo-grupo.d-flex {
+  justify-content: flex-end;
+}
+
+.campo-grupo.d-flex button {
+  margin-top: auto;
 }
 
 .form-label-custom {
@@ -54,12 +58,15 @@
   outline: none;
 }
 
-/* 4. Pie de Ventana (Línea interna fina) */
+.input-custom.border-2 {
+  border-width: 2px !important;
+}
+
+/* 3. Footer y Botones */
 .ventana-footer {
   margin: 1rem -1.5rem -1.5rem -1.5rem;
   padding: 1.5rem;
   background-color: #f8f9fa;
-  /* Borde fino para no saturar el centro */
   border-top: 1px solid #dee2e6 !important;
 }
 
@@ -69,7 +76,20 @@
   text-transform: uppercase;
 }
 
-/* 5. Scrollbar minimalista */
+.btn-form-custom {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent !important;
+  padding: 0.6rem 0.75rem;
+  line-height: 1;
+  box-sizing: border-box;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+/* 4. Componentes y Scrollbar */
 .ventana-body::-webkit-scrollbar {
   width: 6px;
 }
@@ -79,50 +99,12 @@
   border-radius: 10px;
 }
 
-/* --- Estilos para el tipo Botón en el Formulario --- */
-
-.campo-grupo.d-flex {
-  /* Permite que el botón se empuje al fondo de la fila 
-     si no tiene label arriba */
-  justify-content: flex-end;
-}
-
-.btn-form-custom {
-  height: 48px; /* Altura estándar de form-control-lg */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  /* Ajuste de precisión para los 2px de desfase */
-  border: 2px solid transparent !important;
-  padding: 0.6rem 0.75rem;
-  line-height: 1;
-  box-sizing: border-box; /* Crucial para que el borde no sume tamaño extra */
-
-  font-size: 1rem;
-  transition: all 0.2s ease;
-}
-
-/* Alineación específica cuando está en una fila con labels */
-.campo-grupo.d-flex button {
-  margin-top: auto;
-  /* Si tus labels miden aprox 24px, esto asegura que el botón 
-     se siente en la misma base que el input */
-}
-
-/* --- Ajuste para los inputs con border-2 (si los usas) --- */
-.input-custom.border-2 {
-  border-width: 2px !important;
-}
-
-/* select.css */
 cdk-virtual-scroll-viewport {
-  height: 200px; /* Obligatorio: Altura fija */
+  height: 200px;
   width: 100%;
   outline: none;
 }
 
-/* Opcional: Estilo para los ítems */
 .dropdown-item.active {
   background-color: #0d6efd;
   color: white;

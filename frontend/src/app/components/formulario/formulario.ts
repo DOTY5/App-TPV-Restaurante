@@ -43,7 +43,8 @@ export class Formulario implements OnInit, AfterViewInit {
   ngOnInit() {
     const group: any = {};
     this.data.campos.forEach((c: any) => {
-      const valor = c.tipo === 'fecha' ? c.valorInicial || new Date() : c.valorInicial || '';
+      let valor = c.valorInicial || '';
+      if (c.tipo === 'fecha') valor = valor instanceof Date ? valor : new Date();
       group[c.nombre] = [valor, c.required ? Validators.required : null];
     });
     this.form = this.fb.group(group);
@@ -53,7 +54,31 @@ export class Formulario implements OnInit, AfterViewInit {
     setTimeout(() => this.inputs.first?.nativeElement.focus(), 100);
   }
 
-  // --- MÉTODOS DE APOYO ---
+  getFecha(nombre: string): Date {
+    const val = this.form.get(nombre)?.value;
+    return val instanceof Date ? val : new Date(val);
+  }
+
+  actualizarFecha(nombre: string, nuevaFecha: Date | string) {
+    const fecha = nuevaFecha instanceof Date ? nuevaFecha : new Date(nuevaFecha.replace(/-/g, '/'));
+    this.form.get(nombre)?.setValue(fecha, { emitEvent: true });
+  }
+
+  navegarFecha(nombre: string, delta: number, modo: 'mes' | 'anio') {
+    const fecha = new Date(this.getFecha(nombre));
+    modo === 'mes'
+      ? fecha.setMonth(fecha.getMonth() + delta)
+      : fecha.setFullYear(fecha.getFullYear() + delta);
+    this.form.get(nombre)?.setValue(fecha);
+  }
+
+  generarDiasMes(nombre: string): (number | null)[] {
+    const f = this.getFecha(nombre);
+    const offset = new Date(f.getFullYear(), f.getMonth(), 1).getDay();
+    const dias = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate();
+    const vacios = offset === 0 ? 6 : offset - 1;
+    return [...Array(vacios).fill(null), ...Array.from({ length: dias }, (_, i) => i + 1)];
+  }
 
   obtenerEtiquetaSelect(campo: any): string {
     const valor = this.form.get(campo.nombre)?.value;
@@ -62,36 +87,29 @@ export class Formulario implements OnInit, AfterViewInit {
     return opt?.nombre || opt?.label || opt || valor;
   }
 
-  navegarFecha(nombre: string, delta: number, modo: 'mes' | 'anio') {
-    const ctrl = this.form.get(nombre);
-    const fecha = new Date(ctrl?.value || new Date());
-    modo === 'mes'
-      ? fecha.setMonth(fecha.getMonth() + delta)
-      : fecha.setFullYear(fecha.getFullYear() + delta);
-    ctrl?.setValue(fecha);
-  }
-
-  generarDiasMes(nombre: string): (number | null)[] {
-    const fecha = this.form.get(nombre)?.value || new Date();
-    const inicio = new Date(fecha.getFullYear(), fecha.getMonth(), 1).getDay();
-    const offset = inicio === 0 ? 6 : inicio - 1;
-    const dias = new Date(fecha.getFullYear(), fecha.getMonth() + 1, 0).getDate();
-    return [...Array(offset).fill(null), ...Array.from({ length: dias }, (_, i) => i + 1)];
-  }
-
-  // --- NAVEGACIÓN Y ENVÍO ---
-
   manejarEnter(event: Event, index: number) {
-    const inputsArray = this.inputs.toArray();
-    if (index === inputsArray.length - 1) {
-      this.confirmar();
-    } else {
-      inputsArray[index + 1].nativeElement.focus();
-    }
+    const array = this.inputs.toArray();
+    index === array.length - 1 ? this.confirmar() : array[index + 1].nativeElement.focus();
   }
 
   confirmar() {
-    if (this.form.valid) this.ref.close(this.form.value);
-    else this.form.markAllAsTouched();
+    if (this.form.invalid) return this.form.markAllAsTouched();
+
+    const payload = { ...this.form.value };
+
+    this.data.campos.forEach((c: any) => {
+      if (c.tipo === 'fecha') {
+        const d =
+          payload[c.nombre] instanceof Date ? payload[c.nombre] : new Date(payload[c.nombre]);
+        const pad = (n: number) => n.toString().padStart(2, '0');
+
+        payload[c.nombre] =
+          `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`;
+      }
+
+      if (c.nombre === 'nPersonas') payload[c.nombre] = Number(payload[c.nombre]);
+    });
+
+    this.ref.close(payload);
   }
 }

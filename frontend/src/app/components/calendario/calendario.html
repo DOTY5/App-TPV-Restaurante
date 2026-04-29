@@ -11,28 +11,28 @@
     style="min-width: 140px"
     cdkOverlayOrigin
     #trigger="cdkOverlayOrigin"
-    (click)="isOpen = !isOpen"
+    (click)="isOpen.set(!isOpen())"
   >
+    @if (config.verTiempo) {
+      {{ hora | number: '2.0' }}:{{ minuto | number: '2.0' }}
+      @if (config.verCalendario || config.verMes || config.verAnio) {
+        /
+      }
+    }
     @if (config.verCalendario) {
-      📅 Dia {{ diaActual }}
-      @if (config.verMes || config.verAnio || config.verTiempo) {
+      Dia {{ diaActual }}
+      @if (config.verMes || config.verAnio) {
         /
       }
     }
     @if (config.verMes) {
       {{ nombreMesActual | slice: 0 : 3 }}
-      @if (config.verAnio || config.verTiempo) {
+      @if (config.verAnio) {
         /
       }
     }
     @if (config.verAnio) {
       {{ anioActual }}
-      @if (config.verTiempo) {
-        /
-      }
-    }
-    @if (config.verTiempo) {
-      {{ hora | number: '2.0' }}:{{ minuto | number: '2.0' }}
     }
   </button>
 
@@ -46,9 +46,9 @@
 <ng-template
   cdkConnectedOverlay
   [cdkConnectedOverlayOrigin]="trigger"
-  [cdkConnectedOverlayOpen]="isOpen"
+  [cdkConnectedOverlayOpen]="isOpen()"
   [cdkConnectedOverlayOffsetX]="-50"
-  (backdropClick)="isOpen = false"
+  (backdropClick)="isOpen.set(false)"
   [cdkConnectedOverlayHasBackdrop]="true"
   backdropClass="cdk-overlay-transparent-backdrop"
 >
@@ -66,23 +66,21 @@
             <span
               class="fw-bold text-primary small text-uppercase text-center mx-2"
               style="width: 70px"
+              >{{ nombreMesActual }}</span
             >
-              {{ nombreMesActual }}
-            </span>
             <button type="button" class="btn btn-xs btn-link p-0" (click)="navegarMes.emit(1)">
               ▶
             </button>
           }
         </div>
-
         <div class="d-flex align-items-center justify-content-center" style="width: 140px">
           @if (config.verAnio) {
             <button type="button" class="btn btn-xs btn-link p-0" (click)="navegarAnio.emit(-1)">
               ◀
             </button>
-            <span class="fw-bold text-primary small text-center mx-2" style="width: 50px">
-              {{ anioActual }}
-            </span>
+            <span class="fw-bold text-primary small text-center mx-2" style="width: 50px">{{
+              anioActual
+            }}</span>
             <button type="button" class="btn btn-xs btn-link p-0" (click)="navegarAnio.emit(1)">
               ▶
             </button>
@@ -114,26 +112,27 @@
     }
 
     @if (config.verTiempo) {
-      <div [class.border-top]="config.verCalendario" [class.pt-2]="config.verCalendario">
+      <div [class.border-top]="config.verCalendario" class="pt-2">
         <h6 class="dropdown-header text-center mb-2 text-primary fw-bold">Hora de la Reserva</h6>
         <div class="d-flex justify-content-center align-items-center gap-2">
-          <ng-container
-            *ngTemplateOutlet="spinner; context: { val: hora, fn: ajustarHora }"
-          ></ng-container>
+          <ng-container *ngTemplateOutlet="spin; context: { val: hora, t: 'h' }"></ng-container>
           <span class="fw-bold fs-4">:</span>
-          <ng-container
-            *ngTemplateOutlet="spinner; context: { val: minuto, fn: ajustarMinuto }"
-          ></ng-container>
+          <ng-container *ngTemplateOutlet="spin; context: { val: minuto, t: 'm' }"></ng-container>
         </div>
       </div>
     }
   </div>
 </ng-template>
 
-<ng-template #spinner let-val="val" let-fn="fn">
+<ng-template #spin let-val="val" let-t="t">
   <div class="time-spinner-horizontal">
-    <button type="button" class="btn-nav" (click)="fn(-1)">◀</button>
-    <span class="time-text">{{ val | number: '2.0' }}</span>
-    <button type="button" class="btn-nav" (click)="fn(1)">▶</button>
+    <button type="button" class="btn-nav" (click)="ajustar(t, -1)">◀</button>
+    <input
+      type="number"
+      [value]="val | number: '2.0'"
+      (input)="onInputChange(t, $event)"
+      class="time-text input-edit"
+    />
+    <button type="button" class="btn-nav" (click)="ajustar(t, 1)">▶</button>
   </div>
 </ng-template>

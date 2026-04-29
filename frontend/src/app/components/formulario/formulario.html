@@ -39,18 +39,19 @@
           }
 
           @if (campo.tipo === 'fecha') {
+            @let f = getFecha(campo.nombre);
             <app-calendario
               [config]="{ verCalendario: true, verMes: true, verAnio: true, verTiempo: true }"
               [flechas]="false"
               [dias]="generarDiasMes(campo.nombre)"
-              [diaActual]="form.get(campo.nombre)?.value?.getDate()"
-              [anioActual]="form.get(campo.nombre)?.value?.getFullYear()"
-              [mesActual]="
-                (form.get(campo.nombre)?.value?.getMonth() + 1).toString().padStart(2, '0')
-              "
-              [hora]="form.get(campo.nombre)?.value?.getHours()"
-              [minuto]="form.get(campo.nombre)?.value?.getMinutes()"
-              (fechaSeleccionada)="form.get(campo.nombre)?.setValue($event)"
+              [diaActual]="f.getDate()"
+              [anioActual]="f.getFullYear()"
+              [mesActual]="(f.getMonth() + 1).toString().padStart(2, '0')"
+              [hora]="f.getHours()"
+              [minuto]="f.getMinutes()"
+              (seleccionar)="actualizarFecha(campo.nombre, f)"
+              (tiempoCambiado)="actualizarFecha(campo.nombre, f)"
+              (fechaSeleccionada)="actualizarFecha(campo.nombre, $event)"
               (navegarMes)="navegarFecha(campo.nombre, $event, 'mes')"
               (navegarAnio)="navegarFecha(campo.nombre, $event, 'anio')"
             ></app-calendario>
