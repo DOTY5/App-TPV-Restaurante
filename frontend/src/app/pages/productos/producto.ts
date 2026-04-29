@@ -18,11 +18,12 @@ import { CategoriaDto } from '../categoria/categoria-dto';
 import { FormsModule } from '@angular/forms';
 import { Ventana } from '../../components/ventana/ventana';
 import { Dialog } from '@angular/cdk/dialog';
+import { Select } from '../../components/select/select';
 
 @Component({
   selector: 'app-productos',
   standalone: true,
-  imports: [CommonModule, BotonAtras, ScrollingModule, FormsModule],
+  imports: [CommonModule, BotonAtras, ScrollingModule, FormsModule, Select],
   templateUrl: './producto.html',
   styleUrl: './producto.css',
 })
@@ -241,5 +242,22 @@ export class Producto implements OnInit {
       nuevo.delete(key);
       return nuevo;
     });
+  }
+
+  public listaCategoriasConTodo = computed(() => [
+    { id: 0, nombre: 'Todo' },
+    ...this.listaCategorias(),
+  ]);
+
+  obtenerEtiquetaFiltro(id: number): string {
+    const cat = this.listaCategoriasConTodo().find((c) => c.id === id);
+    return cat ? cat.nombre : 'Todo';
+  }
+
+  obtenerEtiquetaFila(prod: ProductoDto): string {
+    const idCat = this.cambios().get(prod.id)?.categoriaId ?? prod.categoriaId;
+    if (idCat === 0) return '---';
+    const cat = this.listaCategorias().find((c) => c.id === idCat);
+    return cat ? cat.nombre : '---';
   }
 }

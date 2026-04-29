@@ -57,29 +57,14 @@
             ></app-calendario>
           }
 
-          @if (campo.tipo === 'custom-select') {
+          @if (campo.tipo === 'select') {
             <app-select
               [items]="campo.opciones"
+              [ancho]="'200px'"
               [seleccionado]="form.get(campo.nombre)?.value"
               [etiquetaSeleccionada]="obtenerEtiquetaSelect(campo)"
-              [ancho]="'100%'"
               (cambioValor)="form.get(campo.nombre)?.setValue($event)"
             ></app-select>
-          }
-
-          @if (campo.tipo === 'select') {
-            <select
-              #inputCampo
-              [formControlName]="campo.nombre"
-              class="form-select form-select-lg input-custom shadow-sm border-2 rounded-1"
-              (keydown.enter)="manejarEnter($event, $index)"
-            >
-              @for (opcion of campo.opciones; track opcion) {
-                <option [value]="opcion.valor !== undefined ? opcion.valor : opcion">
-                  {{ opcion.label !== undefined ? opcion.label : opcion }}
-                </option>
-              }
-            </select>
           }
 
           @if (campo.tipo === 'boton') {

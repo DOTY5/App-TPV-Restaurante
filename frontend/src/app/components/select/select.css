@@ -12,3 +12,10 @@
 cdk-virtual-scroll-viewport::-webkit-scrollbar {
   display: none;
 }
+
+/* select.css */
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}

@@ -47,17 +47,14 @@
         }
       </button>
 
-      <select
-        class="form-select fw-bold"
-        style="width: 200px"
-        [value]="filtroCategoria()"
-        (change)="filtroCategoria.set(+$any($event.target).value); $any($event.target).blur()"
-      >
-        <option [value]="0">Todo</option>
-        @for (cat of listaCategorias(); track cat.id) {
-          <option [value]="cat.id">{{ cat.nombre }}</option>
-        }
-      </select>
+      <app-select
+        [items]="listaCategoriasConTodo()"
+        [seleccionado]="filtroCategoria()"
+        [etiquetaSeleccionada]="obtenerEtiquetaFiltro(filtroCategoria())"
+        [ancho]="'200px'"
+        [flechas]="false"
+        (cambioValor)="filtroCategoria.set(+$event)"
+      ></app-select>
     </div>
   </div>
 </div>

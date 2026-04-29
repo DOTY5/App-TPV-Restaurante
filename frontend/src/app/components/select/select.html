@@ -1,18 +1,28 @@
-<div class="btn-group shadow-sm">
+<div class="btn-group shadow-sm w-100" style="display: flex">
   @if (flechas) {
-    <button class="btn btn-outline-primary fw-bold" (click)="flechaClick.emit(-1)">◀</button>
+    <button type="button" class="btn btn-outline-primary fw-bold" (click)="flechaClick.emit(-1)">
+      ◀
+    </button>
   }
+
   <button
-    class="btn btn-outline-primary fw-bold"
+    type="button"
+    class="btn btn-outline-primary fw-bold d-flex align-items-center justify-content-between"
     [style.width]="ancho"
     cdkOverlayOrigin
     #trigger="cdkOverlayOrigin"
     (click)="isOpen = !isOpen"
   >
-    {{ etiquetaSeleccionada }}
+    <span class="text-truncate" style="padding-right: 0.5rem">
+      {{ etiquetaSeleccionada }}
+    </span>
+    <small style="font-size: 0.6rem">▼</small>
   </button>
+
   @if (flechas) {
-    <button class="btn btn-outline-primary fw-bold" (click)="flechaClick.emit(1)">▶</button>
+    <button type="button" class="btn btn-outline-primary fw-bold" (click)="flechaClick.emit(1)">
+      ▶
+    </button>
   }
 </div>
 
@@ -30,11 +40,12 @@
   >
     <cdk-virtual-scroll-viewport itemSize="40" style="height: 200px; width: 100%; outline: none">
       <button
+        type="button"
         *cdkVirtualFor="let item of items"
-        class="dropdown-item text-center fw-bold item-list"
-        [class.active]="(item.valor ?? item) === seleccionado"
+        class="dropdown-item text-start fw-bold item-list text-truncate"
+        [class.active]="(item.id ?? item.valor ?? item) === seleccionado"
         (click)="seleccionar(item)"
-        style="height: 40px; line-height: 40px; padding: 0; margin: 0; border: none"
+        style="height: 40px; line-height: 40px; padding: 0 1rem; margin: 0; border: none"
       >
         {{ item.nombre ?? item }}
       </button>
