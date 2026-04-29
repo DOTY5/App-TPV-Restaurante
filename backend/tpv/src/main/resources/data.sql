@@ -58,54 +58,52 @@ KEY(calle_id, numero, piso_puerta) VALUES
 
 
 
--- 1. Pedidos (Teléfonos limpios)
+-- 1. CREAR CABECERAS DE PEDIDO (Con lógica de teléfono/referencia)
 MERGE INTO pedido (id, usuario_id, tipo_servicio, referencia_id, fecha)
 KEY(id)
-SELECT id, uid, tipo, 
+SELECT id, (TRUNC(RAND() * 3) + 1), tipo, 
        CASE WHEN tipo = 'DOMICILIO' THEN tel ELSE ref END, 
        fec
 FROM (
     SELECT 
         x + 1 AS id, 
-        NULL AS uid,
         (ARRAY['MESA', 'RECOGER', 'DOMICILIO'])[TRUNC(RAND() * 3) + 1] AS tipo, 
         CAST(x + 1 AS VARCHAR) AS ref,
+        -- Generamos un teléfono aleatorio que empiece por 6
         CAST(CAST(600000000 + (RAND() * 99999999) AS BIGINT) AS VARCHAR) AS tel,
         DATEADD('SECOND', RAND() * 86400, DATEADD('DAY', - (x / 5), CURRENT_TIMESTAMP)) AS fec
     FROM SYSTEM_RANGE(0, 5474)
 );
 
--- 2. Ventas
-MERGE INTO venta (id, pedido_id, n_ticket, monto_total_bruto, monto_descuento, iva, fecha_emision)
-KEY(id)
-SELECT id, id, CAST(id AS VARCHAR), ROUND(RAND() * 50 + 10, 2), 0.00, 10.00, fecha
-FROM pedido;
-
--- 3. Transacciones (SIN NEGATIVOS y con suma exacta)
-MERGE INTO transaccion (id, venta_id, pago_efectivo, pago_tarjeta, pago_otro, referencia, fecha)
-KEY(id)
+-- 2. CREAR DETALLES (3 a 6 productos por pedido)
+MERGE INTO pedido_detalle (pedido_id, producto_id, nombre_producto, cantidad, precio_unitario, descuento)
+KEY(pedido_id, producto_id)
 SELECT 
-    v_id, 
-    v_id, 
-    efe, 
-    (total - efe) AS tar, -- La tarjeta es el RESTO, nunca será negativa
-    0.00,
-    CASE 
-        WHEN efe = 0 THEN 'Tarjeta'
-        WHEN efe = total THEN 'Efectivo'
-        ELSE 'Mixto'
-    END,
-    fec
+    p.id, prod.id, prod.nombre, (TRUNC(RAND() * 2) + 1), prod.precio, 0.00
+FROM pedido p
+INNER JOIN (
+    SELECT id, nombre, precio, ROW_NUMBER() OVER (ORDER BY RAND()) as rn 
+    FROM producto
+) prod ON prod.rn <= (TRUNC(RAND() * 4) + 3);
+
+-- 3. CREAR VENTAS (Heredando la fecha del pedido)
+MERGE INTO venta (pedido_id, n_ticket, monto_total_bruto, monto_descuento, iva, fecha_emision)
+KEY(pedido_id)
+SELECT 
+    pd.pedido_id, CAST(pd.pedido_id AS VARCHAR), SUM(pd.subtotal), 0.00, 10.00, p.fecha
+FROM pedido_detalle pd
+JOIN pedido p ON pd.pedido_id = p.id
+GROUP BY pd.pedido_id, p.fecha;
+
+-- 4. CREAR TRANSACCIONES
+MERGE INTO transaccion (venta_id, pago_efectivo, pago_tarjeta, pago_otro, referencia, fecha)
+KEY(venta_id)
+SELECT 
+    v.id, efe, (v.monto_total - efe), 0.00, 
+    CASE WHEN efe = 0 THEN 'TARJETA' WHEN efe = v.monto_total THEN 'EFECTIVO' ELSE 'MIXTO' END,
+    v.fecha_emision
 FROM (
-    SELECT 
-        id AS v_id, 
-        monto_total_bruto AS total, 
-        fecha_emision AS fec,
-        -- Lógica de distribución:
-        CASE 
-            WHEN RAND() < 0.4 THEN 0.00           -- 40% Solo Tarjeta
-            WHEN RAND() < 0.8 THEN monto_total_bruto -- 40% Solo Efectivo
-            ELSE ROUND(RAND() * monto_total_bruto, 2) -- 20% Mixto
-        END AS efe
+    SELECT id, monto_total, fecha_emision,
+        CASE WHEN RAND() < 0.5 THEN 0.00 WHEN RAND() < 0.8 THEN monto_total ELSE ROUND(RAND() * monto_total, 2) END AS efe
     FROM venta
-);
+) v;

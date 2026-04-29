@@ -267,3 +267,18 @@ SELECT
     d.detalles
 FROM direccion d
 JOIN calle c ON d.calle_id = c.id;
+
+CREATE OR REPLACE VIEW vista_detalles_pedido AS
+SELECT 
+    p.id AS pedido_id,
+    p.fecha,
+    p.tipo_servicio,
+    p.referencia_id,
+    pd.id AS linea_id,
+    pd.producto_id,
+    pd.nombre_producto,
+    pd.cantidad,
+    pd.precio_unitario,
+    pd.subtotal
+FROM pedido p
+JOIN pedido_detalle pd ON p.id = pd.pedido_id;

@@ -2,6 +2,9 @@ package com.tpvrestaurante.tpv.modules.pedido;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.tpvrestaurante.tpv.modules.pedido.join.PedidoDetalleDTO;
+
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -22,6 +25,10 @@ public class PedidoService {
     public PedidoDto findById(Long id) {
         return repository.findById(id).map(mapper::toDto)
                 .orElseThrow(() -> new RuntimeException("Pedido no encontrado"));
+    }
+
+    public List<PedidoDetalleDTO> findDetallesByPedidoId(Long id) {
+        return repository.findAllDetallesByPedidoId(id);
     }
 
     @Transactional

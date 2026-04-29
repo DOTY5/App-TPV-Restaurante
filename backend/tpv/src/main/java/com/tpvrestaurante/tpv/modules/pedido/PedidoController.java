@@ -1,6 +1,9 @@
 package com.tpvrestaurante.tpv.modules.pedido;
 
 import org.springframework.web.bind.annotation.*;
+
+import com.tpvrestaurante.tpv.modules.pedido.join.PedidoDetalleDTO;
+
 import java.util.List;
 
 @RestController
@@ -20,6 +23,11 @@ public class PedidoController {
     @GetMapping("/{id}")
     public PedidoDto getById(@PathVariable Long id) {
         return service.findById(id);
+    }
+
+    @GetMapping("/{id}/detalles")
+    public List<PedidoDetalleDTO> getDetalles(@PathVariable Long id) {
+        return service.findDetallesByPedidoId(id);
     }
 
     @PostMapping
