@@ -1,0 +1,14 @@
+/* Eliminamos cualquier espacio que Bootstrap meta por defecto */
+.dropdown-menu {
+  margin: 0 !important;
+}
+
+.item-list {
+  width: 100%;
+  display: block; /* Importante para que el height: 40px sea exacto */
+}
+
+/* Evitamos que la barra de scroll descuadre el ancho */
+cdk-virtual-scroll-viewport::-webkit-scrollbar {
+  display: none;
+}

@@ -94,7 +94,7 @@ export class Perfil implements OnInit {
         valorInicial: empresa?.telefono,
         required: true,
       },
-      { nombre: 'email', label: 'Correo Electrónico', tipo: 'email', valorInicial: empresa?.email },
+      { nombre: 'email', label: 'Correo Electrónico', tipo: 'text', valorInicial: empresa?.email },
       { nombre: 'web', label: 'Sitio Web', tipo: 'text', valorInicial: empresa?.web },
       { nombre: 'logoUrl', label: 'URL del Logo', tipo: 'text', valorInicial: empresa?.logoUrl },
     ];

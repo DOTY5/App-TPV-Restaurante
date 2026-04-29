@@ -1,16 +1,8 @@
 <div class="card shadow-sm mb-1">
-  <div class="d-flex justify-content-between align-items-center w-100 px-5 py-2">
-    <h3 class="mb-0 fw-bold">Resumen del mes</h3>
+  <div class="d-flex align-items-center w-100 px-5 py-2">
+    <h3 class="mb-0 fw-bold flex-grow-1">Resumen del mes</h3>
 
-    <div class="d-flex gap-2">
-      <button
-        class="btn btn-outline-primary fw-bold"
-        style="width: 180px"
-        (click)="filtrarMes(selector)"
-      >
-        🗓️ Este Mes
-      </button>
-
+    <div class="d-flex align-items-center gap-2">
       <app-selector-fechas
         #selector
         [verDia]="false"
@@ -18,6 +10,14 @@
         [mesActual]="mesUrl"
         (cambioFecha)="manejarCambioFecha($event)"
       />
+
+      <button
+        class="btn btn-outline-primary fw-bold"
+        style="width: 180px"
+        (click)="filtrarMes(selector)"
+      >
+        🗓️ Este Mes
+      </button>
     </div>
   </div>
 </div>

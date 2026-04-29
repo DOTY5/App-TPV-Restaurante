@@ -1,2 +1,93 @@
-<p>reservas works!</p>
-<app-boton-atras />
+<div class="container-fluid mt-4 px-5" style="max-width: 1600px">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold m-0">Gestión de Reservas</h2>
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary fw-bold" (click)="nuevaReserva()">+ NUEVA RESERVA</button>
+      <button
+        class="btn btn-success fw-bold d-flex align-items-center justify-content-center"
+        (click)="cargar()"
+        [disabled]="cargando()"
+        style="min-width: 140px; height: 38px"
+      >
+        @if (cargando()) {
+          <span class="spinner-border spinner-border-sm me-2"></span> Cargando...
+        } @else {
+          <span class="me-2">🔄</span> Recargar
+        }
+      </button>
+    </div>
+  </div>
+
+  <div class="container d-flex flex-column align-items-center mt-4">
+    <div class="card w-100 shadow-sm overflow-hidden">
+      <div
+        class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2"
+        style="scrollbar-gutter: stable"
+      >
+        <div class="col-1-5">ID</div>
+        <div class="col-1-5">Cliente</div>
+        <div class="col-2">Teléfono</div>
+        <div class="col-1-5">Fecha y Hora</div>
+        <div class="col-1-5">Personas</div>
+        <div class="col-1-5">Estado</div>
+        <div class="col-2-5">Acciones</div>
+      </div>
+
+      <cdk-virtual-scroll-viewport itemSize="54" class="viewport">
+        @for (res of lista(); track res.id) {
+          <div
+            class="row g-0 align-items-center px-2 py-2 text-center data-row"
+            style="font-size: 0.85rem; height: 54px"
+          >
+            <div class="col-1-5 text-muted">#{{ res.id }}</div>
+            <div class="col-1-5 fw-bold text-dark text-truncate">
+              {{ res.nombre }}
+            </div>
+            <div class="col-2 fw-bold text-dark">
+              {{ res.telefono }}
+            </div>
+            <div class="col-1-5 text-dark">
+              {{ res.fecha | date: 'dd/MM/yyyy HH:mm' }}
+            </div>
+            <div class="col-1-5">
+              <span class="badge bg-secondary">{{ res.nPersonas }}</span>
+            </div>
+            <div class="col-1-5">
+              <span
+                class="badge"
+                [class.bg-warning]="res.estado === 'PENDIENTE'"
+                [class.bg-success]="res.estado === 'CONFIRMADA'"
+                [class.bg-danger]="res.estado === 'CANCELADA'"
+                [class.bg-info]="res.estado === 'FINALIZADA'"
+              >
+                {{ res.estado }}
+              </span>
+            </div>
+            <div class="col-2-5 d-flex justify-content-center gap-2">
+              <button
+                class="btn btn-sm btn-outline-primary shadow-sm"
+                style="width: 90px"
+                (click)="editar(res)"
+              >
+                Editar
+              </button>
+              <button
+                class="btn btn-sm btn-outline-danger shadow-sm"
+                style="width: 90px"
+                (click)="eliminar(res)"
+              >
+                Eliminar
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <div class="p-5 text-center text-muted">No hay reservas registradas.</div>
+        }
+      </cdk-virtual-scroll-viewport>
+    </div>
+
+    <div class="mt-4 d-flex justify-content-center">
+      <app-boton-atras></app-boton-atras>
+    </div>
+  </div>
+</div>

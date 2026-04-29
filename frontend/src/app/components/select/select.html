@@ -1,0 +1,43 @@
+<div class="btn-group shadow-sm">
+  @if (flechas) {
+    <button class="btn btn-outline-primary fw-bold" (click)="flechaClick.emit(-1)">◀</button>
+  }
+  <button
+    class="btn btn-outline-primary fw-bold"
+    [style.width]="ancho"
+    cdkOverlayOrigin
+    #trigger="cdkOverlayOrigin"
+    (click)="isOpen = !isOpen"
+  >
+    {{ etiquetaSeleccionada }}
+  </button>
+  @if (flechas) {
+    <button class="btn btn-outline-primary fw-bold" (click)="flechaClick.emit(1)">▶</button>
+  }
+</div>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  (backdropClick)="isOpen = false"
+  [cdkConnectedOverlayHasBackdrop]="true"
+>
+  <div
+    class="dropdown-menu show shadow border-primary p-0"
+    [style.width]="ancho"
+    style="min-width: 0; overflow: hidden; border-radius: 0.375rem"
+  >
+    <cdk-virtual-scroll-viewport itemSize="40" style="height: 200px; width: 100%; outline: none">
+      <button
+        *cdkVirtualFor="let item of items"
+        class="dropdown-item text-center fw-bold item-list"
+        [class.active]="(item.valor ?? item) === seleccionado"
+        (click)="seleccionar(item)"
+        style="height: 40px; line-height: 40px; padding: 0; margin: 0; border: none"
+      >
+        {{ item.nombre ?? item }}
+      </button>
+    </cdk-virtual-scroll-viewport>
+  </div>
+</ng-template>

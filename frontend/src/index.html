@@ -19,6 +19,23 @@
       // Re-enfocar si el usuario hace clic o cambia algo
       document.addEventListener('click', () => window.focus());
 
+      // Bloquear navegación hacia atrás con Backspace
+      window.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key === 'Backspace') {
+            const isInput =
+              ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) ||
+              document.activeElement.isContentEditable;
+
+            if (!isInput) {
+              e.preventDefault(); // Evita que JavaFX/Navegador vaya a la página anterior
+            }
+          }
+        },
+        true,
+      ); // El 'true' es clave para capturarlo antes que nadie
+
       // Enlace de emergencia: si JavaFX manda la tecla, la inyectamos
       window.handleJavaKey = (k) => {
         window.dispatchEvent(new KeyboardEvent('keydown', { key: k }));

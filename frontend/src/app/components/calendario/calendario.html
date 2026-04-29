@@ -1,0 +1,139 @@
+<div class="btn-group shadow-sm">
+  @if (flechas) {
+    <button type="button" class="btn btn-outline-primary fw-bold" (click)="navegar.emit(-1)">
+      ◀
+    </button>
+  }
+
+  <button
+    type="button"
+    class="btn btn-outline-primary fw-bold"
+    style="min-width: 140px"
+    cdkOverlayOrigin
+    #trigger="cdkOverlayOrigin"
+    (click)="isOpen = !isOpen"
+  >
+    @if (config.verCalendario) {
+      📅 Dia {{ diaActual }}
+      @if (config.verMes || config.verAnio || config.verTiempo) {
+        /
+      }
+    }
+    @if (config.verMes) {
+      {{ nombreMesActual | slice: 0 : 3 }}
+      @if (config.verAnio || config.verTiempo) {
+        /
+      }
+    }
+    @if (config.verAnio) {
+      {{ anioActual }}
+      @if (config.verTiempo) {
+        /
+      }
+    }
+    @if (config.verTiempo) {
+      {{ hora | number: '2.0' }}:{{ minuto | number: '2.0' }}
+    }
+  </button>
+
+  @if (flechas) {
+    <button type="button" class="btn btn-outline-primary fw-bold" (click)="navegar.emit(1)">
+      ▶
+    </button>
+  }
+</div>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  [cdkConnectedOverlayOffsetX]="-50"
+  (backdropClick)="isOpen = false"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  backdropClass="cdk-overlay-transparent-backdrop"
+>
+  <div class="dropdown-menu show p-3 shadow border-primary" style="min-width: 320px">
+    @if (config.verMes || config.verAnio) {
+      <div
+        class="d-flex justify-content-between mb-3 border-bottom pb-2 mx-auto"
+        style="width: 280px"
+      >
+        <div class="d-flex align-items-center justify-content-center" style="width: 140px">
+          @if (config.verMes) {
+            <button type="button" class="btn btn-xs btn-link p-0" (click)="navegarMes.emit(-1)">
+              ◀
+            </button>
+            <span
+              class="fw-bold text-primary small text-uppercase text-center mx-2"
+              style="width: 70px"
+            >
+              {{ nombreMesActual }}
+            </span>
+            <button type="button" class="btn btn-xs btn-link p-0" (click)="navegarMes.emit(1)">
+              ▶
+            </button>
+          }
+        </div>
+
+        <div class="d-flex align-items-center justify-content-center" style="width: 140px">
+          @if (config.verAnio) {
+            <button type="button" class="btn btn-xs btn-link p-0" (click)="navegarAnio.emit(-1)">
+              ◀
+            </button>
+            <span class="fw-bold text-primary small text-center mx-2" style="width: 50px">
+              {{ anioActual }}
+            </span>
+            <button type="button" class="btn btn-xs btn-link p-0" (click)="navegarAnio.emit(1)">
+              ▶
+            </button>
+          }
+        </div>
+      </div>
+    }
+
+    @if (config.verCalendario) {
+      <div class="calendario-grid mb-3">
+        @for (sem of ['L', 'M', 'X', 'J', 'V', 'S', 'D']; track sem) {
+          <div class="dia-sem">{{ sem }}</div>
+        }
+        @for (d of dias; track $index) {
+          @if (d) {
+            <button
+              type="button"
+              class="btn-celda"
+              [class.active]="d === diaActual"
+              (click)="seleccionarDia(d)"
+            >
+              {{ d }}
+            </button>
+          } @else {
+            <div class="btn-celda vacio"></div>
+          }
+        }
+      </div>
+    }
+
+    @if (config.verTiempo) {
+      <div [class.border-top]="config.verCalendario" [class.pt-2]="config.verCalendario">
+        <h6 class="dropdown-header text-center mb-2 text-primary fw-bold">Hora de la Reserva</h6>
+        <div class="d-flex justify-content-center align-items-center gap-2">
+          <ng-container
+            *ngTemplateOutlet="spinner; context: { val: hora, fn: ajustarHora }"
+          ></ng-container>
+          <span class="fw-bold fs-4">:</span>
+          <ng-container
+            *ngTemplateOutlet="spinner; context: { val: minuto, fn: ajustarMinuto }"
+          ></ng-container>
+        </div>
+      </div>
+    }
+  </div>
+</ng-template>
+
+<ng-template #spinner let-val="val" let-fn="fn">
+  <div class="time-spinner-horizontal">
+    <button type="button" class="btn-nav" (click)="fn(-1)">◀</button>
+    <span class="time-text">{{ val | number: '2.0' }}</span>
+    <button type="button" class="btn-nav" (click)="fn(1)">▶</button>
+  </div>
+</ng-template>

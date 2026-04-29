@@ -70,7 +70,6 @@ CREATE TABLE IF NOT EXISTS direccion (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Las tablas _cache no llevan created_at/updated_at por ser volátiles
 CREATE TABLE IF NOT EXISTS comer_cache (
   mesa SMALLINT NOT NULL PRIMARY KEY,
   n_personas SMALLINT NOT NULL,
@@ -113,6 +112,7 @@ CREATE TABLE IF NOT EXISTS recoger_cache (
 
 CREATE TABLE IF NOT EXISTS reserva (
   id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(45) NOT NULL,
   telefono VARCHAR(20) NOT NULL,
   fecha DATETIME NOT NULL,
   n_personas SMALLINT NOT NULL,

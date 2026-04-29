@@ -18,14 +18,52 @@
           class="campo-grupo d-flex flex-column"
           [style.grid-column]="'span ' + (campo.cols || 12)"
         >
-          <!-- 1. LABEL: Solo para select y text -->
-          @if (campo.tipo === 'select' || campo.tipo === 'text') {
+          @if (campo.tipo !== 'boton') {
             <label class="form-label-custom small fw-bold text-primary text-uppercase">
               {{ campo.label }}
               @if (campo.required) {
                 <span class="text-danger ms-1">*</span>
               }
             </label>
+          }
+
+          @if (['text', 'number'].includes(campo.tipo)) {
+            <input
+              #inputCampo
+              [type]="campo.tipo"
+              [formControlName]="campo.nombre"
+              [placeholder]="campo.placeholder || ''"
+              class="form-control form-control-lg input-custom shadow-sm border-2 rounded-1"
+              (keydown.enter)="manejarEnter($event, $index)"
+            />
+          }
+
+          @if (campo.tipo === 'fecha') {
+            <app-calendario
+              [config]="{ verCalendario: true, verMes: true, verAnio: true, verTiempo: true }"
+              [flechas]="false"
+              [dias]="generarDiasMes(campo.nombre)"
+              [diaActual]="form.get(campo.nombre)?.value?.getDate()"
+              [anioActual]="form.get(campo.nombre)?.value?.getFullYear()"
+              [mesActual]="
+                (form.get(campo.nombre)?.value?.getMonth() + 1).toString().padStart(2, '0')
+              "
+              [hora]="form.get(campo.nombre)?.value?.getHours()"
+              [minuto]="form.get(campo.nombre)?.value?.getMinutes()"
+              (fechaSeleccionada)="form.get(campo.nombre)?.setValue($event)"
+              (navegarMes)="navegarFecha(campo.nombre, $event, 'mes')"
+              (navegarAnio)="navegarFecha(campo.nombre, $event, 'anio')"
+            ></app-calendario>
+          }
+
+          @if (campo.tipo === 'custom-select') {
+            <app-select
+              [items]="campo.opciones"
+              [seleccionado]="form.get(campo.nombre)?.value"
+              [etiquetaSeleccionada]="obtenerEtiquetaSelect(campo)"
+              [ancho]="'100%'"
+              (cambioValor)="form.get(campo.nombre)?.setValue($event)"
+            ></app-select>
           }
 
           @if (campo.tipo === 'select') {
@@ -41,17 +79,6 @@
                 </option>
               }
             </select>
-          }
-
-          @if (campo.tipo === 'text') {
-            <input
-              #inputCampo
-              [type]="campo.tipo"
-              [formControlName]="campo.nombre"
-              [placeholder]="campo.placeholder || ''"
-              class="form-control form-control-lg input-custom shadow-sm border-2 rounded-1"
-              (keydown.enter)="manejarEnter($event, $index)"
-            />
           }
 
           @if (campo.tipo === 'boton') {

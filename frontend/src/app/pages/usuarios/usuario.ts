@@ -67,7 +67,7 @@ export class Usuario {
         valorInicial: u?.usuario,
         required: true,
       },
-      { nombre: 'contrasena', label: 'Contraseña', tipo: 'password', required: !u },
+      { nombre: 'contrasena', label: 'Contraseña', tipo: 'text', required: !u },
       {
         nombre: 'rol',
         label: 'Rol del Sistema',

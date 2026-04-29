@@ -61,7 +61,7 @@ export class Cliente implements OnInit {
         valorInicial: c?.telefono,
         required: true,
       },
-      { nombre: 'email', label: 'Email', tipo: 'email', valorInicial: c?.email },
+      { nombre: 'email', label: 'Email', tipo: 'text', valorInicial: c?.email },
     ];
   }
 

@@ -8,6 +8,7 @@ public class ReservaMapper {
         if (entity == null) return null;
         ReservaDto dto = new ReservaDto();
         dto.setId(entity.getId());
+        dto.setNombre(entity.getNombre());
         dto.setTelefono(entity.getTelefono());
         dto.setFecha(entity.getFecha());
         dto.setnPersonas(entity.getnPersonas());
@@ -20,6 +21,7 @@ public class ReservaMapper {
         if (dto == null) return null;
         ReservaEntity entity = new ReservaEntity();
         entity.setId(dto.getId());
+        entity.setNombre(dto.getNombre());
         entity.setTelefono(dto.getTelefono());
         entity.setFecha(dto.getFecha());
         entity.setnPersonas(dto.getnPersonas());

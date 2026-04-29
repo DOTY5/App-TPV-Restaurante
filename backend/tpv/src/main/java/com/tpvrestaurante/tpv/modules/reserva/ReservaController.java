@@ -27,6 +27,12 @@ public class ReservaController {
         return service.save(dto);
     }
 
+    @PutMapping("/{id}")
+    public ReservaDto update(@PathVariable Integer id, @RequestBody ReservaDto dto) {
+        dto.setId(id);
+        return service.save(dto);
+    }
+
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Integer id) {
         service.delete(id);

@@ -33,8 +33,15 @@ public class JavaFXApplication extends Application {
             String tecla = "";
     
             if (event.getCode() == KeyCode.BACK_SPACE) {
-                tecla = "Backspace";
-                event.consume();
+                Object result = engine.executeScript(
+                    "document.activeElement.tagName == 'INPUT' || document.activeElement.tagName == 'TEXTAREA'"
+                );
+                
+                if (result instanceof Boolean && (Boolean) result) {
+                    
+                } else {
+                    event.consume();
+                }
             } else if (event.getCode() == KeyCode.ESCAPE) {
                 tecla = "Escape";
                 event.consume();

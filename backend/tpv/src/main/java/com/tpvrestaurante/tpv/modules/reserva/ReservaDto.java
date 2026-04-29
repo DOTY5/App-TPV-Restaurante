@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 
 public class ReservaDto {
     private Integer id;
+    private String nombre;
     private String telefono;
     private LocalDateTime fecha;
     private Short nPersonas;
@@ -14,6 +15,8 @@ public class ReservaDto {
 
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
     public String getTelefono() { return telefono; }
     public void setTelefono(String telefono) { this.telefono = telefono; }
     public LocalDateTime getFecha() { return fecha; }

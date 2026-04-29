@@ -1,12 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { OverlayModule } from '@angular/cdk/overlay';
-import { CdkVirtualScrollViewport, ScrollingModule } from '@angular/cdk/scrolling';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Calendario } from '../calendario/calendario';
+import { Select } from '../select/select';
 
 @Component({
   selector: 'app-selector-fechas',
   standalone: true,
-  imports: [CommonModule, OverlayModule, ScrollingModule],
+  imports: [CommonModule, Calendario, Select], // Limpiamos imports
   templateUrl: './selector-fechas.html',
   styleUrl: './selector-fechas.css',
 })
@@ -19,7 +19,6 @@ export class SelectorFechas implements OnInit {
 
   @Input() diaActual: number = new Date().getDate();
   diasDelMes: (number | null)[] = [];
-  textoDia: string = '';
 
   @Input() mesActual = String(new Date().getMonth() + 1).padStart(2, '0');
   meses = Array.from({ length: 12 }, (_, i) => ({
@@ -32,16 +31,16 @@ export class SelectorFechas implements OnInit {
   @Input() anioActual = new Date().getFullYear();
   anios: number[] = [];
 
-  @ViewChild(CdkVirtualScrollViewport) viewport?: CdkVirtualScrollViewport;
-
   isDiaOpen = false;
-  isAnioOpen = false;
 
   ngOnInit(): void {
+    this.refresh();
+  }
+
+  private refresh(notificar = true) {
     this.generarAniosDinamicos();
     this.actualizarCalendario();
-    this.textoDia = `Día ${this.diaActual}`;
-    this.notificarCambio();
+    if (notificar) this.notificarCambio();
   }
 
   notificarCambio() {
@@ -55,18 +54,18 @@ export class SelectorFechas implements OnInit {
   }
 
   actualizarCalendario() {
-    const ultimoDia = new Date(this.anioActual, Number(this.mesActual), 0).getDate();
-    if (this.diaActual > ultimoDia) {
-      this.diaActual = ultimoDia;
-      this.textoDia = `Día ${this.diaActual}`;
-    }
+    const numMes = Number(this.mesActual);
+    const ultimoDia = new Date(this.anioActual, numMes, 0).getDate();
 
-    let primerDiaSemana = new Date(this.anioActual, Number(this.mesActual) - 1, 1).getDay();
+    if (this.diaActual > ultimoDia) this.diaActual = ultimoDia;
+
+    let primerDiaSemana = new Date(this.anioActual, numMes - 1, 1).getDay();
     primerDiaSemana = primerDiaSemana === 0 ? 6 : primerDiaSemana - 1;
 
-    const dias = Array.from({ length: ultimoDia }, (_, i) => i + 1);
-    const huecos = Array(primerDiaSemana).fill(null);
-    this.diasDelMes = [...huecos, ...dias];
+    this.diasDelMes = [
+      ...Array(primerDiaSemana).fill(null),
+      ...Array.from({ length: ultimoDia }, (_, i) => i + 1),
+    ];
   }
 
   navegarDia(delta: number) {
@@ -75,75 +74,44 @@ export class SelectorFechas implements OnInit {
     this.anioActual = fecha.getFullYear();
     this.mesActual = String(fecha.getMonth() + 1).padStart(2, '0');
     this.diaActual = fecha.getDate();
-    this.textoDia = `Día ${this.diaActual}`;
-    this.generarAniosDinamicos();
-    this.actualizarCalendario();
-    this.notificarCambio();
+    this.refresh();
   }
 
   navegarMes(delta: number) {
-    let mesN = Number(this.mesActual) + delta;
-    if (mesN > 12) {
-      mesN = 1;
-      this.anioActual++;
-    } else if (mesN < 1) {
-      mesN = 12;
-      this.anioActual--;
-    }
-    this.mesActual = String(mesN).padStart(2, '0');
-    this.generarAniosDinamicos();
-    this.actualizarCalendario();
-    this.notificarCambio();
+    const fecha = new Date(this.anioActual, Number(this.mesActual) - 1 + delta, 1);
+    this.anioActual = fecha.getFullYear();
+    this.mesActual = String(fecha.getMonth() + 1).padStart(2, '0');
+    this.refresh();
   }
 
-  cambiarDia(d: number) {
-    this.diaActual = d;
-    this.textoDia = `Día ${d}`;
+  cambiarDia(d: any) {
+    const diaSeleccionado = typeof d === 'string' ? new Date(d).getDate() : d;
+
+    this.diaActual = diaSeleccionado;
     this.isDiaOpen = false;
-    this.notificarCambio();
+    this.refresh();
   }
 
   cambiarMes(m: string) {
     this.mesActual = m;
-    this.actualizarCalendario();
-    this.notificarCambio();
+    this.refresh();
   }
 
   cambiarAnio(delta: number) {
     this.anioActual += delta;
-    this.generarAniosDinamicos();
-    this.actualizarCalendario();
-    this.notificarCambio();
+    this.refresh();
   }
 
   seleccionarAnio(a: number) {
     this.anioActual = a;
-    this.isAnioOpen = false;
-    this.generarAniosDinamicos();
-    this.actualizarCalendario();
-    this.notificarCambio();
+    this.refresh();
   }
 
-  resetHoy() {
+  resetHoy(notificar = true) {
     const hoy = new Date();
     this.anioActual = hoy.getFullYear();
     this.mesActual = String(hoy.getMonth() + 1).padStart(2, '0');
     this.diaActual = hoy.getDate();
-    this.textoDia = `Día ${this.diaActual}`;
-    this.generarAniosDinamicos();
-    this.actualizarCalendario();
-    this.notificarCambio();
-  }
-
-  abrirAnio() {
-    this.isAnioOpen = !this.isAnioOpen;
-
-    if (this.isAnioOpen) {
-      const index = this.anios.indexOf(this.anioActual);
-
-      setTimeout(() => {
-        if (this.viewport) this.viewport.scrollToIndex(index - 2);
-      }, 10);
-    }
+    this.refresh(notificar);
   }
 }

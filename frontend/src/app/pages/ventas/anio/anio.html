@@ -3,12 +3,8 @@
     <h3 class="mb-0 fw-bold">Resumen Anual</h3>
 
     <div class="d-flex gap-2">
-      <button
-        class="btn btn-outline-primary fw-bold"
-        style="width: 180px"
-        (click)="filtrarEsteAnio(selector)"
-      >
-        📅 Este año
+      <button class="btn btn-primary fw-bold" style="width: 180px" (click)="cargarHistorial()">
+        📋 Todo el Historial
       </button>
 
       <app-selector-fechas
@@ -17,8 +13,13 @@
         [verMes]="false"
         (cambioFecha)="manejarCambioFecha($event)"
       />
-      <button class="btn btn-primary fw-bold" style="width: 180px" (click)="cargarHistorial()">
-        📋 Todo el Historial
+
+      <button
+        class="btn btn-outline-primary fw-bold"
+        style="width: 180px"
+        (click)="filtrarEsteAnio(selector)"
+      >
+        📅 Este año
       </button>
     </div>
   </div>
