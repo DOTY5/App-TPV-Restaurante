@@ -12,8 +12,8 @@ public class DomicilioCacheEntity {
     @Column(name = "telefono", length = 20)
     private String telefono;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "direccion_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "direccion_id", nullable = true)
     private DireccionEntity direccion;
 
     @Column(name = "hora_deseada")

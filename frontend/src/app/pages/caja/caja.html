@@ -1,54 +1,81 @@
-<div class="d-flex w-100 vh-100">
-  <div class="left-side flex-grow-1 d-flex flex-column border-end p-4">
-    <!-- Suponiendo que 'idTelefono' es una variable en tu .ts -->
-    <div
-      [routerLink]="['/detalles', 11]"
-      class="w-80 p-3 bg-primary text-white mb-3 shadow-sm"
-      style="cursor: pointer"
-      role="button"
-    >
-      <i class="bi bi-telephone"></i> Teléfono
+<div class="caja-container">
+  <div class="left-side">
+    <!-- Contenedor para activar las columnas -->
+    <div class="contenedor-columnas">
+      <!-- BLOQUE DOMICILIO -->
+      <div class="w-80 p-3 bg-light border mb-3 shadow-sm rounded">
+        <div class="mb-2 fw-bold">Teléfono</div>
+        <div class="d-flex flex-column gap-2">
+          @for (pedido of pedidosDomicilio(); track pedido.telefono) {
+            <a
+              [routerLink]="['/detalles', pedido.telefono]"
+              class="text-dark text-decoration-none small ps-3"
+            >
+              {{ pedido.telefono }}
+            </a>
+          }
+        </div>
+      </div>
+
+      <!-- BLOQUE RECOGER -->
+      <div class="w-80 p-3 bg-light border mb-3 shadow-sm rounded">
+        <div class="mb-2 fw-bold">Pedidos a recoger</div>
+        <div class="d-flex flex-column gap-2">
+          @for (pedido of pedidosRecoger(); track pedido.nTicket) {
+            <a
+              [routerLink]="['/detalles', pedido.nTicket]"
+              class="text-dark text-decoration-none small ps-3"
+            >
+              • Recoger {{ pedido.nTicket }}
+            </a>
+          }
+        </div>
+      </div>
+
+      <!-- BLOQUE MESAS -->
+      <div class="w-80 p-3 bg-light border mb-3 shadow-sm rounded">
+        <div class="mb-2 fw-bold">Mesas</div>
+        <div class="d-flex flex-column gap-2">
+          @for (pedido of pedidosMesa(); track pedido.mesa) {
+            <a
+              [routerLink]="['/detalles', pedido.mesa]"
+              class="text-dark text-decoration-none small ps-3"
+            >
+              • Mesa {{ pedido.mesa }}
+            </a>
+          }
+        </div>
+      </div>
     </div>
-
-    <div class="w-80 p-3 bg-light border pe-3 mb-3">mesas</div>
-    <div class="w-80 p-3 bg-light border">pedidos a recoger</div>
+    <!-- Fin contenedor-columnas -->
   </div>
+  <div class="divider" role="separator"></div>
 
-  <div class="divider" role="separator" aria-label="Divider"></div>
-  <div
-    class="right-side d-flex flex-column justify-content-between p-4"
-    style="height: 100vh; width: 400px"
-  >
+  <div class="right-side">
     <div class="mt-auto">
-      <div class="d-flex flex-column align-items-center justify-content-center p-2 mb-2">
-        <div
-          class="rounded-circle bg-white shadow-sm d-flex align-items-center justify-content-center mb-2"
-          style="width: 75px; height: 75px; overflow: hidden; border: 1px solid #dee2e6"
-        >
+      <div class="empresa-container">
+        <div class="logo-circle">
           @if (empresaActiva()?.logoUrl) {
             <img [src]="empresaActiva()?.logoUrl" class="img-fluid" alt="Logo" />
           } @else {
             <i class="bi bi-image text-muted fs-4"></i>
           }
         </div>
-
         <h5 class="text-center fw-bold mb-1">{{ empresaActiva()?.nombre }}</h5>
-
-        <span class="badge bg-secondary px-2 py-1" style="font-size: 0.75rem">
+        <span class="badge bg-secondary px-2 py-1 small-badge">
           {{ empresaActiva()?.telefono }}
         </span>
       </div>
 
-      <app-teclado></app-teclado>
-      <div
-        class="d-flex align-items-center gap-2 border-start border-4 border-info ps-3 py-2 bg-light rounded-end shadow-sm"
-      >
+      <app-teclado (onOk)="gestionarOk($event)" />
+
+      <div class="usuario-banner">
         <i class="bi bi-person-circle text-info fs-4"></i>
         <div class="d-flex flex-column">
-          <span class="fw-bold small" style="line-height: 1">
+          <span class="fw-bold small lh-1">
             {{ usuarioActivo()?.nombre || 'Sesión no iniciada' }}
           </span>
-          <span class="text-info" style="font-size: 0.7rem; letter-spacing: 1px">
+          <span class="usuario-rol-text">
             {{ usuarioActivo()?.rol }}
           </span>
         </div>

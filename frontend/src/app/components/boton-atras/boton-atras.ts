@@ -38,7 +38,5 @@ export class BotonAtras implements OnDestroy {
     this.router.navigate([this.ruta()], { relativeTo: this.route });
   }
 
-  ngOnDestroy(): void {
-    console.log('Botón eliminado');
-  }
+  ngOnDestroy(): void {}
 }

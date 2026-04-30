@@ -19,11 +19,16 @@ public class DomicilioCacheMapper {
         if (dto == null) return null;
         DomicilioCacheEntity entity = new DomicilioCacheEntity();
         entity.setTelefono(dto.getTelefono());
-        DireccionEntity dir = new DireccionEntity();
-        dir.setId(dto.getDireccionId());
-        entity.setDireccion(dir);
+        
+        if (dto.getDireccionId() != null && dto.getDireccionId() > 0) {
+            DireccionEntity dir = new DireccionEntity();
+            dir.setId(dto.getDireccionId());
+            entity.setDireccion(dir);
+        } else entity.setDireccion(null);
+
         entity.setHoraDeseada(dto.getHoraDeseada());
         entity.setDetalles(dto.getDetalles());
         return entity;
     }
+
 }

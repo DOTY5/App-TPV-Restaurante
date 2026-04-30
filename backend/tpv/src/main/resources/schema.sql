@@ -70,6 +70,16 @@ CREATE TABLE IF NOT EXISTS direccion (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS comer (
+  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  mesa SMALLINT,
+  n_personas SMALLINT NOT NULL,
+  hora_terminado TIMESTAMP,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+CREATE INDEX idx_mesa ON comer(mesa);
+
 CREATE TABLE IF NOT EXISTS comer_cache (
   mesa SMALLINT NOT NULL PRIMARY KEY,
   n_personas SMALLINT NOT NULL,
@@ -90,7 +100,7 @@ CREATE INDEX idx_telefono ON domicilio(telefono);
 CREATE TABLE IF NOT EXISTS domicilio_cache (
   telefono VARCHAR(20) NOT NULL PRIMARY KEY,
   hora_deseada TIMESTAMP,
-  direccion_id INT NOT NULL,
+  direccion_id INT,
   detalles VARCHAR(255)
 );
 
@@ -121,16 +131,6 @@ CREATE TABLE IF NOT EXISTS reserva (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
-
-CREATE TABLE IF NOT EXISTS comer (
-  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  mesa SMALLINT,
-  n_personas SMALLINT NOT NULL,
-  hora_terminado TIMESTAMP,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-CREATE INDEX idx_mesa ON comer(mesa);
 
 CREATE TABLE IF NOT EXISTS producto (
   id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -167,6 +167,17 @@ CREATE TABLE IF NOT EXISTS pedido_detalle (
   subtotal DECIMAL(10,2) AS ((cantidad * precio_unitario) - descuento),
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS pedido_detalle_cache (
+  referencia_id VARCHAR(20) NOT NULL,
+  producto_id INT NOT NULL,
+  nombre_producto VARCHAR(45) NOT NULL,
+  cantidad SMALLINT NOT NULL,
+  precio_unitario DECIMAL(10,2) NOT NULL,
+  descuento DECIMAL(10,2) DEFAULT 0.00,
+  subtotal DECIMAL(10,2) AS ((cantidad * precio_unitario) - descuento),
+  PRIMARY KEY (referencia_id, producto_id)
 );
 
 CREATE TABLE IF NOT EXISTS venta (
@@ -279,6 +290,48 @@ SELECT
     pd.nombre_producto,
     pd.cantidad,
     pd.precio_unitario,
+    pd.descuento,
     pd.subtotal
 FROM pedido p
 JOIN pedido_detalle pd ON p.id = pd.pedido_id;
+
+CREATE OR REPLACE VIEW vista_detalles_cache AS
+-- 1. Unimos Mesas
+SELECT 
+    'MESA' AS tipo_servicio,
+    CAST(c.mesa AS VARCHAR(20)) AS referencia_id, -- CAST AQUÍ TAMBIÉN
+    dc.producto_id,
+    dc.nombre_producto,
+    dc.cantidad,
+    dc.precio_unitario,
+    dc.subtotal
+FROM comer_cache c
+JOIN pedido_detalle_cache dc ON CAST(c.mesa AS VARCHAR(20)) = dc.referencia_id
+
+UNION ALL
+
+-- 2. Unimos Domicilio
+SELECT 
+    'DOMICILIO' AS tipo_servicio,
+    CAST(d.telefono AS VARCHAR(20)) AS referencia_id, -- CAST PARA ASEGURAR TIPO
+    dc.producto_id,
+    dc.nombre_producto,
+    dc.cantidad,
+    dc.precio_unitario,
+    dc.subtotal
+FROM domicilio_cache d
+JOIN pedido_detalle_cache dc ON d.telefono = dc.referencia_id
+
+UNION ALL
+
+-- 3. Unimos Recoger
+SELECT 
+    'RECOGER' AS tipo_servicio,
+    CAST(r.n_ticket AS VARCHAR(20)) AS referencia_id, -- CAST AQUÍ
+    dc.producto_id,
+    dc.nombre_producto,
+    dc.cantidad,
+    dc.precio_unitario,
+    dc.subtotal
+FROM recoger_cache r
+JOIN pedido_detalle_cache dc ON CAST(r.n_ticket AS VARCHAR(20)) = dc.referencia_id;

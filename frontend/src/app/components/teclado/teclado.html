@@ -9,7 +9,7 @@
 </div>
 <app-boton-atras />
 <div class="teclado-grid">
-  @for (tecla of teclas; track tecla) {
+  @for (tecla of teclas; track $index) {
     <app-boton
       [texto]="tecla"
       [color]="tecla === 'C' ? 'btn-danger' : tecla === 'OK' ? 'btn-success' : 'btn-light'"

@@ -1,8 +1,10 @@
 export interface DetalleDto {
-  id: number;
-  ventaId: number;
+  id?: number;
+  pedidoId?: number;
   productoId: number;
+  nombreProducto?: string;
   cantidad: number;
   precioUnitario: number;
-  subtotal: number;
+  descuento?: number;
+  subtotal?: number;
 }

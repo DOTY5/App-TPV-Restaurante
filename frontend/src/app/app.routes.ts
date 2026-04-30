@@ -14,6 +14,7 @@ import { Anio } from './pages/ventas/anio/anio';
 import { Usuario } from './pages/usuarios/usuario';
 import { Direccion } from './pages/direccion/direccion';
 import { Reserva } from './pages/reserva/reserva';
+import { Pedido } from './pages/pedido/pedido';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -31,6 +32,7 @@ export const routes: Routes = [
   { path: 'productos', component: Producto },
   { path: 'categorias', component: Categorias },
   { path: 'detalles/:id', component: Detalle },
+  { path: 'pedidos/:id', component: Pedido },
   { path: 'usuarios', component: Usuario },
   { path: 'perfil', component: Perfil },
   { path: 'clientes', component: Cliente },

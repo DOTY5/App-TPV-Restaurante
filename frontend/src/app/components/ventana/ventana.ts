@@ -21,8 +21,8 @@ export class Ventana implements AfterViewInit {
   public ref = inject(DialogRef<boolean | null>);
   public data = inject<{ title: string; message: string; btnClass: string }>(DIALOG_DATA);
 
-  @ViewChild('btnConfirmar') btnConfirmar!: ElementRef<HTMLButtonElement>;
-  @ViewChild('btnCancelar') btnCancelar!: ElementRef<HTMLButtonElement>;
+  @ViewChild('btnConfirmar') btnConfirmar?: ElementRef<HTMLButtonElement>;
+  @ViewChild('btnCancelar') btnCancelar?: ElementRef<HTMLButtonElement>;
 
   constructor() {
     this.ref.disableClose = true;
@@ -36,19 +36,18 @@ export class Ventana implements AfterViewInit {
   handleKeyDown(event: KeyboardEvent) {
     if (event.key === 'Enter') {
       event.preventDefault();
-      const isCancelar = document.activeElement === this.btnCancelar.nativeElement;
+      const isCancelar = document.activeElement === this.btnCancelar?.nativeElement;
       this.ref.close(!isCancelar);
-    } else if (event.key === 'Escape') {
-      this.ref.close(false);
-    } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    } else if (event.key === 'Escape') this.ref.close(false);
+    else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
-      if (document.activeElement === this.btnConfirmar.nativeElement)
-        this.btnCancelar.nativeElement.focus();
-      else this.btnConfirmar.nativeElement.focus();
+      if (document.activeElement === this.btnConfirmar?.nativeElement)
+        this.btnCancelar?.nativeElement.focus();
+      else this.btnConfirmar?.nativeElement.focus();
     }
   }
 
   ngAfterViewInit() {
-    setTimeout(() => this.btnConfirmar.nativeElement.focus(), 50);
+    setTimeout(() => this.btnConfirmar?.nativeElement.focus(), 50);
   }
 }

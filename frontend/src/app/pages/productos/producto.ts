@@ -19,6 +19,7 @@ import { FormsModule } from '@angular/forms';
 import { Ventana } from '../../components/ventana/ventana';
 import { Dialog } from '@angular/cdk/dialog';
 import { Select } from '../../components/select/select';
+import { CategoriaService } from '../categoria/categoria-service';
 
 @Component({
   selector: 'app-productos',
@@ -28,7 +29,8 @@ import { Select } from '../../components/select/select';
   styleUrl: './producto.css',
 })
 export class Producto implements OnInit {
-  private service = inject(ProductoService);
+  private proService = inject(ProductoService);
+  private catService = inject(CategoriaService);
   private dialog = inject(Dialog);
 
   public listaProductos = signal<ProductoDto[]>([]);
@@ -64,7 +66,7 @@ export class Producto implements OnInit {
   }
 
   ngOnInit(): void {
-    this.service.getCategorias().subscribe((cats) => {
+    this.catService.getCategorias().subscribe((cats) => {
       this.listaCategorias.set(cats);
       this.cargar();
     });
@@ -89,7 +91,7 @@ export class Producto implements OnInit {
   cargar(): void {
     this.cargando.set(true);
     this.filtroCategoria.set(0);
-    this.service.getProductos().subscribe({
+    this.proService.getProductos().subscribe({
       next: (prods) => {
         this.listaProductos.set(prods);
         this.cambios.set(new Map());
@@ -189,7 +191,7 @@ export class Producto implements OnInit {
   });
 
   guardarTodo() {
-    this.service.saveAll(Array.from(this.cambios().values())).subscribe(() => {
+    this.proService.saveAll(Array.from(this.cambios().values())).subscribe(() => {
       this.cargar();
       this.guardadoExitoso.set(true);
 
@@ -215,7 +217,7 @@ export class Producto implements OnInit {
         },
       })
       .closed.subscribe((confirm) => {
-        if (confirm) this.service.delete(id!).subscribe(() => this.cargar());
+        if (confirm) this.proService.delete(id!).subscribe(() => this.cargar());
       });
   }
 

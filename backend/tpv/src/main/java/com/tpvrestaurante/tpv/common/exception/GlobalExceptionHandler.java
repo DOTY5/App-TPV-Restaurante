@@ -11,19 +11,20 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
 public ResponseEntity<ErrorResponse> handleSqlError(DataIntegrityViolationException ex) {
-    String detail = ex.getMostSpecificCause().getMessage().toLowerCase();
-    String userMessage = "Error de base de datos"; // Por defecto
+    String detail = ex.getMostSpecificCause().getMessage(); // Mensaje técnico real
+    String userMessage = "Error de base de datos";
+    String technicalCode = "SQL_ERROR";
 
-    if (detail.contains("duplicate entry")) {
+    if (detail.toLowerCase().contains("duplicate entry")) {
         userMessage = "Este registro ya existe";
-    } 
-    // Detección de Llave Foránea (Foreign Key)
-    else if (detail.contains("foreign key") || detail.contains("constraint fails")) {
-        userMessage = "No se puede eliminar: este registro está siendo usado en otra parte";
+        technicalCode = "DUPLICATE_ENTRY";
+    } else if (detail.toLowerCase().contains("foreign key")) {
+        userMessage = "No se puede realizar la acción: registro relacionado";
+        technicalCode = "FOREIGN_KEY_VIOLATION";
     }
 
     return ResponseEntity.status(HttpStatus.CONFLICT)
-                         .body(new ErrorResponse(userMessage, "SQL_ERROR"));
+                         .body(new ErrorResponse(userMessage, technicalCode + ": " + detail));
 }
 
 

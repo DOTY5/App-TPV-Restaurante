@@ -16,21 +16,23 @@ export class ErrorService {
     else if (error.error && typeof error.error.message === 'string') mensaje = error.error.message;
     else {
       const mensajes: Record<number, string> = {
-        400: 'Solicitud incorrecta: verifique los datos enviados.',
-        401: 'Sesión expirada: por favor, vuelva a identificarse.',
-        403: 'Acceso denegado: no tiene permisos para esta acción.',
-        404: 'Recurso no encontrado: el dato podría haber sido eliminado.',
-        405: 'Método no permitido: error en la configuración del servidor.',
-        408: 'Tiempo de espera agotado: el servidor tarda demasiado en responder.',
-        409: 'Conflicto: el registro ya existe o hay un problema de integridad.',
-        422: 'Error de validación: los datos no cumplen con los requisitos.',
-        429: 'Demasiadas peticiones: por favor, espere un momento.',
-        500: 'Error interno: el servidor falló al procesar la solicitud.',
-        502: 'Puerta de enlace no disponible: error de red externa.',
-        503: 'Servicio no disponible: servidor en mantenimiento o saturado.',
-        504: 'Tiempo de espera de puerta de enlace agotado.',
+        400: 'Solicitud incorrecta.',
+        401: 'Sesión expirada.',
+        403: 'Acceso denegado.',
+        404: 'No encontrado.',
+        405: 'Método no permitido.',
+        408: 'Tiempo agotado.',
+        409: 'Conflicto de datos.',
+        422: 'Error de validación.',
+        429: 'Demasiadas peticiones.',
+        500: 'Error interno.',
+        502: 'Error de red externa.',
+        503: 'Servicio no disponible.',
+        504: 'Tiempo de espera agotado.',
       };
-      mensaje = mensajes[error.status] || `Error desconocido (Código: ${error.status})`;
+      mensaje =
+        `${error.status} ${mensajes[error.status]}` ||
+        `Error desconocido (Código: ${error.status})`;
     }
 
     this.mostrarVentanaError(mensaje);

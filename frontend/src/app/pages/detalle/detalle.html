@@ -1,13 +1,55 @@
-@if (!cargando && detalle) {
-  <div style="padding: 20px; border: 1px solid #ccc">
-    <h2>Registro: {{ detalle.id }}</h2>
-    <p>Producto: {{ detalle.producto.nombre }}</p>
-    <p>Precio: {{ detalle.precioUnitario }}€</p>
-    <p>Cantidad: {{ detalle.cantidad }}</p>
-    <hr />
-    <h3>Subtotal: {{ detalle.subtotal }}€</h3>
+<div class="container-fluid mt-4 px-5" style="max-width: 1600px">
+  <div class="d-flex justify-content-between w-100 mb-4 px-3">
+    <div class="d-flex align-items-center gap-3">
+      <h2 class="mb-0 fw-bold">Detalles del Pedido</h2>
+      <span class="badge bg-primary fs-5 px-3"># {{ idPedido() }}</span>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-primary fw-bold shadow-sm" (click)="imprimir()">
+        <i class="bi bi-printer me-1"></i> IMPRIMIR TICKET
+      </button>
+    </div>
   </div>
-} @else {
-  <p>Cargando datos de prueba...</p>
-}
-<app-boton-atras ruta="/caja"></app-boton-atras>
+</div>
+
+<div class="container d-flex flex-column align-items-center mt-4">
+  <div class="card w-100 shadow-sm overflow-hidden">
+    <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2">
+      <div class="col-2">Cant.</div>
+      <div class="col-6 text-start ps-4">Producto</div>
+      <div class="col-2">Precio Unit.</div>
+      <div class="col-2">Subtotal</div>
+    </div>
+
+    <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 500px">
+      @for (item of productos(); track $index) {
+        <div class="row g-0 border-bottom align-items-center bg-white py-2" style="height: 50px">
+          <div class="col-2 text-center fw-bold text-primary">{{ item.cantidad }}</div>
+          <div class="col-6 ps-4 fw-bold text-truncate">{{ item.nombreProducto }}</div>
+          <div class="col-2 text-center">{{ item.precioUnitario | number: '1.2-2' }} €</div>
+          <div class="col-2 text-center fw-bold">
+            {{ item.cantidad * item.precioUnitario | number: '1.2-2' }} €
+          </div>
+        </div>
+      } @empty {
+        <div
+          class="d-flex flex-column align-items-center justify-content-center h-100 text-muted py-5"
+        >
+          <i class="bi bi-cart-x mb-2" style="font-size: 2.5rem"></i>
+          <p class="fw-bold m-0">No hay productos en este pedido</p>
+        </div>
+      }
+    </cdk-virtual-scroll-viewport>
+
+    <div class="bg-dark text-white p-3 d-flex justify-content-end gap-5">
+      <div class="text-end">
+        <span class="text-secondary small d-block">TOTAL BRUTO</span>
+        <h4 class="m-0 fw-bold">{{ total() | number: '1.2-2' }} €</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <app-boton-atras ruta="/caja"></app-boton-atras>
+  </div>
+</div>

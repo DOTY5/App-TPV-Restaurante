@@ -1,4 +1,12 @@
-import { Component, ElementRef, HostListener, inject, signal, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  inject,
+  output,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import { Boton } from '../boton/boton';
 import { Location } from '@angular/common';
 import { BotonAtras } from '../boton-atras/boton-atras';
@@ -12,6 +20,8 @@ import { BotonAtras } from '../boton-atras/boton-atras';
 export class Teclado {
   protected readonly texto = signal('');
   private location = inject(Location);
+
+  onOk = output<string>();
 
   @ViewChild('miInput') inputElement!: ElementRef<HTMLInputElement>;
   teclas = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'OK'];
@@ -52,9 +62,15 @@ export class Teclado {
   gestionarPresion(tecla: string) {
     if (tecla !== 'C' || this.texto().length > 0) this.inputElement.nativeElement.focus();
 
-    if (tecla === 'C') this.texto.update((s) => s.slice(0, -1));
-    else if (tecla === 'OK') console.log('Finalizado:', this.texto());
-    else this.texto.update((s) => s + tecla);
+    if (tecla === 'C') {
+      this.texto.update((s) => s.slice(0, -1));
+    } else if (tecla === 'OK') {
+      // Emitimos el valor y luego limpiamos
+      this.onOk.emit(this.texto());
+      this.limpiar();
+    } else {
+      this.texto.update((s) => s + tecla);
+    }
 
     this.verificarDesenfoque();
   }

@@ -1,10 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { Teclado } from '../../components/teclado/teclado';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { EmpresaDto } from '../perfil/perfil-dto';
 import { UsuarioDto } from '../usuarios/usuario-dto';
 import { UsuarioService } from '../usuarios/usuario-service';
 import { PerfilService } from '../perfil/perfil-service';
+import { PedidoService } from '../pedido/pedido-service';
+import { ComerDto, DomicilioDto, RecogerDto } from '../pedido/tipo-pedido-dto';
+import { DetalleService } from '../detalle/detalle-service';
 
 @Component({
   selector: 'app-caja',
@@ -15,12 +18,20 @@ import { PerfilService } from '../perfil/perfil-service';
 export class Caja {
   private empresaService = inject(PerfilService);
   private usuarioService = inject(UsuarioService);
+  private pedService = inject(PedidoService);
+
+  private router = inject(Router);
 
   empresaActiva = signal<EmpresaDto | null>(null);
   usuarioActivo = signal<UsuarioDto | null>(null);
 
+  pedidosMesa = signal<ComerDto[]>([]);
+  pedidosDomicilio = signal<DomicilioDto[]>([]);
+  pedidosRecoger = signal<RecogerDto[]>([]);
+
   ngOnInit() {
     this.cargarDatosActivos();
+    this.cargarPedidos();
   }
 
   cargarDatosActivos() {
@@ -33,5 +44,55 @@ export class Caja {
       const activo = data.find((u) => u.activa);
       if (activo) this.usuarioActivo.set(activo);
     });
+  }
+
+  cargarPedidos() {
+    this.pedService.getAllComer().subscribe((data) => this.pedidosMesa.set(data));
+    this.pedService.getAllDomicilio().subscribe((data) => this.pedidosDomicilio.set(data));
+    this.pedService.getAllRecoger().subscribe((data) => this.pedidosRecoger.set(data));
+  }
+
+  gestionarOk(codigo: string) {
+    if (!codigo) return;
+    const longitud = codigo.length;
+    const valorNumerico = parseInt(codigo, 10);
+    if (isNaN(valorNumerico)) return;
+
+    if (longitud >= 9) this.procesarDomicilio(codigo);
+    else if (longitud === 4) this.procesarRecoger(valorNumerico);
+    else this.procesarMesa(valorNumerico);
+  }
+
+  private procesarMesa(mesa: number) {
+    const activa = this.pedidosMesa().find((m) => m.mesa === mesa);
+    if (activa) this.router.navigate(['/detalles', mesa]);
+    else {
+      this.pedService.upsertComer({ mesa, nPersonas: 1 }).subscribe(() => {
+        this.cargarPedidos();
+        this.router.navigate(['/detalles', mesa]);
+      });
+    }
+  }
+
+  private procesarRecoger(nTicket: number) {
+    const activa = this.pedidosRecoger().find((r) => r.nTicket === nTicket);
+    if (activa) this.router.navigate(['/detalles', nTicket]);
+    else {
+      this.pedService.upsertRecoger({ nTicket, nombre: 'Cliente' }).subscribe(() => {
+        this.cargarPedidos();
+        this.router.navigate(['/detalles', nTicket]);
+      });
+    }
+  }
+
+  private procesarDomicilio(telefono: string) {
+    const activa = this.pedidosDomicilio().find((d) => d.telefono === telefono);
+    if (activa) this.router.navigate(['/detalles', telefono]);
+    else {
+      this.pedService.upsertDomicilio({ telefono, direccionId: null }).subscribe(() => {
+        this.cargarPedidos();
+        this.router.navigate(['/detalles', telefono]);
+      });
+    }
   }
 }

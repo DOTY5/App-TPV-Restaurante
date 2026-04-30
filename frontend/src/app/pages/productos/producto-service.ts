@@ -9,10 +9,6 @@ import { ProductoDto } from './producto-dto';
 export class ProductoService {
   private api = inject(ApiService);
 
-  getCategorias() {
-    return this.api.get<CategoriaDto[]>('categorias');
-  }
-
   getProductos() {
     return this.api.get<ProductoDto[]>('productos');
   }
