@@ -155,6 +155,7 @@ CREATE TABLE IF NOT EXISTS pedido (
 );
 CREATE INDEX idx_tipo_servicio ON pedido(tipo_servicio);
 CREATE INDEX idx_pedido_fecha ON pedido(fecha);
+CREATE INDEX idx_pedido_referencia ON pedido(referencia_id);
 
 CREATE TABLE IF NOT EXISTS pedido_detalle (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -168,6 +169,7 @@ CREATE TABLE IF NOT EXISTS pedido_detalle (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
+CREATE INDEX idx_detalle_pedido_id ON pedido_detalle(pedido_id);
 
 CREATE TABLE IF NOT EXISTS pedido_detalle_cache (
   referencia_id VARCHAR(20) NOT NULL,
@@ -211,6 +213,7 @@ CREATE TABLE IF NOT EXISTS transaccion (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 CREATE INDEX idx_transaccion_fecha ON transaccion(fecha);
+CREATE INDEX idx_transaccion_venta_id ON transaccion(venta_id);
 
 -- 2. SEPARACIÓN DE LLAVES FORÁNEAS (FK)
 
@@ -296,10 +299,9 @@ FROM pedido p
 JOIN pedido_detalle pd ON p.id = pd.pedido_id;
 
 CREATE OR REPLACE VIEW vista_detalles_cache AS
--- 1. Unimos Mesas
 SELECT 
     'MESA' AS tipo_servicio,
-    CAST(c.mesa AS VARCHAR(20)) AS referencia_id, -- CAST AQUÍ TAMBIÉN
+    CAST(c.mesa AS VARCHAR(20)) AS referencia_id,
     dc.producto_id,
     dc.nombre_producto,
     dc.cantidad,
@@ -307,13 +309,10 @@ SELECT
     dc.subtotal
 FROM comer_cache c
 JOIN pedido_detalle_cache dc ON CAST(c.mesa AS VARCHAR(20)) = dc.referencia_id
-
 UNION ALL
-
--- 2. Unimos Domicilio
 SELECT 
     'DOMICILIO' AS tipo_servicio,
-    CAST(d.telefono AS VARCHAR(20)) AS referencia_id, -- CAST PARA ASEGURAR TIPO
+    CAST(d.telefono AS VARCHAR(20)) AS referencia_id,
     dc.producto_id,
     dc.nombre_producto,
     dc.cantidad,
@@ -321,13 +320,10 @@ SELECT
     dc.subtotal
 FROM domicilio_cache d
 JOIN pedido_detalle_cache dc ON d.telefono = dc.referencia_id
-
 UNION ALL
-
--- 3. Unimos Recoger
 SELECT 
     'RECOGER' AS tipo_servicio,
-    CAST(r.n_ticket AS VARCHAR(20)) AS referencia_id, -- CAST AQUÍ
+    CAST(r.n_ticket AS VARCHAR(20)) AS referencia_id,
     dc.producto_id,
     dc.nombre_producto,
     dc.cantidad,
