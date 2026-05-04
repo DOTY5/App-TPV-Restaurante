@@ -4,5 +4,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface ComerCacheRepository extends JpaRepository<ComerCacheEntity, Short> {
+public interface ComerCacheRepository extends JpaRepository<ComerCacheEntity, Integer> {
 }

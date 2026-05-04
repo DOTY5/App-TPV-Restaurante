@@ -14,7 +14,7 @@ public class RecogerEntity extends BaseEntity {
     private Long id;
 
     @Column(name = "n_ticket", nullable = false)
-    private Short nTicket;
+    private Integer nTicket;
 
     @Column(name = "nombre", length = 45)
     private String nombre;
@@ -26,8 +26,8 @@ public class RecogerEntity extends BaseEntity {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
-    public Short getnTicket() { return nTicket; }
-    public void setnTicket(Short nTicket) { this.nTicket = nTicket; }
+    public Integer getnTicket() { return nTicket; }
+    public void setnTicket(Integer nTicket) { this.nTicket = nTicket; }
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
     public LocalDateTime getHoraRecogida() { return horaRecogida; }

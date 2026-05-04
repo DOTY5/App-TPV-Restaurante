@@ -62,15 +62,11 @@ export class Teclado {
   gestionarPresion(tecla: string) {
     if (tecla !== 'C' || this.texto().length > 0) this.inputElement.nativeElement.focus();
 
-    if (tecla === 'C') {
-      this.texto.update((s) => s.slice(0, -1));
-    } else if (tecla === 'OK') {
-      // Emitimos el valor y luego limpiamos
+    if (tecla === 'C') this.texto.update((s) => s.slice(0, -1));
+    else if (tecla === 'OK') {
       this.onOk.emit(this.texto());
       this.limpiar();
-    } else {
-      this.texto.update((s) => s + tecla);
-    }
+    } else this.texto.update((s) => s + tecla);
 
     this.verificarDesenfoque();
   }

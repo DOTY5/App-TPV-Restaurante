@@ -1,7 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../../services/api-service';
-import { PedidoDetalleDTO } from '../pedido/pedido-dto';
+import { PedidoDetalleDto } from '../pedido/pedido-dto';
+import { DetalleDto } from './detalle-dto';
 
 @Injectable({
   providedIn: 'root',
@@ -13,24 +14,22 @@ export class DetalleService {
     return cache ? 'detalles-cache' : 'pedido-detalles';
   }
 
-  getDetalles(id: string | number, cache = true): Observable<PedidoDetalleDTO[]> {
+  getDetalles(id: string | number, cache = true): Observable<PedidoDetalleDto[]> {
     const subPath = cache ? `referencia/${id}` : `pedido/${id}`;
-    return this.api.get<PedidoDetalleDTO[]>(`${this.getPath(cache)}/${subPath}`);
+    return this.api.get<PedidoDetalleDto[]>(`${this.getPath(cache)}/${subPath}`);
   }
 
-  saveDetalle(dto: PedidoDetalleDTO, cache = true): Observable<PedidoDetalleDTO> {
-    return this.api.post<PedidoDetalleDTO>(this.getPath(cache), dto);
+  saveDetalle(dto: DetalleDto, cache = true): Observable<DetalleDto> {
+    return this.api.post<DetalleDto>(this.getPath(cache), dto);
   }
 
-  deleteDetalle(referencia: string | number, productoId?: number, cache = true): Observable<void> {
-    const url = cache
-      ? `${this.getPath(true)}/${referencia}/${productoId}`
-      : `${this.getPath(false)}/${referencia}`;
-
+  deleteDetalle(id: string | number, prodId?: number, cache = true): Observable<void> {
+    const base = this.getPath(cache);
+    const url = cache ? `${base}/${id}/${prodId}` : `${base}/${id}`;
     return this.api.delete<void>(url);
   }
 
-  clearCache(referenciaId: string): Observable<void> {
-    return this.api.delete<void>(`${this.getPath(true)}/referencia/${referenciaId}`);
+  clearCache(refId: string): Observable<void> {
+    return this.api.delete<void>(`${this.getPath(true)}/referencia/${refId}`);
   }
 }

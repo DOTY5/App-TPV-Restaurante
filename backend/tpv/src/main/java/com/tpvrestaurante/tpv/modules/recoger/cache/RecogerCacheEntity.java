@@ -9,7 +9,7 @@ public class RecogerCacheEntity {
 
     @Id
     @Column(name = "n_ticket")
-    private Short nTicket;
+    private Integer nTicket;
 
     @Column(name = "nombre", length = 45)
     private String nombre;
@@ -19,8 +19,8 @@ public class RecogerCacheEntity {
 
     public RecogerCacheEntity() {}
 
-    public Short getnTicket() { return nTicket; }
-    public void setnTicket(Short nTicket) { this.nTicket = nTicket; }
+    public Integer getnTicket() { return nTicket; }
+    public void setnTicket(Integer nTicket) { this.nTicket = nTicket; }
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
     public LocalDateTime getHoraRecogida() { return horaRecogida; }

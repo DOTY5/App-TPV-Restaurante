@@ -5,11 +5,13 @@
       <!-- BLOQUE DOMICILIO -->
       <div class="w-80 p-3 bg-light border mb-3 shadow-sm rounded">
         <div class="mb-2 fw-bold">Teléfono</div>
-        <div class="d-flex flex-column gap-2">
+
+        <!-- Aplicamos la clase aquí -->
+        <div class="lista-autocolumnas">
           @for (pedido of pedidosDomicilio(); track pedido.telefono) {
             <a
-              [routerLink]="['/detalles', pedido.telefono]"
-              class="text-dark text-decoration-none small ps-3"
+              [routerLink]="['/detalles', pedido.telefono, 'domicilio']"
+              class="text-dark text-decoration-none small ps-2"
             >
               {{ pedido.telefono }}
             </a>
@@ -20,13 +22,14 @@
       <!-- BLOQUE RECOGER -->
       <div class="w-80 p-3 bg-light border mb-3 shadow-sm rounded">
         <div class="mb-2 fw-bold">Pedidos a recoger</div>
-        <div class="d-flex flex-column gap-2">
+
+        <div class="lista-autocolumnas">
           @for (pedido of pedidosRecoger(); track pedido.nTicket) {
             <a
-              [routerLink]="['/detalles', pedido.nTicket]"
-              class="text-dark text-decoration-none small ps-3"
+              [routerLink]="['/detalles', pedido.nTicket, 'pedido']"
+              class="text-dark text-decoration-none small ps-2"
             >
-              • Recoger {{ pedido.nTicket }}
+              • {{ pedido.nTicket }}
             </a>
           }
         </div>
@@ -34,14 +37,15 @@
 
       <!-- BLOQUE MESAS -->
       <div class="w-80 p-3 bg-light border mb-3 shadow-sm rounded">
-        <div class="mb-2 fw-bold">Mesas</div>
-        <div class="d-flex flex-column gap-2">
+        <div class="mb-2 fw-bold">Mesas activas</div>
+
+        <div class="lista-autocolumnas">
           @for (pedido of pedidosMesa(); track pedido.mesa) {
             <a
-              [routerLink]="['/detalles', pedido.mesa]"
-              class="text-dark text-decoration-none small ps-3"
+              [routerLink]="['/detalles', pedido.mesa, 'comer']"
+              class="text-dark text-decoration-none small ps-2"
             >
-              • Mesa {{ pedido.mesa }}
+              <span class="text-muted">M.</span> {{ pedido.mesa }}
             </a>
           }
         </div>

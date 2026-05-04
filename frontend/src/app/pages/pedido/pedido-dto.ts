@@ -9,7 +9,7 @@ export interface PedidoDto {
   detalles?: DetalleDto[];
 }
 
-export interface PedidoDetalleDTO {
+export interface PedidoDetalleDto {
   pedidoId: number;
   fecha: string | Date;
   tipoServicio: string;
@@ -19,5 +19,6 @@ export interface PedidoDetalleDTO {
   nombreProducto: string;
   cantidad: number;
   precioUnitario: number;
+  descuento?: number;
   subtotal: number;
 }

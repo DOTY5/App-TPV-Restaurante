@@ -14,7 +14,7 @@ public class ComerEntity extends BaseEntity {
     private Long id;
 
     @Column(name = "mesa")
-    private Short mesa;
+    private Integer mesa;
 
     @Column(name = "n_personas", nullable = false)
     private Short nPersonas;
@@ -26,8 +26,8 @@ public class ComerEntity extends BaseEntity {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
-    public Short getMesa() { return mesa; }
-    public void setMesa(Short mesa) { this.mesa = mesa; }
+    public Integer getMesa() { return mesa; }
+    public void setMesa(Integer mesa) { this.mesa = mesa; }
     public Short getnPersonas() { return nPersonas; }
     public void setnPersonas(Short nPersonas) { this.nPersonas = nPersonas; }
     public LocalDateTime getHoraTerminado() { return horaTerminado; }

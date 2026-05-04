@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS direccion (
 
 CREATE TABLE IF NOT EXISTS comer (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  mesa SMALLINT,
+  mesa INT NOT NULL,
   n_personas SMALLINT NOT NULL,
   hora_terminado TIMESTAMP,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -81,7 +81,7 @@ CREATE TABLE IF NOT EXISTS comer (
 CREATE INDEX idx_mesa ON comer(mesa);
 
 CREATE TABLE IF NOT EXISTS comer_cache (
-  mesa SMALLINT NOT NULL PRIMARY KEY,
+  mesa INT NOT NULL PRIMARY KEY,
   n_personas SMALLINT NOT NULL,
   hora_terminado TIMESTAMP
 );
@@ -106,7 +106,7 @@ CREATE TABLE IF NOT EXISTS domicilio_cache (
 
 CREATE TABLE IF NOT EXISTS recoger (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  n_ticket SMALLINT NOT NULL,
+  n_ticket INT NOT NULL,
   nombre VARCHAR(45),
   hora_recogida TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -115,7 +115,7 @@ CREATE TABLE IF NOT EXISTS recoger (
 CREATE INDEX idx_n_ticket ON recoger(n_ticket);
 
 CREATE TABLE IF NOT EXISTS recoger_cache (
-  n_ticket SMALLINT NOT NULL PRIMARY KEY,
+  n_ticket INT NOT NULL PRIMARY KEY,
   nombre VARCHAR(45),
   hora_recogida TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -306,6 +306,7 @@ SELECT
     dc.nombre_producto,
     dc.cantidad,
     dc.precio_unitario,
+    dc.descuento,
     dc.subtotal
 FROM comer_cache c
 JOIN pedido_detalle_cache dc ON CAST(c.mesa AS VARCHAR(20)) = dc.referencia_id
@@ -317,6 +318,7 @@ SELECT
     dc.nombre_producto,
     dc.cantidad,
     dc.precio_unitario,
+    dc.descuento,
     dc.subtotal
 FROM domicilio_cache d
 JOIN pedido_detalle_cache dc ON d.telefono = dc.referencia_id
@@ -328,6 +330,7 @@ SELECT
     dc.nombre_producto,
     dc.cantidad,
     dc.precio_unitario,
+    dc.descuento,
     dc.subtotal
 FROM recoger_cache r
 JOIN pedido_detalle_cache dc ON CAST(r.n_ticket AS VARCHAR(20)) = dc.referencia_id;

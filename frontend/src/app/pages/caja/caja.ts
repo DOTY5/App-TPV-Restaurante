@@ -18,7 +18,7 @@ import { DetalleService } from '../detalle/detalle-service';
 export class Caja {
   private empresaService = inject(PerfilService);
   private usuarioService = inject(UsuarioService);
-  private pedService = inject(PedidoService);
+  private pedidoService = inject(PedidoService);
 
   private router = inject(Router);
 
@@ -32,6 +32,10 @@ export class Caja {
   ngOnInit() {
     this.cargarDatosActivos();
     this.cargarPedidos();
+
+    this.pedidoService.pedidoBorrado$.subscribe(() => {
+      this.cargarPedidos();
+    });
   }
 
   cargarDatosActivos() {
@@ -47,9 +51,9 @@ export class Caja {
   }
 
   cargarPedidos() {
-    this.pedService.getAllComer().subscribe((data) => this.pedidosMesa.set(data));
-    this.pedService.getAllDomicilio().subscribe((data) => this.pedidosDomicilio.set(data));
-    this.pedService.getAllRecoger().subscribe((data) => this.pedidosRecoger.set(data));
+    this.pedidoService.getAllComer().subscribe((data) => this.pedidosMesa.set(data));
+    this.pedidoService.getAllDomicilio().subscribe((data) => this.pedidosDomicilio.set(data));
+    this.pedidoService.getAllRecoger().subscribe((data) => this.pedidosRecoger.set(data));
   }
 
   gestionarOk(codigo: string) {
@@ -65,33 +69,33 @@ export class Caja {
 
   private procesarMesa(mesa: number) {
     const activa = this.pedidosMesa().find((m) => m.mesa === mesa);
-    if (activa) this.router.navigate(['/detalles', mesa]);
+    if (activa) this.router.navigate(['/detalles', mesa, 'comer']);
     else {
-      this.pedService.upsertComer({ mesa, nPersonas: 1 }).subscribe(() => {
+      this.pedidoService.upsertComer({ mesa, nPersonas: 1 }).subscribe(() => {
         this.cargarPedidos();
-        this.router.navigate(['/detalles', mesa]);
+        this.router.navigate(['/detalles', mesa, 'comer']);
       });
     }
   }
 
   private procesarRecoger(nTicket: number) {
     const activa = this.pedidosRecoger().find((r) => r.nTicket === nTicket);
-    if (activa) this.router.navigate(['/detalles', nTicket]);
+    if (activa) this.router.navigate(['/detalles', nTicket, 'pedido']);
     else {
-      this.pedService.upsertRecoger({ nTicket, nombre: 'Cliente' }).subscribe(() => {
+      this.pedidoService.upsertRecoger({ nTicket, nombre: 'Cliente' }).subscribe(() => {
         this.cargarPedidos();
-        this.router.navigate(['/detalles', nTicket]);
+        this.router.navigate(['/detalles', nTicket, 'pedido']);
       });
     }
   }
 
   private procesarDomicilio(telefono: string) {
     const activa = this.pedidosDomicilio().find((d) => d.telefono === telefono);
-    if (activa) this.router.navigate(['/detalles', telefono]);
+    if (activa) this.router.navigate(['/detalles', telefono, 'domicilio']);
     else {
-      this.pedService.upsertDomicilio({ telefono, direccionId: null }).subscribe(() => {
+      this.pedidoService.upsertDomicilio({ telefono, direccionId: null }).subscribe(() => {
         this.cargarPedidos();
-        this.router.navigate(['/detalles', telefono]);
+        this.router.navigate(['/detalles', telefono, 'domicilio']);
       });
     }
   }

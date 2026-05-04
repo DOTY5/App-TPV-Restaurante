@@ -13,6 +13,10 @@ export class ProductoService {
     return this.api.get<ProductoDto[]>('productos');
   }
 
+  getById(id: number) {
+    return this.api.get<ProductoDto>(`productos/${id}`);
+  }
+
   save(producto: ProductoDto) {
     return this.api.post<ProductoDto>('productos', producto);
   }

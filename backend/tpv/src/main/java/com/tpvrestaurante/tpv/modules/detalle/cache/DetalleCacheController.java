@@ -26,4 +26,10 @@ public class DetalleCacheController {
     public void delete(@PathVariable String referenciaId, @PathVariable Integer productoId) {
         service.delete(referenciaId, productoId);
     }
+
+    @DeleteMapping("/referencia/{referenciaId}")
+    public void clearByReferencia(@PathVariable String referenciaId) {
+        service.deleteByReferenciaId(referenciaId);
+    }
+
 }

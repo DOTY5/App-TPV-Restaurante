@@ -18,7 +18,7 @@ public class RecogerCacheService {
         return repository.findAll().stream().map(mapper::toDto).collect(Collectors.toList());
     }
 
-    public RecogerCacheDto findByTicket(Short nTicket) {
+    public RecogerCacheDto findByTicket(Integer nTicket) {
         return repository.findById(nTicket).map(mapper::toDto).orElseThrow(() -> new RuntimeException("Ticket no activo"));
     }
 
@@ -26,7 +26,7 @@ public class RecogerCacheService {
         return mapper.toDto(repository.save(mapper.toEntity(dto)));
     }
 
-    public void delete(Short nTicket) {
+    public void delete(Integer nTicket) {
         repository.deleteById(nTicket);
     }
 }

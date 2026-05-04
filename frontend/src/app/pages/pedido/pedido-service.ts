@@ -1,14 +1,21 @@
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { ApiService } from '../../services/api-service';
 import { ComerDto, DomicilioDto, RecogerDto } from './tipo-pedido-dto';
-import { PedidoDetalleDTO, PedidoDto } from '../pedido/pedido-dto';
+import { PedidoDetalleDto, PedidoDto } from '../pedido/pedido-dto';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PedidoService {
   private api = inject(ApiService);
+
+  private pedidoBorradoSource = new Subject<void>();
+  pedidoBorrado$ = this.pedidoBorradoSource.asObservable();
+
+  notificarBorrado() {
+    this.pedidoBorradoSource.next();
+  }
 
   private getPath(modulo: string, cache: boolean): string {
     return `${modulo}${cache ? '-cache' : ''}`;
@@ -57,8 +64,14 @@ export class PedidoService {
     return this.api.get<PedidoDto[]>('pedidos');
   }
 
-  getVistaDetalles(id: string | number, cache = true): Observable<PedidoDetalleDTO[]> {
+  getVistaDetalles(id: string | number, cache = true): Observable<PedidoDetalleDto[]> {
     const endpoint = cache ? 'detalles-cache/vista' : 'pedidos/vista';
-    return this.api.get<PedidoDetalleDTO[]>(`${endpoint}/${id}`);
+    return this.api.get<PedidoDetalleDto[]>(`${endpoint}/${id}`);
+  }
+
+  deletePedidoCache(id: string | number, tipo: string): Observable<void> {
+    const tipoNormalizado = tipo.toLowerCase();
+    const tipoFinal = tipoNormalizado === 'mesa' ? 'comer' : tipoNormalizado;
+    return this.api.delete<void>(`${this.getPath(tipoFinal as any, true)}/${id}`);
   }
 }

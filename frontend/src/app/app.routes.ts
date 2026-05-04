@@ -31,7 +31,7 @@ export const routes: Routes = [
   },
   { path: 'productos', component: Producto },
   { path: 'categorias', component: Categorias },
-  { path: 'detalles/:id', component: Detalle },
+  { path: 'detalles/:id/:tipo', component: Detalle },
   { path: 'pedidos/:id', component: Pedido },
   { path: 'usuarios', component: Usuario },
   { path: 'perfil', component: Perfil },

@@ -9,5 +9,6 @@ public interface PedidoDetalleCacheDTO {
     String getNombreProducto();
     Integer getCantidad();
     BigDecimal getPrecioUnitario();
+    BigDecimal getDescuento();
     BigDecimal getSubtotal();
 }

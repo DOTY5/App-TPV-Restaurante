@@ -1,4 +1,5 @@
-<div class="container-fluid mt-4 px-5" style="max-width: 1600px">
+<div class="container-fluid mt-4 px-5">
+  <!-- TÍTULO MANTENIDO -->
   <div class="d-flex justify-content-between w-100 mb-4 px-3">
     <div class="d-flex align-items-center gap-3">
       <h2 class="mb-0 fw-bold">Detalles del Pedido</h2>
@@ -10,46 +11,119 @@
       </button>
     </div>
   </div>
-</div>
 
-<div class="container d-flex flex-column align-items-center mt-4">
-  <div class="card w-100 shadow-sm overflow-hidden">
-    <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2">
-      <div class="col-2">Cant.</div>
-      <div class="col-6 text-start ps-4">Producto</div>
-      <div class="col-2">Precio Unit.</div>
-      <div class="col-2">Subtotal</div>
-    </div>
-
-    <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 500px">
-      @for (item of productos(); track $index) {
-        <div class="row g-0 border-bottom align-items-center bg-white py-2" style="height: 50px">
-          <div class="col-2 text-center fw-bold text-primary">{{ item.cantidad }}</div>
-          <div class="col-6 ps-4 fw-bold text-truncate">{{ item.nombreProducto }}</div>
-          <div class="col-2 text-center">{{ item.precioUnitario | number: '1.2-2' }} €</div>
-          <div class="col-2 text-center fw-bold">
-            {{ item.cantidad * item.precioUnitario | number: '1.2-2' }} €
+  <div class="row">
+    <div class="col-md-10 pe-4">
+      <div class="card w-100 shadow-sm overflow-hidden">
+        <div class="card-header bg-white border-bottom p-3">
+          <div class="row g-2">
+            <div class="col-1">
+              <input
+                type="text"
+                class="form-control form-control-sm text-center"
+                [value]="productoActual()?.productoId"
+                readonly
+              />
+            </div>
+            <div class="col-1">
+              <input
+                type="text"
+                class="form-control form-control-sm text-center fw-bold"
+                [value]="productoActual()?.cantidad"
+                readonly
+              />
+            </div>
+            <div class="col-1-5">
+              <input
+                type="text"
+                class="form-control form-control-sm text-center"
+                [value]="(productoActual()?.precioUnitario || 0) + ' €'"
+                readonly
+              />
+            </div>
+            <div class="col-1-5">
+              <input
+                type="text"
+                class="form-control form-control-sm text-center"
+                [value]="(productoActual()?.descuento || 0) + ' €'"
+                readonly
+              />
+            </div>
+            <div class="col-3">
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                [value]="productoActual()?.nombreProducto"
+                readonly
+              />
+            </div>
+            <div class="col-2">
+              <input
+                type="text"
+                class="form-control form-control-sm fw-bold bg-light text-center"
+                [value]="(productoActual()?.subtotal || 0 | number: '1.2-2') + ' €'"
+                readonly
+              />
+            </div>
+            <div class="col-2 text-center"></div>
           </div>
         </div>
-      } @empty {
-        <div
-          class="d-flex flex-column align-items-center justify-content-center h-100 text-muted py-5"
-        >
-          <i class="bi bi-cart-x mb-2" style="font-size: 2.5rem"></i>
-          <p class="fw-bold m-0">No hay productos en este pedido</p>
-        </div>
-      }
-    </cdk-virtual-scroll-viewport>
 
-    <div class="bg-dark text-white p-3 d-flex justify-content-end gap-5">
-      <div class="text-end">
-        <span class="text-secondary small d-block">TOTAL BRUTO</span>
-        <h4 class="m-0 fw-bold">{{ total() | number: '1.2-2' }} €</h4>
+        <!-- 2. CABECERA DE TEXTO (SEPARADA DEBAJO DE LOS INPUTS) -->
+        <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2 small">
+          <div class="col-1">ID</div>
+          <div class="col-1">CANT.</div>
+          <div class="col-1-5">PRECIO U.</div>
+          <div class="col-1-5">DESC.</div>
+          <div class="col-3 text-start ps-3">PRODUCTO</div>
+          <div class="col-2 text-end">SUBTOTAL</div>
+          <div class="col-2">ACCIONES</div>
+        </div>
+
+        <!-- 3. CDK VIRTUAL SCROLL -->
+        <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 500px">
+          @for (item of productos(); track $index) {
+            <div
+              class="row g-0 border-bottom align-items-center bg-white py-2 text-center"
+              style="height: 50px"
+            >
+              <div class="col-1 text-muted small">{{ item.productoId }}</div>
+              <div class="col-1 fw-bold text-primary">{{ item.cantidad }}</div>
+              <div class="col-1-5">{{ item.precioUnitario | number: '1.2-2' }} €</div>
+              <div class="col-1-5 text-danger">{{ item.descuento | number: '1.2-2' }} €</div>
+              <div class="col-3 text-start ps-3 fw-bold text-truncate">
+                {{ item.nombreProducto }}
+              </div>
+              <div class="col-2 fw-bold text-end pe-3">{{ item.subtotal | number: '1.2-2' }} €</div>
+              <div class="col-2">
+                <button class="btn btn-outline-danger" (click)="eliminarProducto(item.productoId)">
+                  Eliminar
+                </button>
+              </div>
+            </div>
+          }
+        </cdk-virtual-scroll-viewport>
+
+        <!-- FOOTER TOTAL -->
+        <div class="bg-dark text-white p-3 d-flex justify-content-end gap-5">
+          <div class="text-end">
+            <span class="text-secondary small d-block">TOTAL BRUTO</span>
+            <h4 class="m-0 fw-bold">{{ total() | number: '1.2-2' }} €</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex justify-content-between">
+        <app-boton-atras ruta="/caja"></app-boton-atras>
+        <button class="btn btn-outline-danger fw-bold shadow-sm" (click)="eliminarPedidoCompleto()">
+          <i class="bi bi-trash me-1"></i> ELIMINAR PEDIDO
+        </button>
       </div>
     </div>
-  </div>
 
-  <div class="mt-4">
-    <app-boton-atras ruta="/caja"></app-boton-atras>
+    <!-- COLUMNA DERECHA: TECLADO (20%) -->
+    <div class="col-md-2 ps-2">
+      <app-teclado (onOk)="agregarProducto($event)"></app-teclado>
+    </div>
   </div>
 </div>

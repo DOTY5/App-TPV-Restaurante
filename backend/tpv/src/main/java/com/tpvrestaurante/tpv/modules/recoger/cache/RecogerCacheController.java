@@ -18,7 +18,7 @@ public class RecogerCacheController {
     }
 
     @GetMapping("/{nTicket}")
-    public RecogerCacheDto getByTicket(@PathVariable Short nTicket) {
+    public RecogerCacheDto getByTicket(@PathVariable Integer nTicket) {
         return service.findByTicket(nTicket);
     }
 
@@ -28,7 +28,7 @@ public class RecogerCacheController {
     }
 
     @DeleteMapping("/{nTicket}")
-    public void delete(@PathVariable Short nTicket) {
+    public void delete(@PathVariable Integer nTicket) {
         service.delete(nTicket);
     }
 }

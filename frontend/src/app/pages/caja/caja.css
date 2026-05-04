@@ -82,3 +82,29 @@
 .w-80 .d-flex.flex-column {
   flex-grow: 1;
 }
+
+.lista-autocolumnas {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap; /* Hace que al llegar al límite salte a la derecha */
+
+  /* Ajuste crítico: 5 elementos x ~30px de altura cada uno */
+  height: 155px;
+
+  gap: 0 1.5rem; /* Espacio entre filas (0) y columnas (1.5rem) */
+  align-content: flex-start; /* Evita que las columnas se separen demasiado */
+}
+
+.lista-autocolumnas a {
+  height: 30px; /* Altura fija para controlar el cálculo de 5 filas */
+  display: flex;
+  align-items: center;
+  min-width: 100px; /* Ancho mínimo de cada columna */
+  text-decoration: none;
+}
+
+.w-80 {
+  min-height: 160px;
+  width: 100%;
+  overflow-x: auto; /* Si hay muchas columnas, permite scroll horizontal */
+}

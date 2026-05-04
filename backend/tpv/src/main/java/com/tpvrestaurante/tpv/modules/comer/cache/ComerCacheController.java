@@ -18,7 +18,7 @@ public class ComerCacheController {
     }
 
     @GetMapping("/{mesa}")
-    public ComerCacheDto getByMesa(@PathVariable Short mesa) {
+    public ComerCacheDto getByMesa(@PathVariable Integer mesa) {
         return service.findByMesa(mesa);
     }
 
@@ -28,7 +28,7 @@ public class ComerCacheController {
     }
 
     @DeleteMapping("/{mesa}")
-    public void delete(@PathVariable Short mesa) {
+    public void delete(@PathVariable Integer mesa) {
         service.delete(mesa);
     }
 }

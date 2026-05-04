@@ -18,7 +18,7 @@ public class ComerCacheService {
         return repo.findAll().stream().map(mapper::toDto).collect(Collectors.toList());
     }
 
-    public ComerCacheDto findByMesa(Short mesa) {
+    public ComerCacheDto findByMesa(Integer mesa) {
         return repo.findById(mesa).map(mapper::toDto)
                 .orElseThrow(() -> new RuntimeException("Mesa no activa en cache"));
     }
@@ -27,7 +27,7 @@ public class ComerCacheService {
         return mapper.toDto(repo.save(mapper.toEntity(dto)));
     }
 
-    public void delete(Short mesa) {
+    public void delete(Integer mesa) {
         repo.deleteById(mesa);
     }
 }
