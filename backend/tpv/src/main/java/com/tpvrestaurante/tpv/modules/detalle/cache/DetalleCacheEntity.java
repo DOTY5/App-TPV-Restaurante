@@ -4,10 +4,12 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
 
+import com.tpvrestaurante.tpv.common.base.BaseEntity;
+
 @Entity
 @Table(name = "pedido_detalle_cache")
 @IdClass(DetalleCacheId.class)
-public class DetalleCacheEntity implements Serializable {
+public class DetalleCacheEntity extends BaseEntity implements Serializable {
 
     @Id
     @Column(name = "referencia_id", length = 20)
@@ -23,6 +25,7 @@ public class DetalleCacheEntity implements Serializable {
     @Column(nullable = false)
     private Integer cantidad;
 
+    @Id
     @Column(name = "precio_unitario", nullable = false, precision = 10, scale = 2)
     private BigDecimal precioUnitario;
 

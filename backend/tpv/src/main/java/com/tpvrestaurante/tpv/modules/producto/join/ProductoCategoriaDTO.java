@@ -4,7 +4,7 @@ public interface ProductoCategoriaDTO {
     Integer getId();
     String getNombre();
     Double getPrecio();
-    Integer getCodigo();
+    String getCodigo();
     Integer getCategoriaId();
     String getNombreCategoria();
     Boolean getEstado();

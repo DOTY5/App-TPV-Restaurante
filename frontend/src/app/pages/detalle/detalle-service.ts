@@ -23,9 +23,15 @@ export class DetalleService {
     return this.api.post<DetalleDto>(this.getPath(cache), dto);
   }
 
-  deleteDetalle(id: string | number, prodId?: number, cache = true): Observable<void> {
+  deleteDetalle(
+    id: string | number,
+    prodId: number,
+    precio: number,
+    cache = true,
+  ): Observable<void> {
     const base = this.getPath(cache);
-    const url = cache ? `${base}/${id}/${prodId}` : `${base}/${id}`;
+    const url = cache ? `${base}/${id}/${prodId}/${precio}` : `${base}/${prodId}`;
+
     return this.api.delete<void>(url);
   }
 

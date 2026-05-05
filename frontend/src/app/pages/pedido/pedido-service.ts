@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { ApiService } from '../../services/api-service';
 import { ComerDto, DomicilioDto, RecogerDto } from './tipo-pedido-dto';
 import { PedidoDetalleDto, PedidoDto } from '../pedido/pedido-dto';
@@ -10,11 +10,11 @@ import { PedidoDetalleDto, PedidoDto } from '../pedido/pedido-dto';
 export class PedidoService {
   private api = inject(ApiService);
 
-  private pedidoBorradoSource = new Subject<void>();
+  private pedidoBorradoSource = new BehaviorSubject<boolean>(false);
   pedidoBorrado$ = this.pedidoBorradoSource.asObservable();
 
   notificarBorrado() {
-    this.pedidoBorradoSource.next();
+    this.pedidoBorradoSource.next(true);
   }
 
   private getPath(modulo: string, cache: boolean): string {

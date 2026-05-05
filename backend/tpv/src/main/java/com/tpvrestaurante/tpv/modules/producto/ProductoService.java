@@ -24,6 +24,12 @@ public class ProductoService {
             .map(mapper::toDto)
             .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
     }
+    
+    public ProductoDto findByCodigo(String codigo) {
+        return repo.findByCodigo(codigo)
+            .map(mapper::toDto)
+            .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
+    }
 
     public List<ProductoDto> findAll() {
         return repo.findAll().stream()

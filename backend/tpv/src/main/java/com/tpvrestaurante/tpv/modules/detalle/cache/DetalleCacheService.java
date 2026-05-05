@@ -1,5 +1,6 @@
 package com.tpvrestaurante.tpv.modules.detalle.cache;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
@@ -23,18 +24,27 @@ public class DetalleCacheService {
     }
 
     public DetalleCacheDto save(DetalleCacheDto dto) {
-        // Buscamos si el producto ya está en la comanda para sumar cantidad
-        return repository.findByReferenciaIdAndProductoId(dto.getReferenciaId(), dto.getProductoId())
+        BigDecimal precioNormalizado = dto.getPrecioUnitario().stripTrailingZeros();
+        dto.setPrecioUnitario(precioNormalizado);
+
+        DetalleCacheId id = new DetalleCacheId(
+            dto.getReferenciaId(), 
+            dto.getProductoId(), 
+            precioNormalizado
+        );
+
+        return repository.findById(id)
             .map(entity -> {
                 entity.setCantidad(entity.getCantidad() + dto.getCantidad());
                 return mapper.toDto(repository.save(entity));
             })
-            .orElseGet(() -> mapper.toDto(repository.save(mapper.toEntity(dto))));
+            .orElseGet(() -> {
+                return mapper.toDto(repository.save(mapper.toEntity(dto)));
+            });
     }
 
-    public void delete(String referenciaId, Integer productoId) {
-        repository.findByReferenciaIdAndProductoId(referenciaId, productoId)
-            .ifPresent(repository::delete);
+    public void delete(String referenciaId, Integer productoId, BigDecimal precioUnitario) {
+        repository.deleteSpecific(referenciaId, productoId, precioUnitario);
     }
 
     public void deleteByReferenciaId(String referenciaId) {

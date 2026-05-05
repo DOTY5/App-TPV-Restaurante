@@ -1,4 +1,13 @@
-import { Component, inject, OnInit, signal, computed, OnDestroy } from '@angular/core';
+import {
+  Component,
+  inject,
+  OnInit,
+  signal,
+  computed,
+  OnDestroy,
+  ElementRef,
+  ViewChild,
+} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { ScrollingModule } from '@angular/cdk/scrolling';
@@ -32,9 +41,12 @@ export class Detalle implements OnInit, OnDestroy {
   tipoPedido = signal<string>('');
   productos = signal<PedidoDetalleDto[]>([]);
   cargando = signal<boolean>(true);
+  guardando = signal<boolean>(false);
   productoActual = signal<DetalleDto | null>(null);
 
   total = computed(() => this.productos().reduce((acc, item) => acc + (item.subtotal || 0), 0));
+
+  @ViewChild('inCant') inputCantidad!: ElementRef<HTMLInputElement>;
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id');
@@ -73,12 +85,17 @@ export class Detalle implements OnInit, OnDestroy {
     });
   }
 
-  eliminarProducto(productoId?: number) {
+  eliminarProducto(item: PedidoDetalleDto) {
+    const productoId = item.productoId;
+    const precio = item.precioUnitario;
+
     if (!productoId) return;
 
-    this.detalleService.deleteDetalle(this.idPedido(), productoId, true).subscribe({
+    this.detalleService.deleteDetalle(this.idPedido(), productoId, precio, true).subscribe({
       next: () => {
-        this.productos.update((items) => items.filter((p) => p.productoId !== productoId));
+        this.productos.update((items) =>
+          items.filter((p) => !(p.productoId === productoId && p.precioUnitario === precio)),
+        );
       },
       error: (err) => {
         console.error('Error al eliminar producto:', err);
@@ -113,35 +130,77 @@ export class Detalle implements OnInit, OnDestroy {
     });
   }
 
-  agregarProducto(codigo: string) {
-    if (!codigo) return;
+  actualizarDraft(campo: keyof PedidoDetalleDto, valor: string | number) {
+    this.productoActual.update((actual) => {
+      if (!actual) return null;
 
-    this.productoService.getById(Number(codigo)).subscribe({
-      next: (producto) => {
-        const nuevoDetalle: DetalleDto = {
-          productoId: producto.id,
-          nombreProducto: producto.nombre,
-          precioUnitario: producto.precio,
-          cantidad: 1,
-          descuento: 0,
-        };
+      const nuevo = { ...actual };
+      if (campo === 'cantidad') nuevo.cantidad = Number(valor) || 0;
+      if (campo === 'precioUnitario') nuevo.precioUnitario = Number(valor) || 0;
+      if (campo === 'descuento') nuevo.descuento = Number(valor) || 0;
 
-        this.productoActual.set(nuevoDetalle);
-
-        const dataGuardar: any = { ...nuevoDetalle, referenciaId: this.idPedido() };
-
-        this.detalleService.saveDetalle(dataGuardar, true).subscribe({
-          next: () => this.cargarDetalles(this.idPedido()),
-          error: (err) => console.error(err),
-        });
-      },
+      // Actualizamos el subtotal dentro del objeto también para el envío a DB
+      nuevo.subtotal = nuevo.cantidad * nuevo.precioUnitario - (nuevo.descuento || 0);
+      return nuevo;
     });
   }
 
-  private enviarDetalle(dto: DetalleDto) {
-    this.detalleService.saveDetalle(dto, true).subscribe({
-      next: () => this.cargarDetalles(this.idPedido()),
-      error: (err) => console.error(err),
+  agregarProducto(codigo: string) {
+    const borrador = this.productoActual();
+
+    // CASO 1: Si ya hay un producto cargado, el 'Ok' del teclado confirma la inserción
+    if (borrador && borrador.productoId) {
+      this.confirmarInsercion();
+      return;
+    }
+
+    // CASO 2: Si el formulario está vacío, buscamos el producto por código
+    if (codigo) {
+      this.productoService.getByCodigo(codigo).subscribe({
+        next: (producto) => {
+          this.productoActual.set({
+            productoId: producto.id,
+            nombreProducto: producto.nombre,
+            precioUnitario: producto.precio,
+            cantidad: 1,
+            descuento: 0,
+            subtotal: producto.precio,
+          });
+
+          // Enfocamos cantidad para que el usuario pueda cambiarla si quiere
+          setTimeout(() => {
+            this.inputCantidad.nativeElement.focus();
+            this.inputCantidad.nativeElement.select();
+          }, 50);
+        },
+        error: () => {
+          // Opcional: limpiar teclado si no existe
+          console.error('Producto no encontrado');
+        },
+      });
+    }
+  }
+
+  confirmarInsercion() {
+    const producto = this.productoActual();
+    // 2. Si ya estamos guardando o no hay producto, salimos
+    if (!producto || producto.cantidad <= 0 || this.guardando()) return;
+
+    // 3. Bloqueamos nuevas peticiones
+    this.guardando.set(true);
+
+    const dataGuardar = { ...producto, referenciaId: this.idPedido() };
+
+    this.detalleService.saveDetalle(dataGuardar, true).subscribe({
+      next: () => {
+        this.cargarDetalles(this.idPedido());
+        this.productoActual.set(null);
+        this.guardando.set(false); // 4. Desbloqueamos
+      },
+      error: (err) => {
+        console.error('Error al guardar:', err);
+        this.guardando.set(false); // 5. Desbloqueamos también en caso de error
+      },
     });
   }
 

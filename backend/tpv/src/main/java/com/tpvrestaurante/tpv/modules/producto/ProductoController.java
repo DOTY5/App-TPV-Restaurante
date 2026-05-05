@@ -1,5 +1,6 @@
 package com.tpvrestaurante.tpv.modules.producto;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.tpvrestaurante.tpv.modules.producto.join.ProductoCategoriaDTO;
@@ -28,6 +29,11 @@ public class ProductoController {
     @PostMapping("/saveall")
     public List<ProductoDto> saveAll(@RequestBody List<ProductoDto> dtos) {
         return service.saveAll(dtos);
+    }
+
+    @GetMapping("/codigo/{codigo}")
+    public ResponseEntity<ProductoDto> getByCodigo(@PathVariable String codigo) {
+        return ResponseEntity.ok(service.findByCodigo(codigo));
     }
 
     @GetMapping("/{id}")

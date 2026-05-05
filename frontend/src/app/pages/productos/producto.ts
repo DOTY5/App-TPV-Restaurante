@@ -107,13 +107,13 @@ export class Producto implements OnInit {
 
     const maxCodigo = todosLosProductos.reduce((max, p) => {
       const editado = this.cambios().get(p.id);
-      const codigoActual = editado ? editado.codigo : p.codigo;
+      const codigoActual = Number(editado ? editado.codigo : p.codigo) || 0;
       return Math.max(max, codigoActual);
     }, 0);
 
     const nuevaFila: ProductoDto = {
       id: --this.idTempCounter,
-      codigo: maxCodigo + 1,
+      codigo: (maxCodigo + 1).toString(), // Guardamos como String
       nombre: '',
       precio: 0,
       estado: 1,
@@ -144,7 +144,8 @@ export class Producto implements OnInit {
       const editado = { ...(nuevosCambios.get(id) || prodOriginal) };
 
       if (campo === 'precio') editado.precio = parseFloat(valor) || 0;
-      else if (campo === 'codigo' || campo === 'categoriaId' || campo === 'estado')
+      else if (campo === 'codigo') editado.codigo = String(valor);
+      else if (campo === 'categoriaId' || campo === 'estado')
         (editado as any)[campo] = parseInt(valor, 10) || 0;
       else (editado as any)[campo] = valor;
 
@@ -164,19 +165,20 @@ export class Producto implements OnInit {
   public estadoValidacion = computed(() => {
     const productos = this.listaProductos();
     const cambiosMap = this.cambios();
-    const codigosVistos = new Map<number, number>();
-    const idsDuplicados = new Set<number>();
+    const codigosVistos = new Map<string, number>();
+    const idsDuplicados = new Set<string>();
     const errores = { duplicados: false, nombres: false, categorias: false };
 
     productos.forEach((p) => {
       const editado = cambiosMap.get(p.id) || p;
+      const codStr = String(editado.codigo).trim();
 
-      if (editado.codigo !== 0) {
-        if (codigosVistos.has(editado.codigo) && codigosVistos.get(editado.codigo) !== p.id) {
-          idsDuplicados.add(editado.codigo);
+      if (codStr !== '' && codStr !== '0') {
+        if (codigosVistos.has(codStr) && codigosVistos.get(codStr) !== p.id) {
+          idsDuplicados.add(codStr);
           errores.duplicados = true;
         }
-        codigosVistos.set(editado.codigo, p.id);
+        codigosVistos.set(codStr, p.id);
       }
 
       if (!editado.nombre || editado.nombre.trim() === '') errores.nombres = true;

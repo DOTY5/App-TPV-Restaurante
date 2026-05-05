@@ -89,8 +89,7 @@
           <div class="col-2 px-3">
             <input
               #inId
-              type="number"
-              min="0"
+              type="text"
               [value]="prodEditado.codigo"
               (change)="registrarCambio(prod.id, prod, 'codigo', inId.value)"
               class="form-control form-control-sm text-center fw-bold"

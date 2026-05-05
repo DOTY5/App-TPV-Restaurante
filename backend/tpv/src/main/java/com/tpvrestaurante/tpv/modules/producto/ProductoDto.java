@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public class ProductoDto {
     private Integer id;
-    private Integer codigo;
+    private String codigo;
     private String nombre;
     private BigDecimal precio;
     private Short categoriaId;
@@ -14,8 +14,8 @@ public class ProductoDto {
 
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
-    public Integer getCodigo() { return codigo; }
-    public void setCodigo(Integer codigo) { this.codigo = codigo; }
+    public String getCodigo() { return codigo; }
+    public void setCodigo(String codigo) { this.codigo = codigo; }
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
     public BigDecimal getPrecio() { return precio; }

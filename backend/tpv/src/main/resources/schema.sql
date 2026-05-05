@@ -137,7 +137,7 @@ CREATE TABLE IF NOT EXISTS producto (
   nombre VARCHAR(45) NOT NULL,
   precio DECIMAL(10,2) NOT NULL,
   categoria_id SMALLINT NOT NULL,
-  codigo INT NOT NULL,
+  codigo VARCHAR(10) NOT NULL,
   estado BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -179,7 +179,9 @@ CREATE TABLE IF NOT EXISTS pedido_detalle_cache (
   precio_unitario DECIMAL(10,2) NOT NULL,
   descuento DECIMAL(10,2) DEFAULT 0.00,
   subtotal DECIMAL(10,2) AS ((cantidad * precio_unitario) - descuento),
-  PRIMARY KEY (referencia_id, producto_id)
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (referencia_id, producto_id, precio_unitario)
 );
 
 CREATE TABLE IF NOT EXISTS venta (
@@ -307,7 +309,8 @@ SELECT
     dc.cantidad,
     dc.precio_unitario,
     dc.descuento,
-    dc.subtotal
+    dc.subtotal,
+    dc.created_at
 FROM comer_cache c
 JOIN pedido_detalle_cache dc ON CAST(c.mesa AS VARCHAR(20)) = dc.referencia_id
 UNION ALL
@@ -319,7 +322,8 @@ SELECT
     dc.cantidad,
     dc.precio_unitario,
     dc.descuento,
-    dc.subtotal
+    dc.subtotal,
+    dc.created_at
 FROM domicilio_cache d
 JOIN pedido_detalle_cache dc ON d.telefono = dc.referencia_id
 UNION ALL
@@ -331,6 +335,7 @@ SELECT
     dc.cantidad,
     dc.precio_unitario,
     dc.descuento,
-    dc.subtotal
+    dc.subtotal,
+    dc.created_at
 FROM recoger_cache r
 JOIN pedido_detalle_cache dc ON CAST(r.n_ticket AS VARCHAR(20)) = dc.referencia_id;

@@ -13,6 +13,10 @@ export class ProductoService {
     return this.api.get<ProductoDto[]>('productos');
   }
 
+  getByCodigo(codigo: string) {
+    return this.api.get<ProductoDto>(`productos/codigo/${codigo}`);
+  }
+
   getById(id: number) {
     return this.api.get<ProductoDto>(`productos/${id}`);
   }
