@@ -13,13 +13,22 @@ import { CommonModule, DecimalPipe } from '@angular/common';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { BotonAtras } from '../../components/boton-atras/boton-atras';
 import { DetalleService } from '../detalle/detalle-service'; // Inyectamos el nuevo servicio
-import { PedidoDetalleDto } from '../pedido/pedido-dto';
+import { PedidoDetalleDto, PedidoDto } from '../pedido/pedido-dto';
 import { PedidoService } from '../pedido/pedido-service';
 import { Dialog } from '@angular/cdk/dialog';
 import { Ventana } from '../../components/ventana/ventana';
 import { DetalleDto } from './detalle-dto';
 import { Teclado } from '../../components/teclado/teclado';
 import { ProductoService } from '../productos/producto-service';
+import { Formulario } from '../../components/formulario/formulario';
+import { TransaccionDto, VentaDto } from '../ventas/venta-dto';
+import { CobroService } from '../../services/cobro-service';
+
+export interface CobroRequest {
+  pedido: PedidoDto;
+  venta: VentaDto;
+  transaccion: TransaccionDto;
+}
 
 @Component({
   selector: 'app-detalles',
@@ -36,6 +45,7 @@ export class Detalle implements OnInit, OnDestroy {
   private pedidoService = inject(PedidoService);
   private detalleService = inject(DetalleService);
   private productoService = inject(ProductoService);
+  private cobroService = inject(CobroService);
 
   idPedido = signal<string>('');
   tipoPedido = signal<string>('');
@@ -139,7 +149,6 @@ export class Detalle implements OnInit, OnDestroy {
       if (campo === 'precioUnitario') nuevo.precioUnitario = Number(valor) || 0;
       if (campo === 'descuento') nuevo.descuento = Number(valor) || 0;
 
-      // Actualizamos el subtotal dentro del objeto también para el envío a DB
       nuevo.subtotal = nuevo.cantidad * nuevo.precioUnitario - (nuevo.descuento || 0);
       return nuevo;
     });
@@ -148,13 +157,11 @@ export class Detalle implements OnInit, OnDestroy {
   agregarProducto(codigo: string) {
     const borrador = this.productoActual();
 
-    // CASO 1: Si ya hay un producto cargado, el 'Ok' del teclado confirma la inserción
     if (borrador && borrador.productoId) {
       this.confirmarInsercion();
       return;
     }
 
-    // CASO 2: Si el formulario está vacío, buscamos el producto por código
     if (codigo) {
       this.productoService.getByCodigo(codigo).subscribe({
         next: (producto) => {
@@ -167,14 +174,12 @@ export class Detalle implements OnInit, OnDestroy {
             subtotal: producto.precio,
           });
 
-          // Enfocamos cantidad para que el usuario pueda cambiarla si quiere
           setTimeout(() => {
             this.inputCantidad.nativeElement.focus();
             this.inputCantidad.nativeElement.select();
           }, 50);
         },
         error: () => {
-          // Opcional: limpiar teclado si no existe
           console.error('Producto no encontrado');
         },
       });
@@ -183,10 +188,8 @@ export class Detalle implements OnInit, OnDestroy {
 
   confirmarInsercion() {
     const producto = this.productoActual();
-    // 2. Si ya estamos guardando o no hay producto, salimos
     if (!producto || producto.cantidad <= 0 || this.guardando()) return;
 
-    // 3. Bloqueamos nuevas peticiones
     this.guardando.set(true);
 
     const dataGuardar = { ...producto, referenciaId: this.idPedido() };
@@ -195,11 +198,93 @@ export class Detalle implements OnInit, OnDestroy {
       next: () => {
         this.cargarDetalles(this.idPedido());
         this.productoActual.set(null);
-        this.guardando.set(false); // 4. Desbloqueamos
+        this.guardando.set(false);
       },
       error: (err) => {
         console.error('Error al guardar:', err);
-        this.guardando.set(false); // 5. Desbloqueamos también en caso de error
+        this.guardando.set(false);
+      },
+    });
+  }
+
+  cobrar() {
+    const totalAPagar = this.total();
+
+    const dialogRef = this.dialog.open(Formulario, {
+      data: {
+        titulo: 'Finalizar Venta',
+        campos: [
+          {
+            nombre: 'pagoEfectivo',
+            label: 'Efectivo',
+            tipo: 'number',
+            valorInicial: totalAPagar,
+            required: true,
+          },
+          {
+            nombre: 'pagoTarjeta',
+            label: 'Tarjeta',
+            tipo: 'number',
+            valorInicial: 0.0,
+            required: true,
+          },
+          {
+            nombre: 'pagoOtro',
+            label: 'Otros',
+            tipo: 'number',
+            valorInicial: 0.0,
+            required: true,
+          },
+        ],
+      },
+    });
+
+    dialogRef.closed.subscribe((result) => {
+      if (result) {
+        this.procesarPago(result);
+      }
+    });
+  }
+
+  private procesarPago(datos: Record<string, any>) {
+    const total = this.total();
+    const efe = Number(datos['pagoEfectivo']) || 0;
+    const tar = Number(datos['pagoTarjeta']) || 0;
+    const otr = Number(datos['pagoOtro']) || 0;
+
+    if (efe + tar + otr < total) return alert('Monto insuficiente');
+
+    const tipoFinal =
+      this.tipoPedido().toUpperCase() === 'COMER' ? 'MESA' : this.tipoPedido().toUpperCase();
+
+    const cobroRequest: CobroRequest = {
+      pedido: {
+        usuarioId: 1,
+        tipoServicio: tipoFinal,
+        referenciaId: this.idPedido(),
+      },
+      venta: {
+        montoTotalBruto: total,
+        tipoServicio: tipoFinal,
+      },
+      transaccion: {
+        pagoEfectivo: efe,
+        pagoTarjeta: tar,
+        pagoOtro: otr,
+        referencia: 'efectivo',
+      },
+    };
+
+    this.cargando.set(true);
+    this.cobroService.procesarCobro(cobroRequest).subscribe({
+      next: () => {
+        this.cargando.set(false);
+        this.router.navigate(['/caja']);
+      },
+      error: (err) => {
+        this.cargando.set(false);
+        console.error('Error:', err);
+        alert('Hubo un error al procesar el pago.');
       },
     });
   }

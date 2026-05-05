@@ -57,7 +57,7 @@ KEY(calle_id, numero, piso_puerta) VALUES
 (5, 'Biblioteca Municipal', '55', 'Bajo B', '28014', 'Zona peatonal, acceso restringido');
 
 
-
+/*
 -- 1. CREAR CABECERAS DE PEDIDO (Con lógica de teléfono/referencia)
 MERGE INTO pedido (id, usuario_id, tipo_servicio, referencia_id, fecha)
 KEY(id)
@@ -107,3 +107,4 @@ FROM (
         CASE WHEN RAND() < 0.5 THEN 0.00 WHEN RAND() < 0.8 THEN monto_total ELSE ROUND(RAND() * monto_total, 2) END AS efe
     FROM venta
 ) v;
+*/

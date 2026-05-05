@@ -74,4 +74,9 @@ export class PedidoService {
     const tipoFinal = tipoNormalizado === 'mesa' ? 'comer' : tipoNormalizado;
     return this.api.delete<void>(`${this.getPath(tipoFinal as any, true)}/${id}`);
   }
+
+  // --- PROCESO DE VENTA ---
+  finalizarVenta(payload: any): Observable<void> {
+    return this.api.post<void>('pedidos/finalizar', payload);
+  }
 }

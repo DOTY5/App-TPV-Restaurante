@@ -43,7 +43,7 @@
         class="row g-0 data-row border-bottom text-center align-items-center px-3 bg-white"
         style="height: 50px"
       >
-        <div class="col-1-5 text-truncate small text-muted">{{ venta.id }}</div>
+        <div class="col-1-5 text-truncate small text-muted">{{ venta.nTicket }}</div>
         <div class="col-1-5 text-truncate">{{ getEtiqueta(venta) }}</div>
         <div class="col-2 small">{{ venta.fechaEmision | date: 'dd/MM/yyyy - HH:mm' }}</div>
         <div class="col-1">{{ venta.pagoEfectivo ?? 0 | number: '1.2-2' }}</div>

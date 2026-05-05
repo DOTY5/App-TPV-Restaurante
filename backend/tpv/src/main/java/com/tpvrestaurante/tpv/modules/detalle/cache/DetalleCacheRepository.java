@@ -3,6 +3,7 @@ package com.tpvrestaurante.tpv.modules.detalle.cache;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.tpvrestaurante.tpv.modules.detalle.cache.join.PedidoDetalleCacheDTO;
@@ -30,5 +31,15 @@ public interface DetalleCacheRepository extends JpaRepository<DetalleCacheEntity
 
     @Query(value = "SELECT * FROM vista_detalles_cache WHERE referencia_id = :ref ORDER BY created_at ASC", nativeQuery = true)
     List<PedidoDetalleCacheDTO> findDetallesCompletos(String ref);
+
+    @Modifying
+    @Query(value = """
+        INSERT INTO pedido_detalle (pedido_id, producto_id, nombre_producto, cantidad, precio_unitario, descuento, created_at, updated_at)
+        SELECT :pedidoId, producto_id, nombre_producto, cantidad, precio_unitario, descuento, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+        FROM pedido_detalle_cache
+        WHERE referencia_id = :ref
+        """, nativeQuery = true)
+    void transferirCacheAPedidoReal(@Param("ref") String ref, @Param("pedidoId") Long pedidoId);
+
 }
 

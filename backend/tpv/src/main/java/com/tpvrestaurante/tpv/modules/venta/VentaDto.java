@@ -24,8 +24,8 @@ public class VentaDto {
     public void setPedidoId(Long pedidoId) { this.pedidoId = pedidoId; }
     public Integer getClienteId() { return clienteId; }
     public void setClienteId(Integer clienteId) { this.clienteId = clienteId; }
-    public String getNTicket() { return nTicket; }
-    public void setNTicket(String numeroTicket) { this.nTicket = numeroTicket; }
+    public String getnTicket() { return nTicket; }
+    public void setnTicket(String nTicket) { this.nTicket = nTicket; }
     public BigDecimal getMontoTotalBruto() { return montoTotalBruto; }
     public void setMontoTotalBruto(BigDecimal montoTotalBruto) { this.montoTotalBruto = montoTotalBruto; }
     public BigDecimal getMontoDescuento() { return montoDescuento; }

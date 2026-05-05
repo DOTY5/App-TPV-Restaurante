@@ -69,7 +69,12 @@ public class VentaService {
     }
 
     public VentaDto save(VentaDto dto) {
-        return mapper.toDto(repo.save(mapper.toEntity(dto)));
+        VentaEntity entity = mapper.toEntity(dto);
+        VentaEntity guardada = repo.save(entity);
+
+        guardada.setnTicket("TKT - " + guardada.getId());
+
+        return mapper.toDto(repo.save(guardada));
     }
 
     public void delete(Long id) {

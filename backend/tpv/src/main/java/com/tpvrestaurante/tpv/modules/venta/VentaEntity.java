@@ -44,7 +44,7 @@ public class VentaEntity extends BaseEntity {
     @Column(name = "monto_impuesto", insertable = false, updatable = false)
     private BigDecimal montoImpuesto;
 
-    @Column(name = "fecha_emision", updatable = false)
+    @Column(name = "fecha_emision", insertable = false, updatable = false)
     private LocalDateTime fechaEmision;
 
     public VentaEntity() {}
@@ -55,8 +55,8 @@ public class VentaEntity extends BaseEntity {
     public void setPedido(PedidoEntity pedido) { this.pedido = pedido; }
     public ClienteEntity getCliente() { return cliente; }
     public void setCliente(ClienteEntity cliente) { this.cliente = cliente; }
-    public String getNTicket() { return nTicket; }
-    public void setNTicket(String nTicket) { this.nTicket = nTicket; }
+    public String getnTicket() { return nTicket; }
+    public void setnTicket(String nTicket) { this.nTicket = nTicket; }
     public BigDecimal getMontoTotalBruto() { return montoTotalBruto; }
     public void setMontoTotalBruto(BigDecimal montoTotalBruto) { this.montoTotalBruto = montoTotalBruto; }
     public BigDecimal getMontoDescuento() { return montoDescuento; }
