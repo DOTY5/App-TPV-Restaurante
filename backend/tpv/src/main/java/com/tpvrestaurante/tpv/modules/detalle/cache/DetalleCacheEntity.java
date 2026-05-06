@@ -17,7 +17,10 @@ public class DetalleCacheEntity extends BaseEntity implements Serializable {
 
     @Id
     @Column(name = "producto_id")
-    private Integer productoId;
+    private Integer productoId; 
+
+    @Column(name = "codigo", length = 10)
+    private String codigo;
 
     @Column(name = "nombre_producto", nullable = false, length = 45)
     private String nombreProducto;
@@ -41,6 +44,8 @@ public class DetalleCacheEntity extends BaseEntity implements Serializable {
     public void setReferenciaId(String referenciaId) { this.referenciaId = referenciaId; }
     public Integer getProductoId() { return productoId; }
     public void setProductoId(Integer productoId) { this.productoId = productoId; }
+    public String getCodigo() { return codigo; }
+    public void setCodigo(String codigo) { this.codigo = codigo; }
     public String getNombreProducto() { return nombreProducto; }
     public void setNombreProducto(String nombreProducto) { this.nombreProducto = nombreProducto; }
     public Integer getCantidad() { return cantidad; }

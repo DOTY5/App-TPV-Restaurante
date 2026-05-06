@@ -2,45 +2,59 @@ import {
   Component,
   ElementRef,
   HostListener,
-  inject,
+  input,
   output,
   signal,
   ViewChild,
 } from '@angular/core';
 import { Boton } from '../boton/boton';
-import { Location } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { BotonAtras } from '../boton-atras/boton-atras';
 
 @Component({
   selector: 'app-teclado',
-  imports: [Boton, BotonAtras],
+  standalone: true,
+  imports: [Boton, BotonAtras, CommonModule],
   templateUrl: './teclado.html',
   styleUrl: './teclado.css',
 })
 export class Teclado {
-  protected readonly texto = signal('');
-  private location = inject(Location);
+  protected readonly textoInterno = signal('');
+  protected readonly textoExterno = signal('');
 
+  private readonly recienSeleccionado = signal(false);
+  private readonly inputActivo = signal<HTMLInputElement | null>(null);
+
+  mostrarInput = input<boolean>(true);
+  rutaAtras = input<string>('/');
   onOk = output<string>();
 
-  @ViewChild('miInput') inputElement!: ElementRef<HTMLInputElement>;
+  @ViewChild('miInput') inputInterno!: ElementRef<HTMLInputElement>;
   teclas = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'OK'];
+
+  @HostListener('window:focusin', ['$event'])
+  onFocusIn(event: FocusEvent) {
+    const target = event.target as HTMLInputElement;
+    const esInputInterno = target === this.inputInterno?.nativeElement;
+
+    if (target instanceof HTMLInputElement && !esInputInterno) {
+      this.inputActivo.set(target);
+      this.textoExterno.set(target.value);
+      this.recienSeleccionado.set(true);
+
+      setTimeout(() => target.select(), 50);
+    }
+  }
 
   @HostListener('window:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
     const activo = document.activeElement;
-
     const enOtroInput =
       activo instanceof HTMLInputElement ||
       activo instanceof HTMLTextAreaElement ||
       activo instanceof HTMLSelectElement;
 
-    const acciones: Record<string, string> = {
-      Enter: 'OK',
-      c: 'C',
-      C: 'C',
-    };
-
+    const acciones: Record<string, string> = { Enter: 'OK', c: 'C', C: 'C' };
     const tecla = event.key;
     const esNumero = /^\d$/.test(tecla);
     const accion = acciones[tecla];
@@ -54,35 +68,67 @@ export class Teclado {
     }
   }
 
-  limpiar() {
-    this.texto.set('');
-    this.verificarDesenfoque();
+  gestionarPresion(tecla: string) {
+    const externo = this.inputActivo();
+    const esFocoExterno = externo && document.activeElement === externo;
+
+    if (tecla === 'OK') {
+      this.onOk.emit(this.textoInterno());
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      this.limpiar();
+      return;
+    }
+
+    if (esFocoExterno) {
+      this.textoExterno.update((s) => {
+        if (tecla === 'C') return s.slice(0, -1);
+
+        if (this.recienSeleccionado()) {
+          this.recienSeleccionado.set(false);
+          return tecla;
+        }
+        return s + tecla;
+      });
+
+      externo.value = this.textoExterno();
+      externo.dispatchEvent(new Event('input', { bubbles: true }));
+      externo.focus();
+    } else {
+      this.textoInterno.update((s) => (tecla === 'C' ? s.slice(0, -1) : s + tecla));
+      const interno = this.inputInterno?.nativeElement;
+      if (interno) {
+        interno.value = this.textoInterno();
+        interno.focus();
+      }
+    }
   }
 
-  gestionarPresion(tecla: string) {
-    if (tecla !== 'C' || this.texto().length > 0) this.inputElement.nativeElement.focus();
+  limpiar() {
+    this.textoInterno.set('');
+    this.textoExterno.set('');
 
-    if (tecla === 'C') this.texto.update((s) => s.slice(0, -1));
-    else if (tecla === 'OK') {
-      this.onOk.emit(this.texto());
-      this.limpiar();
-    } else this.texto.update((s) => s + tecla);
+    const target =
+      document.activeElement === this.inputActivo()
+        ? this.inputActivo()
+        : this.inputInterno?.nativeElement;
 
+    if (target) {
+      target.value = '';
+      target.dispatchEvent(new Event('input', { bubbles: true }));
+    }
     this.verificarDesenfoque();
   }
 
   private verificarDesenfoque() {
     setTimeout(() => {
-      if (this.texto().length === 0 && this.inputElement) {
-        this.inputElement.nativeElement.blur();
-        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-      }
+      if (this.textoInterno().length === 0 && this.inputInterno)
+        this.inputInterno.nativeElement.blur();
     }, 0);
   }
 
-  actualizarDesdeInput(event: Event) {
+  actualizarInputInterno(event: Event) {
     const el = event.target as HTMLInputElement;
-    this.texto.set(el.value);
-    if (el.value.length === 0) el.blur();
+    this.textoInterno.set(el.value);
+    this.recienSeleccionado.set(false);
   }
 }

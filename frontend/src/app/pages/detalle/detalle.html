@@ -1,5 +1,4 @@
 <div class="container-fluid mt-4 px-5">
-  <!-- TÍTULO MANTENIDO -->
   <div class="d-flex justify-content-between w-100 mb-4 px-3">
     <div class="d-flex align-items-center gap-3">
       <h2 class="mb-0 fw-bold">Detalles del Pedido</h2>
@@ -17,18 +16,16 @@
       <div class="card w-100 shadow-sm overflow-hidden">
         <div class="card-header bg-white border-bottom p-3">
           <div class="row g-2 align-items-center">
-            <!-- ID -->
             <div class="col-1">
               <input
                 type="text"
                 class="form-control form-control-sm text-center bg-light"
-                [value]="productoActual()?.productoId ?? ''"
+                [value]="productoActual()?.codigo ?? ''"
                 readonly
-                placeholder="ID"
+                placeholder="CÓD"
               />
             </div>
 
-            <!-- CANTIDAD (Aquí es donde ocurre la magia) -->
             <div class="col-1">
               <input
                 #inCant
@@ -41,7 +38,6 @@
               />
             </div>
 
-            <!-- PRECIO -->
             <div class="col-1-5">
               <input
                 #inPre
@@ -54,7 +50,6 @@
               />
             </div>
 
-            <!-- DESCUENTO -->
             <div class="col-1-5">
               <input
                 #inDesc
@@ -67,7 +62,6 @@
               />
             </div>
 
-            <!-- NOMBRE (Ampliado a col-5 o col-6 ya que no hay botón) -->
             <div class="col-5">
               <input
                 type="text"
@@ -93,9 +87,8 @@
           </div>
         </div>
 
-        <!-- 2. CABECERA DE TEXTO (SEPARADA DEBAJO DE LOS INPUTS) -->
         <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2 small">
-          <div class="col-1">ID</div>
+          <div class="col-1">COD</div>
           <div class="col-1">CANT.</div>
           <div class="col-1-5">PRECIO U.</div>
           <div class="col-1-5">DESC.</div>
@@ -104,14 +97,13 @@
           <div class="col-2">ACCIONES</div>
         </div>
 
-        <!-- 3. CDK VIRTUAL SCROLL -->
-        <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 500px">
+        <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
           @for (item of productos(); track $index) {
             <div
               class="row g-0 border-bottom align-items-center bg-white py-2 text-center"
               style="height: 50px"
             >
-              <div class="col-1 text-muted small">{{ item.productoId }}</div>
+              <div class="col-1 text-muted small">{{ item.codigo }}</div>
               <div class="col-1 fw-bold text-primary">{{ item.cantidad }}</div>
               <div class="col-1-5">{{ item.precioUnitario | number: '1.2-2' }} €</div>
               <div class="col-1-5 text-danger">{{ item.descuento | number: '1.2-2' }} €</div>
@@ -128,7 +120,6 @@
           }
         </cdk-virtual-scroll-viewport>
 
-        <!-- FOOTER TOTAL -->
         <div class="bg-dark text-white p-3 d-flex justify-content-end gap-5">
           <div class="text-end">
             <span class="text-secondary small d-block">TOTAL BRUTO</span>
@@ -136,18 +127,13 @@
           </div>
         </div>
       </div>
-
-      <div class="mt-4 d-flex justify-content-between">
-        <app-boton-atras ruta="/caja"></app-boton-atras>
-        <button class="btn btn-outline-danger fw-bold shadow-sm" (click)="eliminarPedidoCompleto()">
-          <i class="bi bi-trash me-1"></i> ELIMINAR PEDIDO
-        </button>
-      </div>
     </div>
 
-    <!-- COLUMNA DERECHA: TECLADO (20%) -->
     <div class="col-md-2 ps-2">
-      <app-teclado (onOk)="agregarProducto($event)"></app-teclado>
+      <app-teclado [rutaAtras]="'/caja'" (onOk)="agregarProducto($event)"> </app-teclado>
+      <button class="btn btn-outline-danger fw-bold shadow-sm" (click)="eliminarPedidoCompleto()">
+        ELIMINAR PEDIDO
+      </button>
     </div>
   </div>
 </div>

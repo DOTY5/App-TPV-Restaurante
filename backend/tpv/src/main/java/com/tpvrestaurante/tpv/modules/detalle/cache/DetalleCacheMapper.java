@@ -11,6 +11,7 @@ public class DetalleCacheMapper {
         DetalleCacheDto dto = new DetalleCacheDto();
         dto.setReferenciaId(entity.getReferenciaId());
         dto.setProductoId(entity.getProductoId());
+        dto.setCodigo(entity.getCodigo());
         dto.setNombreProducto(entity.getNombreProducto());
         dto.setCantidad(entity.getCantidad());
         dto.setPrecioUnitario(entity.getPrecioUnitario());
@@ -24,6 +25,7 @@ public class DetalleCacheMapper {
         DetalleCacheEntity entity = new DetalleCacheEntity();
         entity.setReferenciaId(dto.getReferenciaId());
         entity.setProductoId(dto.getProductoId());
+        entity.setCodigo(dto.getCodigo());
         entity.setNombreProducto(dto.getNombreProducto());
         entity.setCantidad(dto.getCantidad());
         entity.setPrecioUnitario(dto.getPrecioUnitario());

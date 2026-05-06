@@ -15,6 +15,7 @@ export interface PedidoDetalleDto {
   tipoServicio: string;
   referenciaId: string;
   lineaId: number;
+  codigo: string;
   productoId: number;
   nombreProducto: string;
   cantidad: number;

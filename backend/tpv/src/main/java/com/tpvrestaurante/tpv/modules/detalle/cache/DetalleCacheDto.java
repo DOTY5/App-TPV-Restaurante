@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 public class DetalleCacheDto {
     private String referenciaId;
     private Integer productoId;
+    private String codigo;
     private String nombreProducto;
     private Integer cantidad;
     private BigDecimal precioUnitario;
@@ -17,6 +18,8 @@ public class DetalleCacheDto {
     public void setReferenciaId(String referenciaId) { this.referenciaId = referenciaId; }
     public Integer getProductoId() { return productoId; }
     public void setProductoId(Integer productoId) { this.productoId = productoId; }
+    public String getCodigo() { return codigo; }
+    public void setCodigo(String codigo) { this.codigo = codigo; }
     public String getNombreProducto() { return nombreProducto; }
     public void setNombreProducto(String nombreProducto) { this.nombreProducto = nombreProducto; }
     public Integer getCantidad() { return cantidad; }

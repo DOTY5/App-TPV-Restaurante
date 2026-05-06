@@ -1,13 +1,15 @@
-<div class="w-100 mb-3">
-  <input
-    #miInput
-    type="text"
-    [value]="texto()"
-    (input)="actualizarDesdeInput($event)"
-    class="form-control form-control-lg"
-  />
-</div>
-<app-boton-atras />
+@if (mostrarInput()) {
+  <div class="w-100 mb-3">
+    <input
+      #miInput
+      type="text"
+      [value]="textoInterno()"
+      (input)="actualizarInputInterno($event)"
+      class="form-control form-control-lg"
+    />
+  </div>
+}
+<app-boton-atras [ruta]="rutaAtras()" />
 <div class="teclado-grid">
   @for (tecla of teclas; track $index) {
     <app-boton

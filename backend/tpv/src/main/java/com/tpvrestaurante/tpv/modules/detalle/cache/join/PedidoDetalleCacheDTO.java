@@ -6,6 +6,7 @@ public interface PedidoDetalleCacheDTO {
     String getTipoServicio();
     String getReferenciaId();
     Integer getProductoId();
+    String getCodigo();
     String getNombreProducto();
     Integer getCantidad();
     BigDecimal getPrecioUnitario();

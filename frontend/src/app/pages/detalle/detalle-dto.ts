@@ -1,6 +1,7 @@
 export interface DetalleDto {
   id?: number;
   pedidoId?: number;
+  codigo: string;
   productoId: number;
   nombreProducto?: string;
   cantidad: number;

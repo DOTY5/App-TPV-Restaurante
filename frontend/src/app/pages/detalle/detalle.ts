@@ -11,8 +11,7 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { ScrollingModule } from '@angular/cdk/scrolling';
-import { BotonAtras } from '../../components/boton-atras/boton-atras';
-import { DetalleService } from '../detalle/detalle-service'; // Inyectamos el nuevo servicio
+import { DetalleService } from '../detalle/detalle-service';
 import { PedidoDetalleDto, PedidoDto } from '../pedido/pedido-dto';
 import { PedidoService } from '../pedido/pedido-service';
 import { Dialog } from '@angular/cdk/dialog';
@@ -33,7 +32,7 @@ export interface CobroRequest {
 @Component({
   selector: 'app-detalles',
   standalone: true,
-  imports: [CommonModule, ScrollingModule, BotonAtras, DecimalPipe, Teclado],
+  imports: [CommonModule, ScrollingModule, DecimalPipe, Teclado],
   templateUrl: './detalle.html',
   styleUrl: './detalle.css',
 })
@@ -167,6 +166,7 @@ export class Detalle implements OnInit, OnDestroy {
         next: (producto) => {
           this.productoActual.set({
             productoId: producto.id,
+            codigo: producto.codigo,
             nombreProducto: producto.nombre,
             precioUnitario: producto.precio,
             cantidad: 1,
@@ -264,6 +264,7 @@ export class Detalle implements OnInit, OnDestroy {
         referenciaId: this.idPedido(),
       },
       venta: {
+        nTicket: '',
         montoTotalBruto: total,
         tipoServicio: tipoFinal,
       },
