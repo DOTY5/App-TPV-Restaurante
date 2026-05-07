@@ -2,6 +2,7 @@ package com.tpvrestaurante.tpv.common.validation.cobrar;
 
 import org.springframework.stereotype.Service;
 
+import com.tpvrestaurante.tpv.common.base.TipoServicio;
 import com.tpvrestaurante.tpv.modules.comer.cache.ComerCacheRepository;
 import com.tpvrestaurante.tpv.modules.detalle.cache.DetalleCacheRepository;
 import com.tpvrestaurante.tpv.modules.domicilio.cache.DomicilioCacheRepository;
@@ -49,21 +50,28 @@ public class CobroService {
         pedido.setId(null); 
         PedidoEntity pedidoGuardado = pedidoRepo.save(pedido);
 
-        detalleCacheRepo.transferirCacheAPedidoReal(pedidoDto.getReferenciaId(), pedidoGuardado.getId());
+        detalleCacheRepo.transferirCacheAPedidoReal(
+        pedidoDto.getReferenciaId(), 
+        pedidoDto.getTipoServicio().name(),
+        pedidoGuardado.getId()
+    );
 
         ventaDto.setPedidoId(pedidoGuardado.getId());
         VentaDto ventaGuardada = ventaService.save(ventaDto);
-
         transaccionDto.setVentaId(ventaGuardada.getId());
         transaccionService.save(transaccionDto);
 
         limpiarCabeceraCache(pedidoDto.getReferenciaId(), pedidoDto.getTipoServicio());
-        detalleCacheRepo.deleteByReferenciaId(pedidoDto.getReferenciaId());
+
+        detalleCacheRepo.deleteByReferenciaIdAndTipoServicio(
+            pedidoDto.getReferenciaId(), 
+            pedidoDto.getTipoServicio()
+        );
     }
 
-    private void limpiarCabeceraCache(String ref, String tipo) {
-        if ("MESA".equals(tipo)) comerRepo.deleteById(Integer.parseInt(ref));
-        else if ("DOMICILIO".equals(tipo)) domRepo.deleteById(ref);
-        else if ("RECOGER".equals(tipo)) recRepo.deleteById(Integer.parseInt(ref));
+    private void limpiarCabeceraCache(String ref, TipoServicio tipo) {
+        if (TipoServicio.MESA.equals(tipo)) comerRepo.deleteById(Integer.parseInt(ref));
+        else if (TipoServicio.DOMICILIO.equals(tipo)) domRepo.deleteById(ref);
+        else if (TipoServicio.RECOGER.equals(tipo)) recRepo.deleteById(Integer.parseInt(ref));
     }
 }

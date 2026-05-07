@@ -2,7 +2,7 @@ package com.tpvrestaurante.tpv.modules.detalle.cache;
 
 import org.springframework.web.bind.annotation.*;
 
-import com.tpvrestaurante.tpv.modules.detalle.cache.join.PedidoDetalleCacheDTO;
+import com.tpvrestaurante.tpv.common.base.TipoServicio;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -11,16 +11,17 @@ import java.util.List;
 @RequestMapping("/api/detalles-cache")
 public class DetalleCacheController {
     private final DetalleCacheService service;
-    private final DetalleCacheRepository repository;
 
-    public DetalleCacheController(DetalleCacheService s, DetalleCacheRepository r) {
+    public DetalleCacheController(DetalleCacheService s) {
         this.service = s;
-        this.repository = r;
     }
 
-    @GetMapping("/referencia/{referenciaId}")
-    public List<PedidoDetalleCacheDTO> getByReferencia(@PathVariable String referenciaId) {
-        return repository.findDetallesCompletos(referenciaId);
+    @GetMapping("/{tipo}/{referenciaId}")
+    public List<DetalleCacheDto> getByReferencia(
+        @PathVariable TipoServicio tipo, 
+        @PathVariable String referenciaId
+    ) {
+        return service.findByReferenciaIdYTipo(referenciaId, tipo);
     }
 
     @PostMapping
@@ -28,18 +29,21 @@ public class DetalleCacheController {
         return service.save(dto);
     }
 
-    @DeleteMapping("/{referenciaId}/{productoId}/{precio:.+}")
+    @DeleteMapping("/{tipo}/{referenciaId}/{productoId}/{precio:.+}")
     public void delete(
+        @PathVariable TipoServicio tipo,
         @PathVariable String referenciaId, 
         @PathVariable Integer productoId, 
         @PathVariable BigDecimal precio
     ) {
-        service.delete(referenciaId, productoId, precio);
+        service.deleteSpecific(referenciaId, tipo, productoId, precio);
     }
 
-    @DeleteMapping("/referencia/{referenciaId}")
-    public void clearByReferencia(@PathVariable String referenciaId) {
-        service.deleteByReferenciaId(referenciaId);
+    @DeleteMapping("/{tipo}/{referenciaId}")
+    public void clearByReferencia(
+        @PathVariable TipoServicio tipo, 
+        @PathVariable String referenciaId
+    ) {
+        service.deleteByReferenciaIdYTipo(referenciaId, tipo);
     }
-
 }

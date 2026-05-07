@@ -14,8 +14,8 @@ export class DetalleService {
     return cache ? 'detalles-cache' : 'pedido-detalles';
   }
 
-  getDetalles(id: string | number, cache = true): Observable<PedidoDetalleDto[]> {
-    const subPath = cache ? `referencia/${id}` : `pedido/${id}`;
+  getDetalles(id: string | number, tipo: string, cache = true): Observable<PedidoDetalleDto[]> {
+    const subPath = cache ? `${tipo}/${id}` : `pedido/${id}`;
     return this.api.get<PedidoDetalleDto[]>(`${this.getPath(cache)}/${subPath}`);
   }
 
@@ -24,18 +24,19 @@ export class DetalleService {
   }
 
   deleteDetalle(
-    id: string | number,
+    refId: string | number,
+    tipo: string,
     prodId: number,
     precio: number,
     cache = true,
   ): Observable<void> {
     const base = this.getPath(cache);
-    const url = cache ? `${base}/${id}/${prodId}/${precio}` : `${base}/${prodId}`;
+    const url = cache ? `${base}/${tipo}/${refId}/${prodId}/${precio}` : `${base}/${prodId}`;
 
     return this.api.delete<void>(url);
   }
 
-  clearCache(refId: string): Observable<void> {
-    return this.api.delete<void>(`${this.getPath(true)}/referencia/${refId}`);
+  clearCache(refId: string, tipo: string): Observable<void> {
+    return this.api.delete<void>(`${this.getPath(true)}/${tipo}/${refId}`);
   }
 }

@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import com.tpvrestaurante.tpv.modules.detalle.cache.join.PedidoDetalleCacheDTO;
+import com.tpvrestaurante.tpv.common.base.TipoServicio;
 
 import jakarta.transaction.Transactional;
 
@@ -17,29 +17,35 @@ import java.util.Optional;
 @Repository
 public interface DetalleCacheRepository extends JpaRepository<DetalleCacheEntity, DetalleCacheId> {
     
-    List<DetalleCacheEntity> findByReferenciaId(String referenciaId);
+    List<DetalleCacheEntity> findByReferenciaIdAndTipoServicioOrderByCreatedAtAsc(String referenciaId, TipoServicio tipo);
 
-    @Query("SELECT d FROM DetalleCacheEntity d WHERE d.referenciaId = :ref AND d.productoId = :prod AND d.precioUnitario = :pre")
-    Optional<DetalleCacheEntity> findSpecific(String ref, Integer prod, BigDecimal pre);
-
-    void deleteByReferenciaId(String referenciaId);
+    @Query("SELECT d FROM DetalleCacheEntity d WHERE d.referenciaId = :ref AND d.tipoServicio = :tipo AND d.productoId = :prod AND d.precioUnitario = :pre")
+    Optional<DetalleCacheEntity> findSpecific(String ref, TipoServicio tipo, Integer prod, BigDecimal pre);
 
     @Modifying
     @Transactional
-    @Query("DELETE FROM DetalleCacheEntity d WHERE d.referenciaId = :ref AND d.productoId = :prod AND d.precioUnitario = :pre")
-    void deleteSpecific(String ref, Integer prod, BigDecimal pre);
-
-    @Query(value = "SELECT * FROM vista_detalles_cache WHERE referencia_id = :ref ORDER BY created_at ASC", nativeQuery = true)
-    List<PedidoDetalleCacheDTO> findDetallesCompletos(String ref);
+    void deleteByReferenciaIdAndTipoServicio(String referenciaId, TipoServicio tipoServicio);
 
     @Modifying
+    @Transactional
+    @Query("DELETE FROM DetalleCacheEntity d WHERE d.referenciaId = :ref AND d.tipoServicio = :tipo AND d.productoId = :prod AND d.precioUnitario = :pre")
+    void deleteSpecific(String ref, TipoServicio tipo, Integer prod, BigDecimal pre);
+
+    @Query("SELECT d FROM DetalleCacheEntity d WHERE d.referenciaId = :ref AND d.tipoServicio = :tipo ORDER BY d.createdAt ASC")
+    List<DetalleCacheEntity> findDetallesCompletos(String ref, TipoServicio tipo);
+
+    @Modifying
+    @Transactional
     @Query(value = """
-        INSERT INTO pedido_detalle (pedido_id, producto_id, nombre_producto, cantidad, precio_unitario, descuento, created_at, updated_at)
-        SELECT :pedidoId, producto_id, nombre_producto, cantidad, precio_unitario, descuento, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+        INSERT INTO pedido_detalle (pedido_id, producto_id, nombre_producto, cantidad, precio_unitario, descuento)
+        SELECT :pedidoId, producto_id, nombre_producto, cantidad, precio_unitario, descuento
         FROM pedido_detalle_cache
-        WHERE referencia_id = :ref
+        WHERE referencia_id = :ref AND tipo_servicio = :tipo
         """, nativeQuery = true)
-    void transferirCacheAPedidoReal(@Param("ref") String ref, @Param("pedidoId") Long pedidoId);
+    void transferirCacheAPedidoReal(
+        @Param("ref") String ref, 
+        @Param("tipo") String tipo,
+        @Param("pedidoId") Long pedidoId
+    );
 
 }
-

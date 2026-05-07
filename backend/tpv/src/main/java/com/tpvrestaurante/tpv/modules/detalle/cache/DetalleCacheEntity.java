@@ -5,6 +5,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 
 import com.tpvrestaurante.tpv.common.base.BaseEntity;
+import com.tpvrestaurante.tpv.common.base.TipoServicio;
 
 @Entity
 @Table(name = "pedido_detalle_cache")
@@ -14,6 +15,11 @@ public class DetalleCacheEntity extends BaseEntity implements Serializable {
     @Id
     @Column(name = "referencia_id", length = 20)
     private String referenciaId;
+
+    @Id
+    @Enumerated(EnumType.STRING)
+    @Column(name = "tipo_servicio", nullable = false)
+    private TipoServicio tipoServicio;
 
     @Id
     @Column(name = "producto_id")
@@ -42,6 +48,8 @@ public class DetalleCacheEntity extends BaseEntity implements Serializable {
 
     public String getReferenciaId() { return referenciaId; }
     public void setReferenciaId(String referenciaId) { this.referenciaId = referenciaId; }
+    public TipoServicio getTipoServicio() { return tipoServicio; }
+    public void setTipoServicio(TipoServicio tipoServicio) { this.tipoServicio = tipoServicio; }
     public Integer getProductoId() { return productoId; }
     public void setProductoId(Integer productoId) { this.productoId = productoId; }
     public String getCodigo() { return codigo; }

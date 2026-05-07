@@ -1,6 +1,7 @@
 package com.tpvrestaurante.tpv.modules.pedido;
 
 import com.tpvrestaurante.tpv.common.base.BaseEntity;
+import com.tpvrestaurante.tpv.common.base.TipoServicio;
 import com.tpvrestaurante.tpv.modules.detalle.DetalleEntity;
 import com.tpvrestaurante.tpv.modules.usuario.UsuarioEntity;
 import jakarta.persistence.*;
@@ -31,8 +32,6 @@ public class PedidoEntity extends BaseEntity {
 
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL)
     private List<DetalleEntity> detalles;
-
-    public enum TipoServicio { MESA, RECOGER, DOMICILIO }
 
     public PedidoEntity() {}
 

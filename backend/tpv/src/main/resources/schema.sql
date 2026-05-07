@@ -173,6 +173,7 @@ CREATE INDEX idx_detalle_pedido_id ON pedido_detalle(pedido_id);
 
 CREATE TABLE IF NOT EXISTS pedido_detalle_cache (
   referencia_id VARCHAR(20) NOT NULL,
+  tipo_servicio ENUM('MESA', 'RECOGER', 'DOMICILIO') NOT NULL,
   producto_id INT NOT NULL,
   codigo VARCHAR(10) NOT NULL,
   nombre_producto VARCHAR(45) NOT NULL,
@@ -182,7 +183,7 @@ CREATE TABLE IF NOT EXISTS pedido_detalle_cache (
   subtotal DECIMAL(10,2) AS ((cantidad * precio_unitario) - descuento),
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (referencia_id, producto_id, precio_unitario)
+  PRIMARY KEY (referencia_id, tipo_servicio, producto_id, precio_unitario)
 );
 
 CREATE TABLE IF NOT EXISTS venta (
@@ -300,46 +301,3 @@ SELECT
     pd.subtotal
 FROM pedido p
 JOIN pedido_detalle pd ON p.id = pd.pedido_id;
-
-CREATE OR REPLACE VIEW vista_detalles_cache AS
-SELECT 
-    'MESA' AS tipo_servicio,
-    CAST(c.mesa AS VARCHAR(20)) AS referencia_id,
-    dc.producto_id,
-    dc.codigo,
-    dc.nombre_producto,
-    dc.cantidad,
-    dc.precio_unitario,
-    dc.descuento,
-    dc.subtotal,
-    dc.created_at
-FROM comer_cache c
-JOIN pedido_detalle_cache dc ON CAST(c.mesa AS VARCHAR(20)) = dc.referencia_id
-UNION ALL
-SELECT 
-    'DOMICILIO' AS tipo_servicio,
-    CAST(d.telefono AS VARCHAR(20)) AS referencia_id,
-    dc.producto_id,
-    dc.codigo,
-    dc.nombre_producto,
-    dc.cantidad,
-    dc.precio_unitario,
-    dc.descuento,
-    dc.subtotal,
-    dc.created_at
-FROM domicilio_cache d
-JOIN pedido_detalle_cache dc ON d.telefono = dc.referencia_id
-UNION ALL
-SELECT 
-    'RECOGER' AS tipo_servicio,
-    CAST(r.n_ticket AS VARCHAR(20)) AS referencia_id,
-    dc.producto_id,
-    dc.codigo,
-    dc.nombre_producto,
-    dc.cantidad,
-    dc.precio_unitario,
-    dc.descuento,
-    dc.subtotal,
-    dc.created_at
-FROM recoger_cache r
-JOIN pedido_detalle_cache dc ON CAST(r.n_ticket AS VARCHAR(20)) = dc.referencia_id;

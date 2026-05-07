@@ -62,8 +62,10 @@ export class Detalle implements OnInit, OnDestroy {
     const tipo = this.route.snapshot.paramMap.get('tipo');
 
     if (id && tipo) {
+      const tipoNormalizado = tipo.toUpperCase() === 'COMER' ? 'MESA' : tipo.toUpperCase();
+
       this.idPedido.set(id);
-      this.tipoPedido.set(tipo);
+      this.tipoPedido.set(tipoNormalizado);
       this.cargarDetalles(id);
     }
   }
@@ -82,7 +84,7 @@ export class Detalle implements OnInit, OnDestroy {
 
   cargarDetalles(id: string) {
     this.cargando.set(true);
-    this.detalleService.getDetalles(id, true).subscribe({
+    this.detalleService.getDetalles(id, this.tipoPedido(), true).subscribe({
       next: (data) => {
         this.productos.set(data);
         this.cargando.set(false);
@@ -100,16 +102,16 @@ export class Detalle implements OnInit, OnDestroy {
 
     if (!productoId) return;
 
-    this.detalleService.deleteDetalle(this.idPedido(), productoId, precio, true).subscribe({
-      next: () => {
-        this.productos.update((items) =>
-          items.filter((p) => !(p.productoId === productoId && p.precioUnitario === precio)),
-        );
-      },
-      error: (err) => {
-        console.error('Error al eliminar producto:', err);
-      },
-    });
+    this.detalleService
+      .deleteDetalle(this.idPedido(), this.tipoPedido(), productoId, precio, true)
+      .subscribe({
+        next: () => {
+          this.productos.update((items) =>
+            items.filter((p) => !(p.productoId === productoId && p.precioUnitario === precio)),
+          );
+        },
+        error: (err) => console.error('Error al eliminar producto:', err),
+      });
   }
 
   eliminarPedidoCompleto() {
@@ -127,7 +129,7 @@ export class Detalle implements OnInit, OnDestroy {
       const id = this.idPedido();
       const tipo = this.tipoPedido();
 
-      this.detalleService.clearCache(id).subscribe({
+      this.detalleService.clearCache(id, tipo).subscribe({
         next: () => {
           this.pedidoService.deletePedidoCache(id, tipo).subscribe({
             next: () => this.router.navigate(['/caja']),
@@ -172,6 +174,8 @@ export class Detalle implements OnInit, OnDestroy {
             cantidad: 1,
             descuento: 0,
             subtotal: producto.precio,
+            referenciaId: this.idPedido(),
+            tipoServicio: this.tipoPedido() as any,
           });
 
           setTimeout(() => {
@@ -192,7 +196,11 @@ export class Detalle implements OnInit, OnDestroy {
 
     this.guardando.set(true);
 
-    const dataGuardar = { ...producto, referenciaId: this.idPedido() };
+    const dataGuardar: DetalleDto = {
+      ...producto,
+      referenciaId: this.idPedido(),
+      tipoServicio: this.tipoPedido() as any,
+    };
 
     this.detalleService.saveDetalle(dataGuardar, true).subscribe({
       next: () => {
@@ -264,7 +272,6 @@ export class Detalle implements OnInit, OnDestroy {
         referenciaId: this.idPedido(),
       },
       venta: {
-        nTicket: '',
         montoTotalBruto: total,
         tipoServicio: tipoFinal,
       },

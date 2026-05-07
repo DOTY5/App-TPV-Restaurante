@@ -19,8 +19,10 @@ export class ApiService {
     return '/api';
   }*/
 
-  get<T>(endpoint: string) {
-    return this.http.get<T>(`${this.baseUrl}/${endpoint}`).pipe(catchError((e) => this.handle(e)));
+  get<T>(endpoint: string, params?: any) {
+    return this.http
+      .get<T>(`${this.baseUrl}/${endpoint}`, { params })
+      .pipe(catchError((e) => this.handle(e)));
   }
 
   post<T>(endpoint: string, data: any) {

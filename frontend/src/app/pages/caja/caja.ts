@@ -7,7 +7,6 @@ import { UsuarioService } from '../usuarios/usuario-service';
 import { PerfilService } from '../perfil/perfil-service';
 import { PedidoService } from '../pedido/pedido-service';
 import { ComerDto, DomicilioDto, RecogerDto } from '../pedido/tipo-pedido-dto';
-import { DetalleService } from '../detalle/detalle-service';
 
 @Component({
   selector: 'app-caja',
@@ -98,5 +97,21 @@ export class Caja {
         this.router.navigate(['/detalles', telefono, 'domicilio']);
       });
     }
+  }
+
+  crearRecoger() {
+    const ticketsActuales = this.pedidosRecoger();
+
+    const maxTicket =
+      ticketsActuales.length > 0 ? Math.max(...ticketsActuales.map((t) => t.nTicket)) : 0;
+
+    const nuevoTicket = maxTicket + 1;
+
+    this.pedidoService.upsertRecoger({ nTicket: nuevoTicket }, true).subscribe({
+      next: (res) => {
+        this.router.navigate(['/detalles', res.nTicket, 'recoger']);
+      },
+      error: (err) => console.error('Error al crear cabecera:', err),
+    });
   }
 }

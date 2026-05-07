@@ -10,6 +10,7 @@ public class DetalleCacheMapper {
         if (entity == null) return null;
         DetalleCacheDto dto = new DetalleCacheDto();
         dto.setReferenciaId(entity.getReferenciaId());
+        dto.setTipoServicio(entity.getTipoServicio());
         dto.setProductoId(entity.getProductoId());
         dto.setCodigo(entity.getCodigo());
         dto.setNombreProducto(entity.getNombreProducto());
@@ -24,6 +25,7 @@ public class DetalleCacheMapper {
         if (dto == null) return null;
         DetalleCacheEntity entity = new DetalleCacheEntity();
         entity.setReferenciaId(dto.getReferenciaId());
+        entity.setTipoServicio(dto.getTipoServicio());
         entity.setProductoId(dto.getProductoId());
         entity.setCodigo(dto.getCodigo());
         entity.setNombreProducto(dto.getNombreProducto());

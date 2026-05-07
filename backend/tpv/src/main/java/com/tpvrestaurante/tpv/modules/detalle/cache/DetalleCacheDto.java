@@ -2,8 +2,11 @@ package com.tpvrestaurante.tpv.modules.detalle.cache;
 
 import java.math.BigDecimal;
 
+import com.tpvrestaurante.tpv.common.base.TipoServicio;
+
 public class DetalleCacheDto {
     private String referenciaId;
+    private TipoServicio tipoServicio;
     private Integer productoId;
     private String codigo;
     private String nombreProducto;
@@ -16,6 +19,8 @@ public class DetalleCacheDto {
 
     public String getReferenciaId() { return referenciaId; }
     public void setReferenciaId(String referenciaId) { this.referenciaId = referenciaId; }
+    public TipoServicio getTipoServicio() { return tipoServicio; }
+    public void setTipoServicio(TipoServicio tipoServicio) { this.tipoServicio = tipoServicio; }
     public Integer getProductoId() { return productoId; }
     public void setProductoId(Integer productoId) { this.productoId = productoId; }
     public String getCodigo() { return codigo; }

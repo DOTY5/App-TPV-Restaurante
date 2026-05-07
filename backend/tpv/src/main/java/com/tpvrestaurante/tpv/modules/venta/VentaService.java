@@ -70,10 +70,13 @@ public class VentaService {
 
     public VentaDto save(VentaDto dto) {
         VentaEntity entity = mapper.toEntity(dto);
+        
+        if (entity.getnTicket() == null || entity.getnTicket().isEmpty()) 
+            entity.setnTicket("TEMP-" + System.currentTimeMillis());
+        
         VentaEntity guardada = repo.save(entity);
-
-        guardada.setnTicket("TKT - " + guardada.getId());
-
+        
+        guardada.setnTicket("TKT-" + guardada.getId());
         return mapper.toDto(repo.save(guardada));
     }
 

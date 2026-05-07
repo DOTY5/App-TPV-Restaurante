@@ -1,5 +1,6 @@
 package com.tpvrestaurante.tpv.modules.pedido;
 
+import com.tpvrestaurante.tpv.common.base.TipoServicio;
 import com.tpvrestaurante.tpv.modules.detalle.DetalleDto;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -7,7 +8,7 @@ import java.util.List;
 public class PedidoDto {
     private Long id;
     private Integer usuarioId;
-    private String tipoServicio;
+    private TipoServicio tipoServicio;
     private String referenciaId;
     private LocalDateTime fecha;
     private List<DetalleDto> detalles;
@@ -18,8 +19,8 @@ public class PedidoDto {
     public void setId(Long id) { this.id = id; }
     public Integer getUsuarioId() { return usuarioId; }
     public void setUsuarioId(Integer usuarioId) { this.usuarioId = usuarioId; }
-    public String getTipoServicio() { return tipoServicio; }
-    public void setTipoServicio(String tipoServicio) { this.tipoServicio = tipoServicio; }
+    public TipoServicio getTipoServicio() { return tipoServicio; }
+    public void setTipoServicio(TipoServicio tipoServicio) { this.tipoServicio = tipoServicio; }
     public String getReferenciaId() { return referenciaId; }
     public void setReferenciaId(String referenciaId) { this.referenciaId = referenciaId; }
     public LocalDateTime getFecha() { return fecha; }
