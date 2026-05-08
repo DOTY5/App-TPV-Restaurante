@@ -1,0 +1,17 @@
+.stats-badge {
+  color: #212529;
+  border: 1px solid #dee2e6;
+  background-color: #ffffff;
+  font-weight: 400; /* Número normal */
+  display: inline-flex;
+  align-items: center;
+}
+
+.bg-neutral {
+  background-color: #f8f9fa !important;
+}
+
+.texto-bold {
+  font-weight: bold; /* Texto en negrita */
+  margin-right: 6px; /* Espacio a la derecha del texto */
+}

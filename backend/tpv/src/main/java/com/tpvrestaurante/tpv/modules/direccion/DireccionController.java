@@ -21,6 +21,11 @@ public class DireccionController {
         return direccionService.findById(id);
     }
 
+    @GetMapping("/telefono/{telefono}")
+    public List<DireccionCompletaDTO> getByTelefono(@PathVariable String telefono) {
+        return direccionService.findByTelefono(telefono);
+    }
+
     @GetMapping
     public List<DireccionDto> getAll() {
         return direccionService.findAll();

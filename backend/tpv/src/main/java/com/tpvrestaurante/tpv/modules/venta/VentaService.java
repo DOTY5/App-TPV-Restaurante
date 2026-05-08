@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
+import com.tpvrestaurante.tpv.modules.venta.historial.VentaEstadisticasDto;
 import com.tpvrestaurante.tpv.modules.venta.historial.VentaHistorialDto;
 import com.tpvrestaurante.tpv.modules.venta.historial.VentaResumenMensualDto;
 
@@ -83,4 +84,9 @@ public class VentaService {
     public void delete(Long id) {
         repo.deleteById(id);
     }
+
+    public VentaEstadisticasDto getEstadisticasReferencia(String ref) {
+    return repo.getEstadisticasPorReferencia(ref);
+}
+
 }

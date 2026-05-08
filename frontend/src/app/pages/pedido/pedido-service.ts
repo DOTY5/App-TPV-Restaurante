@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import { ApiService } from '../../services/api-service';
 import { ComerDto, DomicilioDto, RecogerDto } from './tipo-pedido-dto';
 import { PedidoDetalleDto, PedidoDto } from '../pedido/pedido-dto';

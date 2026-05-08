@@ -50,6 +50,8 @@ public class CobroService {
         pedido.setId(null); 
         PedidoEntity pedidoGuardado = pedidoRepo.save(pedido);
 
+        transferirDatosEspecificos(pedidoDto.getReferenciaId(), pedidoDto.getTipoServicio());
+
         detalleCacheRepo.transferirCacheAPedidoReal(
         pedidoDto.getReferenciaId(), 
         pedidoDto.getTipoServicio().name(),
@@ -68,6 +70,15 @@ public class CobroService {
             pedidoDto.getTipoServicio()
         );
     }
+
+    private void transferirDatosEspecificos(String ref, TipoServicio tipo) {
+        switch (tipo) {
+            case MESA -> comerRepo.transferirAConsumoReal(Integer.parseInt(ref));
+            case DOMICILIO -> domRepo.transferirADomicilioReal(ref);
+            case RECOGER -> recRepo.transferirARecogerReal(Integer.parseInt(ref));
+        }
+    }
+
 
     private void limpiarCabeceraCache(String ref, TipoServicio tipo) {
         if (TipoServicio.MESA.equals(tipo)) comerRepo.deleteById(Integer.parseInt(ref));

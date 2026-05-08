@@ -19,6 +19,10 @@ export class DireccionService {
     return this.api.get<DireccionDto>(`direcciones/${id}`);
   }
 
+  getDireccionByTelefono(telefono: string) {
+    return this.api.get<DireccionCompletaDTO>(`direcciones/telefono/${telefono}`);
+  }
+
   saveDireccion(direccion: DireccionDto) {
     return this.api.post<DireccionDto>('direcciones', direccion);
   }

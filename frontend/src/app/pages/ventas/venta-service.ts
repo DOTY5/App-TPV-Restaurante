@@ -65,4 +65,10 @@ export class VentaService {
   save(venta: VentaDto) {
     return this.api.post<VentaDto>('ventas', venta);
   }
+
+  getEstadisticas(ref: string) {
+    return this.api.get<{ totalPedidos: number; montoAcumulado: number }>(
+      `ventas/estadisticas/${ref}`,
+    );
+  }
 }

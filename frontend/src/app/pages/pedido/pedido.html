@@ -1,2 +1,53 @@
-<p>pedido works!</p>
-<app-boton-atras ruta="/caja"></app-boton-atras>
+<div class="d-flex justify-content-between align-items-center w-100 mb-4 px-3">
+  <div class="d-flex align-items-center gap-2">
+    <span class="badge bg-secondary fs-5 px-3">Pedido {{ tipo() }}</span>
+    <span class="badge bg-primary fs-5 px-3"># {{ id() }}</span>
+  </div>
+
+  <div class="ms-auto d-flex align-items-center gap-3">
+    @if (tipo().toUpperCase() === 'MESA') {
+      <div class="d-flex align-items-center gap-2">
+        <span class="text-secondary small fw-bold">PERSONAS:</span>
+        <input
+          type="number"
+          class="form-control form-control-sm text-center"
+          style="width: 60px"
+          [value]="datosMesa().nPersonas"
+          (input)="updateField('mesa', 'nPersonas', $event)"
+        />
+      </div>
+    }
+
+    @if (tipo().toUpperCase() === 'RECOGER') {
+      <div class="d-flex align-items-center gap-2">
+        <span class="text-secondary small fw-bold">NOMBRE:</span>
+        <input
+          type="text"
+          class="form-control form-control-sm"
+          style="width: 150px"
+          [value]="datosRecoger().nombre"
+          (input)="updateField('rec', 'nombre', $event)"
+        />
+      </div>
+    }
+
+    @if (tipo().toUpperCase() === 'DOMICILIO') {
+      @if (totalPedidos() > 0) {
+        <div class="d-flex gap-2">
+          <span class="badge stats-badge bg-neutral fs-4 px-3 py-2 shadow-sm">
+            <span class="texto-bold">Pedidos: </span> {{ totalPedidos() }}
+          </span>
+
+          <span class="badge stats-badge fs-4 px-3 py-2 shadow-sm">
+            <span class="texto-bold">Total: </span> {{ montoAcumulado() | number: '1.2-2' }}€
+          </span>
+        </div>
+        <div class="vr mx-2 text-secondary opacity-50" style="height: 40px"></div>
+      }
+
+      <button class="btn btn-sm btn-outline-primary" (click)="abrirDetallesDomicilio()">
+        DETALLES
+      </button>
+    }
+  </div>
+</div>

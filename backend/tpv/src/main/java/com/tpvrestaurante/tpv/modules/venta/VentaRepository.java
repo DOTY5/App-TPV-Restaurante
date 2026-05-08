@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import com.tpvrestaurante.tpv.modules.venta.historial.VentaEstadisticasDto;
 import com.tpvrestaurante.tpv.modules.venta.historial.VentaHistorialDto;
 import com.tpvrestaurante.tpv.modules.venta.historial.VentaResumenMensualDto;
 
@@ -22,4 +23,6 @@ public interface VentaRepository extends JpaRepository<VentaEntity, Long> {
     @Query(value = "SELECT * FROM vista_resumen_mensual", nativeQuery = true)
     List<VentaResumenMensualDto> findHistorialAgrupado();
 
+    @Query("SELECT COUNT(v) as totalPedidos, SUM(v.montoTotal) as montoAcumulado FROM VentaEntity v WHERE v.pedido.referenciaId = :ref")
+    VentaEstadisticasDto getEstadisticasPorReferencia(@Param("ref") String ref);
 }

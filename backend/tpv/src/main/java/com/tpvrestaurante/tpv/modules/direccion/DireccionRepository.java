@@ -11,4 +11,8 @@ import com.tpvrestaurante.tpv.modules.direccion.join.DireccionCompletaDTO;
 public interface DireccionRepository extends JpaRepository<DireccionEntity, Integer> {
     @Query(value = "SELECT * FROM vista_direccion_completa", nativeQuery = true)
     List<DireccionCompletaDTO> getDireccionCompleta();
+
+    @Query(value = "SELECT * FROM vista_domicilio_completo WHERE telefono = :telefono", nativeQuery = true)
+    List<DireccionCompletaDTO> findAllDireccionesByTelefono(String telefono);
+
 }

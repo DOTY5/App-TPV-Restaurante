@@ -2,6 +2,7 @@ package com.tpvrestaurante.tpv.modules.venta;
 
 import org.springframework.web.bind.annotation.*;
 
+import com.tpvrestaurante.tpv.modules.venta.historial.VentaEstadisticasDto;
 import com.tpvrestaurante.tpv.modules.venta.historial.VentaHistorialDto;
 import com.tpvrestaurante.tpv.modules.venta.historial.VentaResumenMensualDto;
 
@@ -16,6 +17,11 @@ public class VentaController {
 
     public VentaController(VentaService vs) {
         this.ventaService = vs;
+    }
+
+    @GetMapping("/estadisticas/{ref}")
+    public VentaEstadisticasDto getEstadisticas(@PathVariable String ref) {
+        return ventaService.getEstadisticasReferencia(ref);
     }
     
     @GetMapping("/reporte/dia") 

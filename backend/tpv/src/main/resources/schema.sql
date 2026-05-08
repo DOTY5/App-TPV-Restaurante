@@ -286,6 +286,14 @@ SELECT
 FROM direccion d
 JOIN calle c ON d.calle_id = c.id;
 
+CREATE OR REPLACE VIEW vista_domicilio_completo AS
+SELECT 
+    dom.telefono,
+    v.*
+FROM domicilio dom
+JOIN vista_direccion_completa v ON dom.direccion_id = v.direccion_id;
+
+
 CREATE OR REPLACE VIEW vista_detalles_pedido AS
 SELECT 
     p.id AS pedido_id,

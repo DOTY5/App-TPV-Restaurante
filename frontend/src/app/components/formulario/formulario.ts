@@ -43,7 +43,8 @@ export class Formulario implements OnInit, AfterViewInit {
   ngOnInit() {
     const group: any = {};
     this.data.campos.forEach((c: any) => {
-      let valor = c.valorInicial || '';
+      let valor = c.valorInicial !== undefined ? c.valorInicial : '';
+      if (c.tipo === 'number' && (valor === '' || valor === 0)) valor = 0;
       if (c.tipo === 'fecha') valor = valor instanceof Date ? valor : new Date();
       group[c.nombre] = [valor, c.required ? Validators.required : null];
     });

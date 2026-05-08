@@ -23,6 +23,10 @@ public class DireccionService {
             .orElseThrow(() -> new RuntimeException("Dirección no encontrada"));
     }
 
+    public List<DireccionCompletaDTO> findByTelefono(String telefono) {
+        return repo.findAllDireccionesByTelefono(telefono);
+    }
+
     public List<DireccionDto> findAll() {
         return repo.findAll().stream()
             .map(mapper::toDto)

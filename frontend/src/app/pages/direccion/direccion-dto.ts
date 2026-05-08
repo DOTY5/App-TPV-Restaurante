@@ -15,6 +15,7 @@ export interface CalleDto {
 }
 
 export interface DireccionCompletaDTO {
+  telefono?: string;
   direccionId: number;
   viaTipo: string;
   nombreCalle: string;
