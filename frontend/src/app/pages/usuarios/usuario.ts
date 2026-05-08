@@ -4,10 +4,11 @@ import { UsuarioDto } from './usuario-dto';
 import { Formulario } from '../../components/formulario/formulario';
 import { Dialog } from '@angular/cdk/dialog';
 import { UsuarioService } from './usuario-service';
+import { Select } from "../../components/select/select";
 
 @Component({
   selector: 'app-usuarios',
-  imports: [BotonAtras],
+  imports: [BotonAtras, Select],
   templateUrl: './usuario.html',
   styleUrl: './usuario.css',
 })
@@ -53,25 +54,10 @@ export class Usuario {
 
   private obtenerCampos(u?: UsuarioDto) {
     return [
-      {
-        nombre: 'nombre',
-        label: 'Nombre Completo',
-        tipo: 'text',
-        valorInicial: u?.nombre,
-        required: true,
-      },
-      {
-        nombre: 'usuario',
-        label: 'Nombre de Usuario',
-        tipo: 'text',
-        valorInicial: u?.usuario,
-        required: true,
-      },
+      { nombre: 'nombre', label: 'Nombre Completo', tipo: 'text', valorInicial: u?.nombre, required: true, },
+      { nombre: 'usuario', label: 'Nombre de Usuario', tipo: 'text', valorInicial: u?.usuario, required: true, },
       { nombre: 'contrasena', label: 'Contraseña', tipo: 'text', required: !u },
-      {
-        nombre: 'rol',
-        label: 'Rol del Sistema',
-        tipo: 'select',
+      { nombre: 'rol', label: 'Rol del Sistema', tipo: 'select', 
         valorInicial: u?.rol || 'CAMARERO',
         opciones: ['ADMIN', 'CAMARERO', 'COCINA', 'REPARTIDOR'],
         required: true,
@@ -129,6 +115,18 @@ export class Usuario {
         this.cargarUsuarios();
       },
       error: (err) => console.error('Error al actualizar usuario:', err),
+    });
+  }
+
+  actualizarSeleccion(id: any) {
+    const idNumerico = Number(id);
+    if (!idNumerico) return;
+
+    this.service.activar(idNumerico).subscribe({
+      next: (u) => {
+        this.usuarioSeleccionado.set(u);
+        this.cargarUsuarios();
+      },
     });
   }
 }

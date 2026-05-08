@@ -17,6 +17,9 @@ export class Calendario {
   @Input() hora = 12;
   @Input() minuto = 0;
 
+  @Input() ancho: string = '140px';
+  @Input() offsetX: number = -50;
+
   @Input() config = {
     verCalendario: true,
     verTiempo: true,
@@ -30,7 +33,6 @@ export class Calendario {
   @Output() navegarMes = new EventEmitter<number>();
   @Output() navegarAnio = new EventEmitter<number>();
   @Output() tiempoCambiado = new EventEmitter<{ hora: number; minuto: number }>();
-  // Nuevo Output para formato SQL (H2)
   @Output() fechaSeleccionada = new EventEmitter<string>();
 
   isOpen = signal(false);

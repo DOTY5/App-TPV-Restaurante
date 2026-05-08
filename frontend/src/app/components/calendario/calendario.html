@@ -8,7 +8,7 @@
   <button
     type="button"
     class="btn btn-outline-primary fw-bold"
-    style="min-width: 140px"
+    [style.width]="ancho"
     cdkOverlayOrigin
     #trigger="cdkOverlayOrigin"
     (click)="isOpen.set(!isOpen())"
@@ -47,7 +47,7 @@
   cdkConnectedOverlay
   [cdkConnectedOverlayOrigin]="trigger"
   [cdkConnectedOverlayOpen]="isOpen()"
-  [cdkConnectedOverlayOffsetX]="-50"
+  [cdkConnectedOverlayOffsetX]="offsetX"
   (backdropClick)="isOpen.set(false)"
   [cdkConnectedOverlayHasBackdrop]="true"
   backdropClass="cdk-overlay-transparent-backdrop"

@@ -60,6 +60,7 @@ export class Reserva implements OnInit {
         tipo: 'fecha',
         nombre: 'fecha',
         label: 'Fecha y Hora',
+        ancho: '450px',
         valorInicial: r?.fecha ? new Date(r.fecha) : new Date(),
         cols: 12,
       },

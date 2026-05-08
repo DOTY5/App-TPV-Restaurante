@@ -41,6 +41,8 @@
           @if (campo.tipo === 'fecha') {
             @let f = getFecha(campo.nombre);
             <app-calendario
+              [ancho]="campo.ancho || '220px'"
+              [offsetX]="campo.offsetX ?? 50"
               [config]="{ verCalendario: true, verMes: true, verAnio: true, verTiempo: true }"
               [flechas]="false"
               [dias]="generarDiasMes(campo.nombre)"
@@ -60,7 +62,7 @@
           @if (campo.tipo === 'select') {
             <app-select
               [items]="campo.opciones"
-              [ancho]="'200px'"
+              [ancho]="campo.ancho || '200px'"
               [seleccionado]="form.get(campo.nombre)?.value"
               [etiquetaSeleccionada]="obtenerEtiquetaSelect(campo)"
               (cambioValor)="form.get(campo.nombre)?.setValue($event)"

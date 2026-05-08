@@ -23,8 +23,18 @@ export class Select {
 
   isOpen = false;
 
+  obtenerEtiqueta(item: any): string {
+    if (item === null || item === undefined) return '';
+
+    if (typeof item === 'object')
+      return item.nombre ?? item.label ?? item.valor ?? JSON.stringify(item);
+
+    return item.toString();
+  }
+
   seleccionar(item: any) {
     const valor = item.id !== undefined ? item.id : item.valor !== undefined ? item.valor : item;
+
     this.cambioValor.emit(valor);
     this.isOpen = false;
   }

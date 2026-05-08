@@ -85,6 +85,7 @@ export class Direccion implements OnInit {
               label: 'Tipo',
               tipo: 'select',
               required: true,
+              ancho: '150px',
               opciones: [
                 { label: '- Seleccione -', valor: '' },
                 'Calle',
@@ -116,6 +117,7 @@ export class Direccion implements OnInit {
         nombre: 'calleId',
         label: 'Calle / Vía',
         tipo: 'select',
+        ancho: '350px',
         valorInicial: d?.direccionId
           ? this.listaCalles().find((c) => c.nombre === d.nombreCalle)?.id
           : d?.calleId || '',

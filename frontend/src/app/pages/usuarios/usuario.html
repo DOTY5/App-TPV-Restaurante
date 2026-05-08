@@ -17,15 +17,15 @@
             </button>
 
             <div class="search-container">
-              <select
-                class="form-select"
-                (change)="onUsuarioChange($event)"
-                [value]="usuarioSeleccionado()?.id"
-              >
-                @for (u of listaUsuarios(); track u.id) {
-                  <option [value]="u.id">{{ u.nombre }}</option>
-                }
-              </select>
+              <div style="min-width: 250px" class="bg-light fw-bold rounded">
+                <app-select
+                  [items]="listaUsuarios()"
+                  [ancho]="'250px'"
+                  [seleccionado]="usuarioSeleccionado()?.id"
+                  [etiquetaSeleccionada]="usuarioSeleccionado()?.nombre || 'Seleccionar usuario...'"
+                  (cambioValor)="actualizarSeleccion($event)"
+                ></app-select>
+              </div>
             </div>
           </div>
         </div>
