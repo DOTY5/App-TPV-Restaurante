@@ -1,0 +1,38 @@
+<div class="position-relative" [style.width]="ancho">
+  <input
+    #inputRef
+    type="text"
+    class="form-control form-control-lg fw-bold border-primary shadow-sm"
+    cdkOverlayOrigin
+    #trigger="cdkOverlayOrigin"
+    [placeholder]="placeholder"
+    [value]="filtro()"
+    (input)="onInput($event)"
+    (focus)="onFocus()"
+    (click)="onFocus()"
+    autocomplete="off"
+  />
+
+  <ng-template
+    cdkConnectedOverlay
+    [cdkConnectedOverlayOrigin]="trigger"
+    [cdkConnectedOverlayOpen]="isOpen() && itemsFiltrados().length > 0"
+    (backdropClick)="isOpen.set(false)"
+    [cdkConnectedOverlayHasBackdrop]="true"
+    [cdkConnectedOverlayBackdropClass]="'cdk-overlay-transparent-backdrop'"
+  >
+    <div class="dropdown-menu show shadow border-primary p-0" [style.width]="ancho">
+      <cdk-virtual-scroll-viewport itemSize="40" style="height: 200px; width: 100%">
+        <button
+          type="button"
+          *cdkVirtualFor="let item of itemsFiltrados()"
+          class="dropdown-item text-start fw-bold text-truncate"
+          (click)="seleccionar(item)"
+          style="height: 40px; line-height: 40px"
+        >
+          {{ obtenerEtiqueta(item) }}
+        </button>
+      </cdk-virtual-scroll-viewport>
+    </div>
+  </ng-template>
+</div>

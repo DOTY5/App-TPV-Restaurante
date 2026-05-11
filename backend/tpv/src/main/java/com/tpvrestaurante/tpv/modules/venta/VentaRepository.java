@@ -23,6 +23,9 @@ public interface VentaRepository extends JpaRepository<VentaEntity, Long> {
     @Query(value = "SELECT * FROM vista_resumen_mensual", nativeQuery = true)
     List<VentaResumenMensualDto> findHistorialAgrupado();
 
-    @Query("SELECT COUNT(v) as totalPedidos, SUM(v.montoTotal) as montoAcumulado FROM VentaEntity v WHERE v.pedido.referenciaId = :ref")
+    @Query("SELECT COUNT(v) as totalPedidos, " +
+        "SUM(v.montoTotal) as montoAcumulado, " +
+        "MAX(v.fechaEmision) as ultimoPedido " +
+        "FROM VentaEntity v WHERE v.pedido.referenciaId = :ref")
     VentaEstadisticasDto getEstadisticasPorReferencia(@Param("ref") String ref);
 }

@@ -24,7 +24,6 @@ import { Formulario } from '../../components/formulario/formulario';
 import { TransaccionDto, VentaDto } from '../ventas/venta-dto';
 import { CobroService } from '../../services/cobro-service';
 import { Pedido } from '../pedido/pedido';
-import { Observable, of, switchMap, throwError } from 'rxjs';
 
 export interface CobroRequest {
   pedido: PedidoDto;
@@ -121,7 +120,11 @@ export class Detalle implements OnInit, OnDestroy {
 
   eliminarPedidoCompleto() {
     const dialogRef = this.dialog.open<boolean>(Ventana, {
-      data: { title: 'Eliminar Pedido', message: '¿Deseas eliminar el pedido de la tabla cache?', btnClass: 'btn-danger', },
+      data: {
+        title: 'Eliminar Pedido',
+        message: '¿Deseas eliminar el pedido de la tabla cache?',
+        btnClass: 'btn-danger',
+      },
     });
 
     dialogRef.closed.subscribe((result) => {
@@ -224,8 +227,8 @@ export class Detalle implements OnInit, OnDestroy {
         titulo: 'Finalizar Venta',
         campos: [
           { nombre: 'pagoEfectivo', label: 'Efectivo', tipo: 'number', valorInicial: totalAPagar, required: true, },
-          { nombre: 'pagoTarjeta', label: 'Tarjeta', tipo: 'number', required: true, },
-          { nombre: 'pagoOtro', label: 'Otros', tipo: 'number', valorInicial: 0.0, required: true, },
+          { nombre: 'pagoTarjeta', label: 'Tarjeta', tipo: 'number', required: true },
+          { nombre: 'pagoOtro', label: 'Otros', tipo: 'number', valorInicial: 0.0, required: true },
         ],
       },
     });
@@ -243,69 +246,27 @@ export class Detalle implements OnInit, OnDestroy {
 
     if (efe + tar + otr < total) return alert('Monto insuficiente');
 
-    const datosExtra = this.cabeceraPedido()?.getDatosActuales() || {};
+    const tipoFinal =
+      this.tipoPedido().toUpperCase() === 'COMER' ? 'MESA' : this.tipoPedido().toUpperCase();
+
+    const cobroRequest: CobroRequest = {
+      pedido: { usuarioId: 1, tipoServicio: tipoFinal, referenciaId: this.idPedido(), },
+      venta: { montoTotalBruto: total, tipoServicio: tipoFinal, },
+      transaccion: { pagoEfectivo: efe, pagoTarjeta: tar, pagoOtro: otr, referencia: 'efectivo', },
+    };
 
     this.cargando.set(true);
-
-    this.prepararCacheParaCobro(this.tipoPedido(), this.idPedido(), { ...datos, ...datosExtra })
-      .pipe(
-        switchMap(() => {
-          const tipoFinal =
-            this.tipoPedido().toUpperCase() === 'COMER' ? 'MESA' : this.tipoPedido().toUpperCase();
-
-          const cobroRequest: CobroRequest = {
-            pedido: { usuarioId: 1, tipoServicio: tipoFinal as any, referenciaId: this.idPedido(), },
-            venta: { montoTotalBruto: total, tipoServicio: tipoFinal as any, },
-            transaccion: { pagoEfectivo: efe, pagoTarjeta: tar, pagoOtro: otr, referencia: 'Venta TPV', },
-          };
-          return this.cobroService.procesarCobro(cobroRequest);
-        }),
-      )
-      .subscribe({
-        next: () => {
-          this.cargando.set(false);
-          this.router.navigate(['/caja']);
-        },
-        error: (err) => {
-          this.cargando.set(false);
-          console.error('Error en cobro:', err);
-          alert(err.message || 'Error en el cobro');
-        },
-      });
-  }
-
-  prepararCacheParaCobro(tipo: string, ref: string, datos: any): Observable<any> {
-    const tipoUpper = tipo.toUpperCase();
-
-    switch (tipoUpper) {
-      case 'COMER':
-      case 'MESA':
-        return this.pedidoService.upsertComer(
-          { mesa: Number(ref), nPersonas: Number(datos.nPersonas) || 1, horaTerminado: new Date() },
-          true,
-        );
-
-      case 'DOMICILIO':
-        if (!datos.direccionId) {
-          return throwError(
-            () => new Error('La dirección es obligatoria para pedidos a domicilio'),
-          );
-        }
-
-        return this.pedidoService.upsertDomicilio(
-          { telefono: ref, direccionId: Number(datos.direccionId), detalles: datos.detalles || '', horaDeseada: datos.horaDeseada || new Date(), },
-          true,
-        );
-
-      case 'RECOGER':
-        return this.pedidoService.upsertRecoger(
-          { nTicket: Number(ref), nombre: datos.nombre || 'Cliente', horaRecogida: new Date() },
-          true,
-        );
-
-      default:
-        return of(null);
-    }
+    this.cobroService.procesarCobro(cobroRequest).subscribe({
+      next: () => {
+        this.cargando.set(false);
+        this.router.navigate(['/caja']);
+      },
+      error: (err) => {
+        this.cargando.set(false);
+        console.error('Error:', err);
+        alert('Hubo un error al procesar el pago.');
+      },
+    });
   }
 
   imprimir() {

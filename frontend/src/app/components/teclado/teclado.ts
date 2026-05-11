@@ -54,7 +54,7 @@ export class Teclado {
       activo instanceof HTMLTextAreaElement ||
       activo instanceof HTMLSelectElement;
 
-    const acciones: Record<string, string> = { Enter: 'OK', c: 'C', C: 'C' };
+    const acciones: Record<string, string> = { Enter: 'OK' };
     const tecla = event.key;
     const esNumero = /^\d$/.test(tecla);
     const accion = acciones[tecla];

@@ -75,6 +75,10 @@ export class PedidoService {
     return this.api.delete<void>(`${this.getPath(tipoFinal as any, true)}/${id}`);
   }
 
+  getDireccionFrecuente(telefono: string): Observable<number | null> {
+    return this.api.get<number | null>(`domicilio/frecuente/${telefono}`);
+  }
+
   // --- PROCESO DE VENTA ---
   finalizarVenta(payload: any): Observable<void> {
     return this.api.post<void>('pedidos/finalizar', payload);

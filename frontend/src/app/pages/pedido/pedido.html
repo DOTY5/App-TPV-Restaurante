@@ -1,53 +1,97 @@
-<div class="d-flex justify-content-between align-items-center w-100 mb-4 px-3">
-  <div class="d-flex align-items-center gap-2">
+<div class="d-flex justify-content-between align-items-center w-100 mb-4 px-3 bg-white">
+  <div class="d-flex align-items-center gap-3">
     <span class="badge bg-secondary fs-5 px-3">Pedido {{ tipo() }}</span>
     <span class="badge bg-primary fs-5 px-3"># {{ id() }}</span>
   </div>
 
-  <div class="ms-auto d-flex align-items-center gap-3">
+  <div class="ms-auto d-flex align-items-center gap-4">
     @if (tipo().toUpperCase() === 'MESA') {
-      <div class="d-flex align-items-center gap-2">
-        <span class="text-secondary small fw-bold">PERSONAS:</span>
+      <div class="input-group shadow-sm" style="width: 400px">
+        <span class="input-group-text bg-light text-secondary small fw-bold"
+          >NUMERO DE PERSONAS</span
+        >
         <input
           type="number"
-          class="form-control form-control-sm text-center"
-          style="width: 60px"
+          class="form-control text-center fw-bold"
           [value]="datosMesa().nPersonas"
           (input)="updateField('mesa', 'nPersonas', $event)"
+          min="1"
         />
       </div>
     }
 
     @if (tipo().toUpperCase() === 'RECOGER') {
-      <div class="d-flex align-items-center gap-2">
-        <span class="text-secondary small fw-bold">NOMBRE:</span>
+      <div class="input-group shadow-sm" style="width: 400px">
+        <span class="input-group-text bg-light text-secondary small fw-bold">CLIENTE</span>
         <input
           type="text"
-          class="form-control form-control-sm"
-          style="width: 150px"
+          class="form-control fw-bold"
           [value]="datosRecoger().nombre"
           (input)="updateField('rec', 'nombre', $event)"
+          placeholder="Nombre..."
         />
       </div>
     }
 
     @if (tipo().toUpperCase() === 'DOMICILIO') {
-      @if (totalPedidos() > 0) {
-        <div class="d-flex gap-2">
-          <span class="badge stats-badge bg-neutral fs-4 px-3 py-2 shadow-sm">
-            <span class="texto-bold">Pedidos: </span> {{ totalPedidos() }}
-          </span>
+      <div class="d-flex align-items-center gap-3">
+        @if (totalPedidos() > 0) {
+          <div class="d-flex align-items-center gap-4 me-4 pe-4 border-end">
+            <div class="text-center">
+              <small
+                class="text-muted d-block mb-1 fw-bold text-uppercase"
+                style="font-size: 0.7rem; letter-spacing: 0.5px"
+                >Último pedido</small
+              >
+              <span class="fw-bold text-primary fs-5">
+                {{ ultimoPedido() ? (ultimoPedido() | date: 'dd/MM/yyyy') : '---' }}
+              </span>
+            </div>
 
-          <span class="badge stats-badge fs-4 px-3 py-2 shadow-sm">
-            <span class="texto-bold">Total: </span> {{ montoAcumulado() | number: '1.2-2' }}€
-          </span>
+            <div class="text-center">
+              <small
+                class="text-muted d-block mb-1 fw-bold text-uppercase"
+                style="font-size: 0.7rem; letter-spacing: 0.5px"
+                >Historial</small
+              >
+              <span class="fw-bold fs-5 px-3">{{ totalPedidos() }} Pedidos</span>
+            </div>
+
+            <div class="text-center">
+              <small
+                class="text-muted d-block mb-1 fw-bold text-uppercase"
+                style="font-size: 0.7rem; letter-spacing: 0.5px"
+                >Consumo</small
+              >
+              <span class="fw-bold text-success fs-5">
+                {{ montoAcumulado() | number: '1.2-2' }}<small class="ms-1">€</small>
+              </span>
+            </div>
+          </div>
+        }
+
+        <div class="d-flex align-items-center gap-2">
+          @if (direccionSeleccionadaTexto()) {
+            <div class="bg-light border rounded px-3 py-2 d-flex align-items-center shadow-sm">
+              <i class="bi bi-geo-alt-fill text-danger me-2"></i>
+              <span class="small fw-bold text-dark">{{ direccionSeleccionadaTexto() }}</span>
+            </div>
+          } @else {
+            <div class="bg-light border border-warning rounded px-3 py-2 d-flex align-items-center">
+              <i class="bi bi-exclamation-circle-fill text-warning me-2"></i>
+              <span class="small fw-bold text-muted text-uppercase">Sin dirección</span>
+            </div>
+          }
+
+          <button
+            class="btn btn-primary px-4 fw-bold shadow-sm"
+            (click)="abrirDetallesDomicilio()"
+            style="border-radius: 8px"
+          >
+            <i class="bi bi-pencil-square me-1"></i> DETALLES
+          </button>
         </div>
-        <div class="vr mx-2 text-secondary opacity-50" style="height: 40px"></div>
-      }
-
-      <button class="btn btn-sm btn-outline-primary" (click)="abrirDetallesDomicilio()">
-        DETALLES
-      </button>
+      </div>
     }
   </div>
 </div>

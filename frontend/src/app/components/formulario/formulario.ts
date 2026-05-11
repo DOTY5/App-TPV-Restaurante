@@ -14,11 +14,12 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
 import { Calendario } from '../calendario/calendario';
 import { Select } from '../select/select';
+import { Buscador } from '../buscador/buscador';
 
 @Component({
   selector: 'app-formulario',
   standalone: true,
-  imports: [ReactiveFormsModule, DragDropModule, CommonModule, Calendario, Select],
+  imports: [ReactiveFormsModule, DragDropModule, CommonModule, Calendario, Select, Buscador],
   templateUrl: './formulario.html',
   styleUrl: './formulario.css',
 })
@@ -112,5 +113,18 @@ export class Formulario implements OnInit, AfterViewInit {
     });
 
     this.ref.close(payload);
+  }
+
+  obtenerEtiquetaBuscador(campo: any): string {
+    const valor = this.form.get(campo.nombre)?.value;
+    if (!valor && valor !== 0) return campo.placeholder;
+
+    const opt = campo.opciones?.find((o: any) => (o.direccionId ?? o.id ?? o.valor ?? o) === valor);
+
+    if (opt) {
+      if (opt.viaTipo) return `${opt.viaTipo} ${opt.nombreCalle}, ${opt.numero}`;
+      return opt.nombre || opt.label || opt;
+    }
+    return valor;
   }
 }

@@ -22,6 +22,12 @@ public class DomicilioController {
         return service.findById(id);
     }
 
+    @GetMapping("/frecuente/{telefono}")
+    public Integer getMostUsedDireccionId(@PathVariable String telefono) {
+        return service.findMostUsedDireccionId(telefono);
+    }
+
+
     @PostMapping
     public DomicilioDto create(@RequestBody DomicilioDto dto) {
         return service.save(dto);

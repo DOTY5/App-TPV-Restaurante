@@ -23,6 +23,11 @@ public class DomicilioService {
                 .orElseThrow(() -> new RuntimeException("Domicilio no encontrado"));
     }
 
+    public Integer findMostUsedDireccionId(String telefono) {
+        return repository.findMostUsedDireccionId(telefono).orElse(null);
+    }
+
+
     public DomicilioDto save(DomicilioDto dto) {
         return mapper.toDto(repository.save(mapper.toEntity(dto)));
     }

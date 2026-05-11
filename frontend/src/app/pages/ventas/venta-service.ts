@@ -67,8 +67,10 @@ export class VentaService {
   }
 
   getEstadisticas(ref: string) {
-    return this.api.get<{ totalPedidos: number; montoAcumulado: number }>(
-      `ventas/estadisticas/${ref}`,
-    );
+    return this.api.get<{
+      totalPedidos: number;
+      montoAcumulado: number;
+      ultimoPedido: string;
+    }>(`ventas/estadisticas/${ref}`);
   }
 }

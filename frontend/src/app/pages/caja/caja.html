@@ -63,11 +63,12 @@
         <span class="badge bg-secondary px-2 py-1">{{ empresaActiva()?.telefono }}</span>
       </div>
 
-      <div>
-        <button class="btn btn-sm btn-primary py-0 px-2" (click)="crearRecoger()">
+      <div class="mb-3">
+        <button class="btn btn-lg btn-primary w-100 shadow-sm" (click)="crearRecoger()">
           Generar Ticket
         </button>
       </div>
+
       <app-teclado (onOk)="gestionarOk($event)" />
 
       <div class="usuario-banner">

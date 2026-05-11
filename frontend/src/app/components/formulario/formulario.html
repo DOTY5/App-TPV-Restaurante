@@ -43,7 +43,12 @@
             <app-calendario
               [ancho]="campo.ancho || '220px'"
               [offsetX]="campo.offsetX ?? 50"
-              [config]="{ verCalendario: true, verMes: true, verAnio: true, verTiempo: true }"
+              [config]="{
+                verCalendario: campo.verCalendario ?? true,
+                verTiempo: campo.verTiempo ?? true,
+                verMes: campo.verMes ?? true,
+                verAnio: campo.verAnio ?? true,
+              }"
               [flechas]="false"
               [dias]="generarDiasMes(campo.nombre)"
               [diaActual]="f.getDate()"
@@ -67,6 +72,17 @@
               [etiquetaSeleccionada]="obtenerEtiquetaSelect(campo)"
               (cambioValor)="form.get(campo.nombre)?.setValue($event)"
             ></app-select>
+          }
+
+          @if (campo.tipo === 'buscador') {
+            <app-buscador
+              [items]="campo.opciones"
+              [ancho]="campo.ancho || '100%'"
+              [seleccionado]="form.get(campo.nombre)?.value"
+              [placeholder]="campo.placeholder || 'Escribe para buscar...'"
+              [etiquetaSeleccionada]="obtenerEtiquetaBuscador(campo)"
+              (cambioValor)="form.get(campo.nombre)?.setValue($event)"
+            ></app-buscador>
           }
 
           @if (campo.tipo === 'boton') {

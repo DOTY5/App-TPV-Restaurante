@@ -14,7 +14,7 @@
     (click)="isOpen.set(!isOpen())"
   >
     @if (config.verTiempo) {
-      {{ hora | number: '2.0' }}:{{ minuto | number: '2.0' }}
+      {{ hora | number: '2.0-0' }}:{{ minuto | number: '2.0-0' }}
       @if (config.verCalendario || config.verMes || config.verAnio) {
         /
       }
@@ -113,7 +113,7 @@
 
     @if (config.verTiempo) {
       <div [class.border-top]="config.verCalendario" class="pt-2">
-        <h6 class="dropdown-header text-center mb-2 text-primary fw-bold">Hora de la Reserva</h6>
+        <h6 class="dropdown-header text-center mb-2 text-primary fw-bold">Hora</h6>
         <div class="d-flex justify-content-center align-items-center gap-2">
           <ng-container *ngTemplateOutlet="spin; context: { val: hora, t: 'h' }"></ng-container>
           <span class="fw-bold fs-4">:</span>
