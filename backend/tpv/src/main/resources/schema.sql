@@ -309,3 +309,31 @@ SELECT
     pd.subtotal
 FROM pedido p
 JOIN pedido_detalle pd ON p.id = pd.pedido_id;
+
+CREATE OR REPLACE VIEW vista_ticket AS
+SELECT 
+    e.nombre, 
+    e.nif, 
+    e.direccion, 
+    e.telefono,
+    v.n_ticket, 
+    v.fecha_emision AS fecha,
+    p.referencia_id, 
+    p.tipo_servicio,
+    CASE 
+        WHEN p.tipo_servicio = 'MESA' THEN (SELECT n_personas FROM comer WHERE mesa = CAST(p.referencia_id AS INT) LIMIT 1)
+        ELSE NULL 
+    END AS n_personas,
+    pd.cantidad AS ud, 
+    pd.precio_unitario AS precio, 
+    pd.nombre_producto AS concepto, 
+    pd.subtotal AS suma,
+    v.monto_total AS total, 
+    v.iva, 
+    v.monto_subtotal AS base, 
+    v.monto_impuesto AS cuota
+FROM venta v
+JOIN pedido p ON v.pedido_id = p.id
+JOIN pedido_detalle pd ON p.id = pd.pedido_id
+CROSS JOIN empresa e
+WHERE e.activa = TRUE;

@@ -5,6 +5,8 @@ import { CommonModule } from '@angular/common';
 import { VentaService } from '../venta-service';
 import { SelectorFechas } from '../../../components/selector-fechas/selector-fechas';
 import { ActivatedRoute } from '@angular/router';
+import { Dialog } from '@angular/cdk/dialog';
+import { Ticket } from '../../../components/ticket/ticket';
 
 @Component({
   selector: 'app-dia',
@@ -14,12 +16,15 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class Dia implements OnInit {
   public service = inject(VentaService);
+  private dialog = inject(Dialog);
 
   private route = inject(ActivatedRoute);
 
   public anioUrl = new Date().getFullYear();
   public mesUrl = String(new Date().getMonth() + 1).padStart(2, '0');
   public diaUrl = new Date().getDate();
+
+  indiceSeleccionado: number | null = null;
 
   ngOnInit() {
     const params = this.route.snapshot.queryParams;
@@ -59,5 +64,26 @@ export class Dia implements OnInit {
     }
     const formato = tipo.charAt(0).toUpperCase() + tipo.substring(1).toLowerCase();
     return `${formato} ${venta.referenciaId}`;
+  }
+
+  manejarClic(venta: VentaDto, index: number) {
+    if (this.indiceSeleccionado === index) {
+      this.abrirDetalle(venta);
+    } else {
+      this.indiceSeleccionado = index;
+    }
+  }
+
+  abrirDetalle(venta: VentaDto) {
+    this.dialog.open(Ticket, {
+      data: {
+        pedidoId: venta.pedidoId || venta.id,
+        nTicket: venta.nTicket,
+        total: venta.montoTotalBruto,
+        fecha: venta.fechaEmision,
+        referenciaId: venta.referenciaId,
+        nPersonas: (venta as any).nPersonas,
+      },
+    });
   }
 }

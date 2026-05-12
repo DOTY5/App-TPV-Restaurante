@@ -24,6 +24,9 @@ import { Formulario } from '../../components/formulario/formulario';
 import { TransaccionDto, VentaDto } from '../ventas/venta-dto';
 import { CobroService } from '../../services/cobro-service';
 import { Pedido } from '../pedido/pedido';
+import { TicketService } from '../../components/ticket/ticket-service';
+import { TicketDto } from '../../components/ticket/ticket-dto';
+import { PerfilService } from '../perfil/perfil-service';
 
 export interface CobroRequest {
   pedido: PedidoDto;
@@ -46,7 +49,9 @@ export class Detalle implements OnInit, OnDestroy {
   private pedidoService = inject(PedidoService);
   private detalleService = inject(DetalleService);
   private productoService = inject(ProductoService);
+  private perfilService = inject(PerfilService);
   private cobroService = inject(CobroService);
+  private ticketService = inject(TicketService);
 
   idPedido = signal<string>('');
   tipoPedido = signal<string>('');
@@ -54,6 +59,7 @@ export class Detalle implements OnInit, OnDestroy {
   cargando = signal<boolean>(true);
   guardando = signal<boolean>(false);
   productoActual = signal<DetalleDto | null>(null);
+  ticket = signal<TicketDto | null>(null);
 
   total = computed(() => this.productos().reduce((acc, item) => acc + (item.subtotal || 0), 0));
 
@@ -220,21 +226,85 @@ export class Detalle implements OnInit, OnDestroy {
   }
 
   cobrar() {
-    const totalAPagar = this.total();
+    const total = this.total();
+    let dialogRef: any;
 
-    const dialogRef = this.dialog.open(Formulario, {
+    dialogRef = this.dialog.open(Formulario, {
       data: {
-        titulo: 'Finalizar Venta',
+        title: 'Finalizar Venta',
         campos: [
-          { nombre: 'pagoEfectivo', label: 'Efectivo', tipo: 'number', valorInicial: totalAPagar, required: true, },
-          { nombre: 'pagoTarjeta', label: 'Tarjeta', tipo: 'number', required: true },
-          { nombre: 'pagoOtro', label: 'Otros', tipo: 'number', valorInicial: 0.0, required: true },
+          {
+            nombre: 'pagoEfectivo', label: 'Efectivo', tipo: 'number', valorInicial: 0,
+            required: true,
+            cols: 8
+          },
+          {
+            tipo: 'boton', labelBoton: 'Todo en Efectivo', clase: 'btn-outline-success mb-3',
+            callback: (f: any) => this.ejecutarCobroRapido(total, 0, 0, dialogRef),
+            cols: 4
+          },
+          {
+            nombre: 'pagoTarjeta', label: 'Tarjeta', tipo: 'number', valorInicial: 0,
+            required: true,
+            cols: 8
+          },
+          {
+            tipo: 'boton', labelBoton: 'Todo en Tarjeta', clase: 'btn-outline-primary mb-3',
+            callback: (f: any) => this.ejecutarCobroRapido(0, total, 0, dialogRef),
+            cols: 4
+          },
+          { 
+            nombre: 'pagoOtro', label: 'Otros', tipo: 'number', valorInicial: 0, 
+            required: true,
+            cols: 8
+          },
+          {
+            tipo: 'boton', labelBoton: 'Todo en Otros', clase: 'btn-outline-secondary mb-3',
+            callback: (f: any) => this.ejecutarCobroRapido(0, 0, total, dialogRef),
+            cols: 4
+          },
+          {
+            nombre: 'total', label: 'Total a Pagar', tipo: 'number', valorInicial: total,
+            readonly: true,
+          },
         ],
       },
     });
 
-    dialogRef.closed.subscribe((result) => {
+    dialogRef.closed.subscribe((result: any) => {
       if (result) this.procesarPago(result);
+    });
+  }
+
+  private ejecutarCobroRapido(efe: number, tar: number, otr: number, dialogRef: any) {
+    const cobroRequest: CobroRequest = {
+      pedido: {
+        usuarioId: 1,
+        tipoServicio: this.tipoPedido() as any,
+        referenciaId: this.idPedido(),
+      },
+      venta: { montoTotalBruto: this.total(), tipoServicio: this.tipoPedido() as any },
+      transaccion: {
+        pagoEfectivo: efe,
+        pagoTarjeta: tar,
+        pagoOtro: otr,
+        referencia: 'Cobro Rápido',
+      },
+    };
+
+    this.cargando.set(true);
+    this.cobroService.procesarCobro(cobroRequest).subscribe({
+      next: () => {
+        this.cargando.set(false);
+        dialogRef.close();
+        this.router.navigate(['/caja']);
+      },
+      error: (err) => {
+        this.cargando.set(false);
+        this.dialog.open(Ventana, {
+          data: { title: 'Error', message: 'Fallo al procesar el pago.', btnClass: 'btn-danger' },
+        });
+      },
     });
   }
 
@@ -250,14 +320,15 @@ export class Detalle implements OnInit, OnDestroy {
       this.tipoPedido().toUpperCase() === 'COMER' ? 'MESA' : this.tipoPedido().toUpperCase();
 
     const cobroRequest: CobroRequest = {
-      pedido: { usuarioId: 1, tipoServicio: tipoFinal, referenciaId: this.idPedido(), },
-      venta: { montoTotalBruto: total, tipoServicio: tipoFinal, },
-      transaccion: { pagoEfectivo: efe, pagoTarjeta: tar, pagoOtro: otr, referencia: 'efectivo', },
+      pedido: { usuarioId: 1, tipoServicio: tipoFinal, referenciaId: this.idPedido() },
+      venta: { montoTotalBruto: total, tipoServicio: tipoFinal },
+      transaccion: { pagoEfectivo: efe, pagoTarjeta: tar, pagoOtro: otr, referencia: 'efectivo' },
     };
 
     this.cargando.set(true);
     this.cobroService.procesarCobro(cobroRequest).subscribe({
       next: () => {
+        this.imprimir();
         this.cargando.set(false);
         this.router.navigate(['/caja']);
       },
@@ -270,6 +341,43 @@ export class Detalle implements OnInit, OnDestroy {
   }
 
   imprimir() {
-    window.print();
+    this.perfilService.getAll().subscribe({
+      next: (empresas) => {
+        const empresaActiva = empresas.find(e => e.activa) || empresas[0];
+
+        const tData: TicketDto = {
+          data: {
+            nombre: empresaActiva.nombre,
+            nif: empresaActiva.nif,
+            direccion: empresaActiva.direccion || '',
+            telefono: empresaActiva.telefono || '',
+            nTicket: `T-${Date.now()}`, 
+            fecha: new Date().toISOString(),
+            referenciaId: this.idPedido(),
+            tipoServicio: this.tipoPedido(),
+            nPersonas: this.cabeceraPedido()?.datosMesa().nPersonas || 1, 
+            total: this.total(),
+            iva: empresaActiva.ivaPorcentaje || 10,
+            base: this.total() / (1 + (empresaActiva.ivaPorcentaje || 10) / 100),
+            cuota: this.total() - (this.total() / (1 + (empresaActiva.ivaPorcentaje || 10) / 100))
+          },
+          detalles: this.productos().map(p => ({
+            ud: p.cantidad,
+            precio: p.precioUnitario,
+            concepto: p.nombreProducto,
+            suma: p.subtotal
+          }))
+        };
+
+        if (tData && (window as any).AppPrinter) {
+          const textoTicket = this.ticketService.generarTextoTicket(tData);
+
+          (window as any).AppPrinter.imprimirTicket(textoTicket);
+        }
+      },
+      error: () => {
+        console.error("No se pudo cargar los datos de la empresa para el ticket");
+      }
+    });
   }
 }

@@ -7,6 +7,7 @@ export interface VentaDto {
   montoImpuesto?: number;
   fechaEmision?: string;
 
+  pedidoId?: number;
   referenciaId?: string;
   tipoServicio: string;
   pagoEfectivo?: number;

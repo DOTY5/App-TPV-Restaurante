@@ -1,0 +1,18 @@
+.ticket-container {
+  width: 480px; /* Base para el cálculo de los 576 puntos */
+  color: #000;
+  line-height: 1.2;
+  font-size: 14px;
+  background-color: white;
+  padding: 0;
+}
+
+.border-dashed {
+  border-top: 1px dashed #000 !important;
+}
+
+@media print {
+  .d-print-none {
+    display: none !important;
+  }
+}

@@ -47,7 +47,8 @@ export class Formulario implements OnInit, AfterViewInit {
       let valor = c.valorInicial !== undefined ? c.valorInicial : '';
       if (c.tipo === 'number' && (valor === '' || valor === 0)) valor = 0;
       if (c.tipo === 'fecha') valor = valor instanceof Date ? valor : new Date();
-      group[c.nombre] = [valor, c.required ? Validators.required : null];
+      const control = [valor, c.required ? Validators.required : null];
+      group[c.nombre] = c.readonly ? { value: valor, disabled: true } : control;
     });
     this.form = this.fb.group(group);
   }

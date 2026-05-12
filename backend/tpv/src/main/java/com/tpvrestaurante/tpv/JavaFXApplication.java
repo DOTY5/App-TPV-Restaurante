@@ -9,12 +9,17 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
+import netscape.javascript.JSObject;
+
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
+
+import com.tpvrestaurante.tpv.common.util.PrintService;
 
 public class JavaFXApplication extends Application {
 
     private ConfigurableApplicationContext context;
+    private final PrintService printService = new PrintService(); 
 
     @Override
     public void init() {
@@ -60,12 +65,24 @@ public class JavaFXApplication extends Application {
 
         engine.getLoadWorker().stateProperty().addListener((obs, oldState, newState) -> {
             if (newState == Worker.State.SUCCEEDED) {
-                engine.executeScript("window.SERVER_PORT = '" + port + "';");
+                JSObject window = (JSObject) engine.executeScript("window");
+                window.setMember("AppPrinter", printService);
+                System.out.println(">>> AppPrinter inyectado");
             }
+        });
+
+        engine.locationProperty().addListener((obs, oldLoc, newLoc) -> {
+            Platform.runLater(() -> {
+                try {
+                    JSObject window = (JSObject) engine.executeScript("window");
+                    window.setMember("AppPrinter", printService);
+                } catch (Exception e) {  }
+            });
         });
 
         engine.load("http://localhost:" + port);
         primaryStage.setScene(new Scene(webView, 1024, 768));
+        primaryStage.setMaximized(true);
         primaryStage.setTitle("Sistema TPV - Puerto: " + port);
         primaryStage.show();
 

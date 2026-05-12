@@ -42,6 +42,8 @@
       <div
         class="row g-0 data-row border-bottom text-center align-items-center px-3 bg-white"
         style="height: 50px"
+        [class.fila-activa]="indiceSeleccionado === $index"
+        (click)="manejarClic(venta, $index)"
       >
         <div class="col-1-5 text-truncate small text-muted">{{ venta.nTicket }}</div>
         <div class="col-1-5 text-truncate">{{ getEtiqueta(venta) }}</div>

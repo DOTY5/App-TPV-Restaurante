@@ -33,6 +33,7 @@
               [type]="campo.tipo"
               [formControlName]="campo.nombre"
               [placeholder]="campo.placeholder || ''"
+              [readOnly]="campo.readonly"
               class="form-control form-control-lg input-custom shadow-sm border-2 rounded-1"
               (keydown.enter)="manejarEnter($event, $index)"
             />

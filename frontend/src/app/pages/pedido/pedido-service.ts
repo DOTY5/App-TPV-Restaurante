@@ -65,7 +65,7 @@ export class PedidoService {
   }
 
   getVistaDetalles(id: string | number, cache = true): Observable<PedidoDetalleDto[]> {
-    const endpoint = cache ? 'detalles-cache/vista' : 'pedidos/vista';
+    const endpoint = cache ? 'detalles-cache/vista' : 'detalles/pedido';
     return this.api.get<PedidoDetalleDto[]>(`${endpoint}/${id}`);
   }
 

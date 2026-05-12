@@ -12,6 +12,7 @@
         >
         <input
           type="number"
+          min="1"
           class="form-control text-center fw-bold"
           [value]="datosMesa().nPersonas"
           (input)="updateField('mesa', 'nPersonas', $event)"
