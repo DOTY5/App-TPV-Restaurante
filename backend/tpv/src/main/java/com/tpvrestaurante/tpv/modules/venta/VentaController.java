@@ -46,7 +46,6 @@ public class VentaController {
         return ventaService.getHistorialRango(inicio, fin);
     }
 
-
     @GetMapping("/reporte/historial")
     public List<VentaHistorialDto> getHistorial() {
         return ventaService.getHistorial();

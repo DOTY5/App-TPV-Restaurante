@@ -17,8 +17,8 @@ MERGE INTO producto (id, nombre, precio, categoria_id, codigo, estado) KEY(id) V
 
 MERGE INTO empresa (id, nombre, nif, direccion, telefono, email, web, logo_url, iva_porcentaje, activa) 
 KEY(id) VALUES 
-(1, 'Tecnología Avanzada S.A.', 'A12345678', 'Calle Falsa 123, Madrid', '912345678', 'contacto@tecnologia.com', 'https://tecnologia.com', 'https://placeholder.com', 21.00, TRUE),
-(2, 'Alimentos del Sur SL', 'B98765432', 'Av. de la Constitución 45, Sevilla', '954001122', 'info@alimentosur.es', 'www.alimentosur.es', 'https://placeholder.com', 10.00, FALSE),
+(1, 'Tecnología Avanzada S.A.', 'A12345678', 'Calle Falsa 123, Madrid', '912345678', 'contacto@tecnologia.com', 'https://tecnologia.com', 'https://placeholder.com', 21.00, FALSE),
+(2, 'Alimentos del Sur SL', 'B98765432', 'Av. de la Constitución 45, Sevilla', '954001122', 'info@alimentosur.es', 'www.alimentosur.es', 'https://placeholder.com', 10.00, TRUE),
 (3, 'Consultoría Express', 'C55667788', 'Paseo de Gracia 10, Barcelona', '933445566', 'admin@consexpress.cat', 'www.consexpress.cat', 'https://placeholder.com', 4.00, FALSE);
 
 -- Inserción de 3 usuarios de prueba
@@ -57,7 +57,7 @@ KEY(calle_id, numero, piso_puerta) VALUES
 (5, 'Biblioteca Municipal', '55', 'Bajo B', '28014', 'Zona peatonal, acceso restringido');
 
 
-/*
+
 -- 1. CREAR CABECERAS DE PEDIDO (Con lógica de teléfono/referencia)
 MERGE INTO pedido (id, usuario_id, tipo_servicio, referencia_id, fecha)
 KEY(id)
@@ -107,4 +107,3 @@ FROM (
         CASE WHEN RAND() < 0.5 THEN 0.00 WHEN RAND() < 0.8 THEN monto_total ELSE ROUND(RAND() * monto_total, 2) END AS efe
     FROM venta
 ) v;
-*/

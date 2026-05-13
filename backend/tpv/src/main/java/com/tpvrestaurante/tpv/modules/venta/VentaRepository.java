@@ -20,7 +20,7 @@ public interface VentaRepository extends JpaRepository<VentaEntity, Long> {
     @Query(value = "SELECT * FROM vista_historial_ventas WHERE fecha_emision BETWEEN :inicio AND :fin ORDER BY fecha_emision ASC", nativeQuery = true)
     List<VentaHistorialDto> findHistorialPorRango(@Param("inicio") LocalDateTime inicio, @Param("fin") LocalDateTime fin);
 
-    @Query(value = "SELECT * FROM vista_resumen_mensual", nativeQuery = true)
+    @Query(value = "SELECT * FROM vista_resumen_mensual ORDER BY anio ASC, mes_num ASC", nativeQuery = true)
     List<VentaResumenMensualDto> findHistorialAgrupado();
 
     @Query("SELECT COUNT(v) as totalPedidos, " +

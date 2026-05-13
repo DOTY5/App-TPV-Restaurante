@@ -5,6 +5,7 @@ import { VentaService } from '../venta-service';
 import { VentaDto } from '../venta-dto';
 import { SelectorFechas } from '../../../components/selector-fechas/selector-fechas';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TicketService } from '../../../components/ticket/ticket-service';
 
 @Component({
   selector: 'app-anio',
@@ -14,7 +15,8 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrl: './anio.css',
 })
 export class Anio implements OnInit {
-  public service = inject(VentaService);
+  public ventaService = inject(VentaService);
+  public ticketService = inject(TicketService);
 
   private router = inject(Router);
   private route = inject(ActivatedRoute);
@@ -73,7 +75,7 @@ export class Anio implements OnInit {
       item.totalBruto += v.montoTotalBruto ?? 0;
       item.cantidadTickets++;
     });
-    return Array.from(mapa.values()).sort((a, b) => b.mesNum - a.mesNum);
+    return Array.from(mapa.values()).sort((a, b) => a.mesNum - b.mesNum);
   }
 
   private procesarVentas(data: any[]): any[] {
@@ -90,8 +92,8 @@ export class Anio implements OnInit {
 
   manejarCambioFecha(event: { anio: number }) {
     const fechaInicio = `${event.anio}-01-01`;
-    this.service.filtrarPorAnio(fechaInicio).subscribe((data) => {
-      this.service.datos.set(this.agruparVentasManual(data));
+    this.ventaService.filtrarPorAnio(fechaInicio).subscribe((data) => {
+      this.ventaService.datos.set(this.agruparVentasManual(data));
     });
   }
 
@@ -101,14 +103,61 @@ export class Anio implements OnInit {
     const anioActual = new Date().getFullYear();
     const fechaInicio = `${anioActual}-01-01`;
 
-    this.service.filtrarPorAnio(fechaInicio).subscribe((data) => {
-      this.service.datos.set(this.agruparVentasManual(data));
+    this.ventaService.filtrarPorAnio(fechaInicio).subscribe((data) => {
+      this.ventaService.datos.set(this.agruparVentasManual(data));
     });
   }
 
   cargarHistorial() {
-    this.service.getHistorialAgrupado().subscribe((data) => {
-      this.service.datos.set(this.procesarVentas(data));
+    this.ventaService.getHistorialAgrupado().subscribe((data) => {
+      this.ventaService.datos.set(this.procesarVentas(data));
     });
+  }
+
+  imprimir() {
+    const datos = this.ventaService.datos();
+    if (!datos || datos.length === 0) return;
+
+    const ancho = 48;
+    let t = '';
+
+    const centro = (txt: string) => {
+      const texto = txt || '';
+      return texto.padStart((ancho + texto.length) / 2).padEnd(ancho);
+    };
+
+    t += '>>>RESUMEN DE VENTAS\n\n';
+    t += centro(`Generado el: ${new Date().toLocaleString('es-ES')}`) + '\n';
+    t += '='.repeat(ancho) + '\n';
+
+    t += 'MES   TKS  EFECTIVO   TARJETA   OTROS      TOTAL\n';
+
+    let anioActual: string | null = null;
+
+    datos.forEach((resumen: any) => {
+      if (resumen.anio && resumen.anio !== anioActual) {
+        anioActual = resumen.anio;
+        t += centro('-'.repeat(21) + ` ${anioActual} ` + '-'.repeat(21)) + '\n';
+      } else if (resumen.anio == null) t += '-'.repeat(ancho) + '\n';
+
+      const mesAnio = `${resumen.mes.substring(0, 3)}`;
+      const tkts = `${resumen.cantidadTickets}`;
+      t += mesAnio + tkts.padStart(6);
+
+      const efe = resumen.totalEfectivo.toFixed(2).padStart(10);
+      const tar = resumen.totalTarjeta.toFixed(2).padStart(9);
+      const otr = resumen.totalOtro.toFixed(2).padStart(7);
+      const tot = resumen.totalPagado.toFixed(2).padStart(10);
+
+      t += `${efe} ${tar} ${otr} ${tot}\n`;
+    });
+
+    t += '='.repeat(ancho) + '\n';
+    const granTotal = datos.reduce((acc: number, r: any) => acc + r.totalPagado, 0);
+    t += `>>>TOTAL: ${granTotal.toFixed(2)}€\n\n`;
+    t += centro('*** FIN DEL REPORTE ***') + '\n';
+
+    if ((window as any).AppPrinter) (window as any).AppPrinter.imprimirTicket(t);
+    else console.log(t);
   }
 }

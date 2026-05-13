@@ -90,6 +90,57 @@ export class Mes implements OnInit {
       return acc.set(fecha, item);
     }, new Map<string, ResumenVentaDto>());
 
-    return [...mapa.values()].sort((a, b) => b.fecha.localeCompare(a.fecha));
+    return [...mapa.values()].sort((a, b) => a.fecha.localeCompare(b.fecha));
+  }
+
+  imprimir() {
+    const datos = this.service.datos();
+    if (!datos || datos.length === 0) return;
+
+    const ancho = 48;
+    let t = '';
+
+    const centro = (txt: string) => {
+      const texto = txt || '';
+      if (texto.length >= ancho) return texto.substring(0, ancho);
+      const espaciosFaltantes = ancho - texto.length;
+      const mitad = Math.floor(espaciosFaltantes / 2);
+      return ' '.repeat(mitad) + texto + ' '.repeat(espaciosFaltantes - mitad);
+    };
+
+    const primerRegistro = datos[0];
+    const fechaObjPrimer = new Date(primerRegistro.fecha);
+    const mesAnioTitulo = primerRegistro
+      ? `${fechaObjPrimer.toLocaleString('es-ES', { month: 'long' }).toUpperCase()} ${fechaObjPrimer.getFullYear()}`
+      : 'DEL MES';
+
+    t += `>>>RESUMEN DE ${mesAnioTitulo}\n\n`;
+    t += centro(`Generado el: ${new Date().toLocaleString('es-ES')}`) + '\n';
+    t += '='.repeat(ancho) + '\n';
+
+    t += 'DIA  TKS   EFECTIVO   TARJETA    OTROS     TOTAL\n';
+    t += '-'.repeat(ancho) + '\n';
+
+    datos.forEach((resumen: any) => {
+      const fechaObj = new Date(resumen.fecha);
+
+      const diaMes = fechaObj.toLocaleDateString('es-ES', { day: '2-digit' }).padStart(3);
+      const tksInfo = `${resumen.cantidadTickets}`.padStart(4);
+
+      const efe = resumen.totalEfectivo.toFixed(2).padStart(10);
+      const tar = resumen.totalTarjeta.toFixed(2).padStart(9);
+      const otr = resumen.totalOtro.toFixed(2).padStart(8);
+      const tot = resumen.totalPagado.toFixed(2).padStart(9);
+
+      t += `${diaMes} ${tksInfo} ${efe} ${tar} ${otr} ${tot}\n`;
+    });
+
+    const granTotal = datos.reduce((acc: number, r: any) => acc + r.totalPagado, 0);
+    t += '='.repeat(ancho) + '\n';
+    t += `>>>TOTAL: ${granTotal.toFixed(2)}€\n\n`;
+    t += centro('*** FIN DEL REPORTE ***') + '\n';
+
+    if ((window as any).AppPrinter) (window as any).AppPrinter.imprimirTicket(t);
+    else console.log(t);
   }
 }

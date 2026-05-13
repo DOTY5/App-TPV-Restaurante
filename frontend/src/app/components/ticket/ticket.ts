@@ -24,14 +24,12 @@ export class Ticket implements OnInit {
     });
   }
 
-  imprimirY() {
+  imprimir() {
     const tData = this.ticket();
-    if (tData && (window as any).AppPrinter) {
-      // Obtenemos el string formateado del servicio
+    if (tData) {
       const textoTicket = this.ticketService.generarTextoTicket(tData);
-
-      // Enviamos a la impresora
-      (window as any).AppPrinter.imprimirTicket(textoTicket);
+      if ((window as any).AppPrinter) (window as any).AppPrinter.imprimirTicket(textoTicket);
+      else console.log(textoTicket);
     }
     this.ref.close();
   }

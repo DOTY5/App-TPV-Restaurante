@@ -325,7 +325,7 @@ SELECT
         ELSE NULL 
     END AS n_personas,
     pd.cantidad AS ud, 
-    pd.precio_unitario AS precio, 
+    (pd.precio_unitario - pd.descuento) AS precio, 
     pd.nombre_producto AS concepto, 
     pd.subtotal AS suma,
     v.monto_total AS total, 

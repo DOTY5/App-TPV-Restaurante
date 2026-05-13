@@ -21,6 +21,10 @@
       >
         📅 Este año
       </button>
+
+      <button class="btn btn-outline-primary fw-bold" style="width: 180px" (click)="imprimir()">
+        Imprimir
+      </button>
     </div>
   </div>
 </div>
@@ -37,7 +41,7 @@
   </div>
 
   <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
-    @for (resumen of service.datos(); track $index) {
+    @for (resumen of ventaService.datos(); track $index) {
       <div
         class="row g-0 data-row border-bottom text-center align-items-center px-3"
         [class.fila-activa]="indiceSeleccionado === $index"

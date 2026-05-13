@@ -46,7 +46,7 @@ export class Pedido implements OnInit {
   direccionCompleta = signal<DireccionCompletaDTO[]>([]);
 
   datosMesa = signal<ComerDto>({ mesa: 0, nPersonas: 1 });
-  datosDomicilio = signal<DomicilioDto>({ telefono: '', direccionId: null });
+  datosDomicilio = signal<DomicilioDto>({ telefono: '', direccionId: null, detalles: '' });
   datosRecoger = signal<RecogerDto>({ nTicket: 0, nombre: '' });
 
   @Output() datosCambiados = new EventEmitter<any>();
@@ -78,12 +78,22 @@ export class Pedido implements OnInit {
 
         this.pedidoService.getDomicilio(id, true).subscribe((cache) => {
           if (cache && cache.direccionId) {
+            console.log(cache)
             this.datosDomicilio.set(cache);
             const fecha = cache.horaDeseada ? new Date(cache.horaDeseada) : new Date();
-            this.datosDomicilio.set({ ...cache, horaDeseada: fecha });
+            this.datosDomicilio.set({ ...cache, horaDeseada: fecha, detalles: cache.detalles});
+            console.log(cache)
           } else {
             this.pedidoService.getDireccionFrecuente(id).subscribe((dirId) => {
-              if (dirId) this.datosDomicilio.update((d) => ({ ...d, direccionId: dirId }));
+              if (dirId) {
+                const direccionFrecuente = this.direccionCompleta().find((d) => d.direccionId === dirId);
+                const notasDeLaDireccion = direccionFrecuente?.detalles || '';
+                this.datosDomicilio.update((d) => ({ 
+                  ...d, 
+                  direccionId: dirId, 
+                  detalles: notasDeLaDireccion
+                }));
+              }
             });
           }
           this.cargandoInicial = false;
@@ -181,7 +191,7 @@ export class Pedido implements OnInit {
                 },
               },
               {
-                nombre: 'horaDeseada', label: 'Hora', tipo: 'fecha', ancho: '530px', offsetX: '100',
+                nombre: 'horaDeseada', label: 'Hora esperada', tipo: 'fecha', ancho: '530px', offsetX: '100',
                 verCalendario: false, verMes: false, verAnio: false, 
                 required: true,
                 valorInicial: this.datosDomicilio().horaDeseada 
