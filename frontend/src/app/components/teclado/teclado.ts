@@ -98,9 +98,15 @@ export class Teclado {
       const interno = this.inputInterno?.nativeElement;
       if (interno) {
         interno.value = this.textoInterno();
-        interno.focus();
+
+        if (this.textoInterno().length > 0) {
+          setTimeout(() => {
+            interno.focus();
+          }, 0);
+        }
       }
     }
+    this.verificarDesenfoque();
   }
 
   limpiar() {
@@ -130,5 +136,6 @@ export class Teclado {
     const el = event.target as HTMLInputElement;
     this.textoInterno.set(el.value);
     this.recienSeleccionado.set(false);
+    this.verificarDesenfoque();
   }
 }

@@ -1,25 +1,24 @@
 <main class="container min-vh-100 d-flex align-items-center justify-content-center">
-  <!-- Agregamos justify-content-center para que el bloque de columnas no se pegue a los bordes -->
   <div class="row g-3 justify-content-center w-100">
-    <!-- Columna Izquierda (Ancho controlado) -->
+    <!-- Columna Izquierda -->
     <div class="col-md-3 col-lg-3 d-flex flex-column gap-3">
-      <a routerLink="/ventas" class="btn btn-secondary btn-fijo">Ventas [1]</a>
-      <a routerLink="/productos" class="btn btn-secondary btn-fijo">Productos [2]</a>
-      <a routerLink="/categorias" class="btn btn-secondary btn-fijo">Categorías [3]</a>
+      <button (click)="navegar('/ventas')" class="btn btn-secondary btn-fijo">Ventas [1]</button>
+      <button (click)="navegar('/productos')" class="btn btn-secondary btn-fijo">Productos [2]</button>
+      <button (click)="navegar('/categorias')" class="btn btn-secondary btn-fijo">Categorías [3]</button>
     </div>
 
     <!-- Columna Central -->
     <div class="col-md-3 col-lg-3 d-flex flex-column gap-3 justify-content-end">
-      <a routerLink="/usuarios" class="btn btn-secondary btn-fijo">Usuarios [4]</a>
-      <a routerLink="/caja" class="btn btn-secondary btn-fijo">Caja [Esc]</a>
-      <a routerLink="/perfil" class="btn btn-secondary btn-fijo">Perfil [5]</a>
+      <button (click)="navegar('/usuarios')" class="btn btn-secondary btn-fijo">Usuarios [4]</button>
+      <button (click)="navegar('/caja')" class="btn btn-secondary btn-fijo">Caja [Esc]</button>
+      <button (click)="navegar('/perfil')" class="btn btn-secondary btn-fijo">Perfil [5]</button>
     </div>
 
     <!-- Columna Derecha -->
     <div class="col-md-3 col-lg-3 d-flex flex-column gap-3">
-      <a routerLink="/reservas" class="btn btn-secondary btn-fijo">Reservas [6]</a>
-      <a routerLink="/clientes" class="btn btn-secondary btn-fijo">Clientes [7]</a>
-      <a routerLink="/direcciones" class="btn btn-secondary btn-fijo">Direcciones [8]</a>
+      <button (click)="navegar('/reservas')" class="btn btn-secondary btn-fijo">Reservas [6]</button>
+      <button (click)="navegar('/clientes')" class="btn btn-secondary btn-fijo">Clientes [7]</button>
+      <button (click)="navegar('/direcciones')" class="btn btn-secondary btn-fijo">Direcciones [8]</button>
     </div>
   </div>
 </main>

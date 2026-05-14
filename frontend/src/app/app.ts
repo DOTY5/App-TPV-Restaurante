@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Loader } from './components/loader/loader';
+import { Loader } from './utils/loader/loader';
 
 @Component({
   selector: 'app-root',

@@ -43,18 +43,18 @@ MERGE INTO calle (via_tipo, nombre) KEY(via_tipo, nombre) VALUES
 ('Paseo', 'de la Castellana'),
 ('Calle', 'de Alcalá');
 
-MERGE INTO direccion (calle_id, nombre_lugar, numero, piso_puerta, codigo_postal, detalles) 
-KEY(calle_id, numero, piso_puerta) VALUES 
-(1, 'Edificio Central', '10', '2º B', '28001', 'Portal de madera, llamar al timbre izquierdo'),
-(1, 'Farmacia Central', '12', 'Bajo', '28001', 'Entrada por la calle lateral'),
-(2, 'Torre Mirador', '102', '12', '28005', 'Entregar en conserjería'),
-(2, 'Residencial Sol', '5', '1º C', '28005', 'Timbre no funciona, llamar por teléfono'),
-(3, 'Restaurante Plaza', '1', NULL, '28010', 'Carga y descarga en la puerta'),
-(3, 'Teatro Principal', '8', NULL, '28010', 'Entrada de artistas'),
-(4, 'Sede Empresarial', '200', 'Of. 3', '28046', 'Subir por el ascensor de servicio'),
-(4, 'Hotel Gran Lujo', '150', NULL, '28046', 'Dejar en recepción a nombre de gerencia'),
-(5, 'Local Comercial', '22', 'Local 1', '28014', 'Cerca de la parada de metro'),
-(5, 'Biblioteca Municipal', '55', 'Bajo B', '28014', 'Zona peatonal, acceso restringido');
+MERGE INTO direccion (id, calle_id, nombre_lugar, numero, piso_puerta, codigo_postal, detalles) 
+KEY(id) VALUES
+(1, 1, 'Edificio Central', '10', '2º B', '28001', 'Portal de madera, llamar al timbre izquierdo'),
+(2, 1, 'Farmacia Central', '12', 'Bajo', '28001', 'Entrada por la calle lateral'),
+(3, 2, 'Torre Mirador', '102', '12', '28005', 'Entregar en conserjería'),
+(4, 2, 'Residencial Sol', '5', '1º C', '28005', 'Timbre no funciona, llamar por teléfono'),
+(5, 3, 'Restaurante Plaza', '1', NULL, '28010', 'Carga y descarga en la puerta'),
+(6, 3, 'Teatro Principal', '8', NULL, '28010', 'Entrada de artistas'),
+(7, 4, 'Sede Empresarial', '200', 'Of. 3', '28046', 'Subir por el ascensor de servicio'),
+(8, 4, 'Hotel Gran Lujo', '150', NULL, '28046', 'Dejar en recepción a nombre de gerencia'),
+(9, 5, 'Local Comercial', '22', 'Local 1', '28014', 'Cerca de la parada de metro'),
+(10, 5, 'Biblioteca Municipal', '55', 'Bajo B', '28014', 'Zona peatonal, acceso restringido');
 
 
 

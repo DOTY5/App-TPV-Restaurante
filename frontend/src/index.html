@@ -38,7 +38,7 @@
 
       // Enlace de emergencia: si JavaFX manda la tecla, la inyectamos
       window.handleJavaKey = (k) => {
-        window.dispatchEvent(new KeyboardEvent('keydown', { key: k }));
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
       };
     </script>
   </body>

@@ -15,6 +15,7 @@ import { Usuario } from './pages/usuarios/usuario';
 import { Direccion } from './pages/direccion/direccion';
 import { Reserva } from './pages/reserva/reserva';
 import { Pedido } from './pages/pedido/pedido';
+import { urlGuard } from './utils/url-guard';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -22,6 +23,7 @@ export const routes: Routes = [
   {
     path: 'ventas',
     component: Venta,
+    canActivate: [urlGuard],
     children: [
       { path: '', redirectTo: 'dia', pathMatch: 'full' },
       { path: 'dia', component: Dia },
@@ -29,14 +31,15 @@ export const routes: Routes = [
       { path: 'anio', component: Anio },
     ],
   },
-  { path: 'productos', component: Producto },
-  { path: 'categorias', component: Categorias },
+  { path: 'productos', component: Producto, canActivate: [urlGuard] },
+  { path: 'categorias', component: Categorias, canActivate: [urlGuard] },
   { path: 'detalles/:id/:tipo', component: Detalle },
-  { path: 'pedidos/:id', component: Pedido },
-  { path: 'usuarios', component: Usuario },
-  { path: 'perfil', component: Perfil },
-  { path: 'clientes', component: Cliente },
+  { path: 'pedidos/:id', component: Pedido, canActivate: [urlGuard] },
+  { path: 'usuarios', component: Usuario, canActivate: [urlGuard] },
+  { path: 'perfil', component: Perfil, canActivate: [urlGuard] },
+  { path: 'clientes', component: Cliente, canActivate: [urlGuard] },
   { path: 'reservas', component: Reserva },
-  { path: 'calles', component: Calle },
-  { path: 'direcciones', component: Direccion },
+  { path: 'calles', component: Calle, canActivate: [urlGuard] },
+  { path: 'direcciones', component: Direccion, canActivate: [urlGuard] },
+  { path: '**', redirectTo: '' },
 ];

@@ -1,0 +1,8 @@
+<div class="reloj-contenedor">
+  <span class="hora"
+    >{{ horaActual() | date: 'HH:mm:ss' }}
+    <span class="fecha">{{
+      horaActual() | date: 'EEEE, d/MMMM/yyyy' : undefined : 'es'
+    }}</span></span
+  >
+</div>

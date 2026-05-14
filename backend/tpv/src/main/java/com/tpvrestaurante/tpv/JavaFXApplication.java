@@ -19,7 +19,7 @@ import com.tpvrestaurante.tpv.common.util.PrintService;
 public class JavaFXApplication extends Application {
 
     private ConfigurableApplicationContext context;
-    private final PrintService printService = new PrintService(); 
+    private final PrintService printService = new PrintService();
 
     @Override
     public void init() {
@@ -55,6 +55,7 @@ public class JavaFXApplication extends Application {
                 event.consume();
             } else if (event.getCode().isDigitKey()) {
                 tecla = event.getText();
+                event.consume();
             }
 
             if (!tecla.isEmpty()) {
@@ -67,7 +68,6 @@ public class JavaFXApplication extends Application {
             if (newState == Worker.State.SUCCEEDED) {
                 JSObject window = (JSObject) engine.executeScript("window");
                 window.setMember("AppPrinter", printService);
-                System.out.println(">>> AppPrinter inyectado");
             }
         });
 
@@ -81,7 +81,7 @@ public class JavaFXApplication extends Application {
         });
 
         engine.load("http://localhost:" + port);
-        primaryStage.setScene(new Scene(webView, 1024, 768));
+        primaryStage.setScene(new Scene(webView, 1600, 1200));
         primaryStage.setMaximized(true);
         primaryStage.setTitle("Sistema TPV - Puerto: " + port);
         primaryStage.show();

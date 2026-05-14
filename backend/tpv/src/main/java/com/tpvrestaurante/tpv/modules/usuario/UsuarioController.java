@@ -1,6 +1,11 @@
 package com.tpvrestaurante.tpv.modules.usuario;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import com.tpvrestaurante.tpv.common.validation.usuario.ValidacionRequest;
+import com.tpvrestaurante.tpv.common.validation.usuario.ValidacionResponse;
+
 import java.util.List;
 
 @RestController
@@ -36,5 +41,11 @@ public class UsuarioController {
     @PostMapping
     public UsuarioDto save(@RequestBody UsuarioDto dto) {
         return service.save(dto);
+    }
+
+    @PostMapping("/validar-contrasena")
+    public ResponseEntity<ValidacionResponse> validarActivo(@RequestBody ValidacionRequest request) {
+        boolean esValido = service.validarContrasena(request.contrasena());
+        return ResponseEntity.ok(new ValidacionResponse(esValido));
     }
 }
