@@ -1,4 +1,4 @@
-import { Component, HostListener, inject, OnInit, signal } from '@angular/core';
+import { Component, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Formulario } from '../../components/formulario/formulario';
 import { Dialog, DialogModule } from '@angular/cdk/dialog';
@@ -14,7 +14,7 @@ import { UsuarioDto } from '../usuarios/usuario-dto';
   templateUrl: './inicio.html',
   styleUrl: './inicio.css',
 })
-export class Inicio implements OnInit {
+export class Inicio implements OnInit, OnDestroy {
   private router = inject(Router);
   private dialog = inject(Dialog);
   private authService = inject(AuthService);
@@ -23,8 +23,16 @@ export class Inicio implements OnInit {
   usuarioActivo = signal<UsuarioDto | null>(null);
   listaUsuarios = signal<UsuarioDto[]>([]);
 
+  mostrarMenuAdmin = signal<boolean>(false);
+  private temporizadorAdmin: any = null;
+
+  private dialogoAbierto = false;
+  protected readonly window = window;
+
   @HostListener('window:keydown', ['$event'])
   handleKeyDown(event: KeyboardEvent) {
+    if (this.dialogoAbierto) return;
+
     if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)
       return;
 
@@ -45,6 +53,12 @@ export class Inicio implements OnInit {
 
   ngOnInit(): void {
     this.cargarUsuarios();
+  }
+
+  ngOnDestroy(): void {
+    if (this.temporizadorAdmin) {
+      clearTimeout(this.temporizadorAdmin);
+    }
   }
 
   cargarUsuarios() {
@@ -75,20 +89,79 @@ export class Inicio implements OnInit {
     });
   }
 
+  solicitarAccesoAdmin() {
+    this.verificarYEjecutar(
+      'Acceso de Soporte Técnico',
+      'Contraseña de administrador',
+      'ADMIN',
+      () => {
+        this.mostrarMenuAdmin.set(true);
+        this.iniciarTemporizadorAutocierre();
+      },
+    );
+  }
+
+  ejecutarHerramienta(endpoint: string) {
+    this.iniciarTemporizadorAutocierre();
+
+    if (
+      (window as any).JavaFXBridge &&
+      typeof (window as any).JavaFXBridge.abrirVentanaBackend === 'function'
+    ) {
+      (window as any).JavaFXBridge.abrirVentanaBackend(endpoint);
+    } else {
+      const port = (window as any).SERVER_PORT || '8081';
+      window.open(`http://localhost:${port}${endpoint}`, '_blank');
+    }
+  }
+
+  cerrarMenuAdmin() {
+    this.mostrarMenuAdmin.set(false);
+    if (this.temporizadorAdmin) {
+      clearTimeout(this.temporizadorAdmin);
+      this.temporizadorAdmin = null;
+    }
+  }
+
+  private iniciarTemporizadorAutocierre() {
+    if (this.temporizadorAdmin) clearTimeout(this.temporizadorAdmin);
+
+    this.temporizadorAdmin = setTimeout(() => {
+      this.cerrarMenuAdmin();
+      console.log('Menú de administración bloqueado automáticamente por inactividad.');
+    }, 60000);
+  }
+
   navegar(ruta: string) {
     if (ruta === '/caja' || ruta === '/reservas') {
       this.router.navigate([ruta]);
       return;
     }
 
+    this.verificarYEjecutar('Verificar Identidad', 'Contraseña', null, () => {
+      this.authService.accesoConcedido = true;
+      this.router.navigate([ruta]);
+    });
+  }
+
+  private verificarYEjecutar(
+    titulo: string,
+    mensajeLabel: string,
+    rolRequerido: 'ADMIN' | 'CAMARERO' | 'COCINA' | 'REPARTIDOR' | null,
+    accionExito: () => void,
+  ) {
+    if (this.dialogoAbierto) return;
+
     const opcionesMapeadas = this.listaUsuarios().map((u) => ({
       valor: u.id,
       nombre: u.usuario,
     }));
 
+    this.dialogoAbierto = true;
+
     const dialogRef = this.dialog.open(Formulario, {
       data: {
-        title: 'Verificar Identidad',
+        title: titulo,
         campos: [
           {
             nombre: 'usuarioId',
@@ -100,9 +173,9 @@ export class Inicio implements OnInit {
           },
           {
             nombre: 'contrasena',
-            label: 'Introduce tu contraseña de acceso',
-            tipo: 'text',
-            placeholder: '••••',
+            label: mensajeLabel,
+            tipo: 'password',
+            placeholder: 'Introduce la contraseña',
             required: true,
           },
         ],
@@ -128,14 +201,30 @@ export class Inicio implements OnInit {
     }, 0);
 
     dialogRef.closed.subscribe((resultado: any) => {
+      this.dialogoAbierto = false;
+
       if (!resultado || !resultado.contrasena) return;
+
+      if (rolRequerido) {
+        const usuarioAValidar = this.listaUsuarios().find(
+          (u) => u.id === Number(resultado.usuarioId),
+        );
+        if (!usuarioAValidar || usuarioAValidar.rol !== rolRequerido) {
+          this.dialog.open(Ventana, {
+            data: {
+              title: 'Permisos Insuficientes',
+              message: `El usuario seleccionado no tiene el rol de ${rolRequerido}. Acceso denegado.`,
+              btnClass: 'btn-danger',
+            },
+          });
+          return;
+        }
+      }
 
       this.authService.validarClaveActivo(resultado.contrasena).subscribe({
         next: (res) => {
-          if (res.valido) {
-            this.authService.accesoConcedido = true;
-            this.router.navigate([ruta]);
-          } else {
+          if (res.valido) accionExito();
+          else {
             this.dialog.open(Ventana, {
               data: {
                 title: 'Acceso Denegado',

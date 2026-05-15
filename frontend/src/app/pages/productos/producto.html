@@ -1,6 +1,7 @@
 <div class="container-fluid mt-4 px-5" style="max-width: 1600px">
   <div class="d-flex justify-content-between w-100 mb-4 px-3">
     <h2 class="mb-0 fw-bold">Catálogo de Productos</h2>
+
     <div class="d-flex gap-2">
       @if (guardadoExitoso()) {
         <div class="text-success fw-bold d-flex align-items-center animate-fade-in">
@@ -31,7 +32,11 @@
           }
         </button>
       }
-      <button class="btn btn-primary fw-bold" (click)="crearFilaVaciaYEnfocar()">
+      <button
+        class="btn btn-primary fw-bold"
+        style="min-width: 140px; height: 38px"
+        (click)="crearFilaVaciaYEnfocar()"
+      >
         + NUEVO PRODUCTO
       </button>
       <button
@@ -73,6 +78,7 @@
     </div>
 
     <cdk-virtual-scroll-viewport
+      cdkScrollable
       itemSize="60"
       class="viewport"
       style="height: 700px; scrollbar-gutter: stable"
@@ -125,20 +131,19 @@
           </div>
 
           <div class="col-2 ps-2">
-            <select
+            <app-select
               #inCat
-              [value]="prodEditado.categoriaId"
-              (change)="cambiarCategoria(prod.id, prod, inCat.value)"
-              class="form-select form-select-sm fw-bold"
-              [class.is-invalid]="prodEditado.categoriaId === 0"
-            >
-              <option value="0" disabled>---</option>
-              @for (cat of listaCategorias(); track cat.id) {
-                <option [value]="cat.id" [selected]="cat.id === prodEditado.categoriaId">
-                  {{ cat.nombre }}
-                </option>
-              }
-            </select>
+              [items]="listaCategorias()"
+              [seleccionado]="prodEditado.categoriaId"
+              [etiquetaSeleccionada]="
+                prodEditado.categoriaId === 0
+                  ? '---'
+                  : obtenerEtiquetaFiltro(prodEditado.categoriaId)
+              "
+              [ancho]="'200px'"
+              [flechas]="false"
+              (cambioValor)="cambiarCategoria(prod.id, prod, $event)"
+            ></app-select>
           </div>
 
           <div class="col-2 text-center d-flex justify-content-center gap-2">

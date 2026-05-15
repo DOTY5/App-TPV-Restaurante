@@ -20,5 +20,23 @@
       <button (click)="navegar('/clientes')" class="btn btn-secondary btn-fijo">Clientes [7]</button>
       <button (click)="navegar('/direcciones')" class="btn btn-secondary btn-fijo">Direcciones [8]</button>
     </div>
+    
+    <div class="d-flex justify-content-center mt-4">
+      @if (!mostrarMenuAdmin()) {
+        <button (click)="solicitarAccesoAdmin()" class="btn btn-dark">Herramientas</button>
+      } @else { 
+        <div class="dropdown">
+          <button class="btn btn-danger dropdown-toggle" type="button" id="dropdownAdmin" data-bs-toggle="dropdown" aria-expanded="false">
+            Herramientas de desarollador
+          </button>
+          <ul class="dropdown-menu" aria-labelledby="dropdownAdmin">
+            <li><button class="dropdown-item" (click)="ejecutarHerramienta('/docs')">Swagger UI</button></li>
+            <li><button class="dropdown-item" (click)="ejecutarHerramienta('/db-h2')">Consola H2</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item text-danger" (click)="cerrarMenuAdmin()">Cerrar menú</button></li>
+          </ul>
+        </div>
+      }
+    </div>
   </div>
 </main>

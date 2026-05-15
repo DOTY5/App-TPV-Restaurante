@@ -56,7 +56,7 @@ export class Usuario {
     return [
       { nombre: 'nombre', label: 'Nombre Completo', tipo: 'text', valorInicial: u?.nombre, required: true, },
       { nombre: 'usuario', label: 'Nombre de Usuario', tipo: 'text', valorInicial: u?.usuario, required: true, },
-      { nombre: 'contrasena', label: 'Contraseña', tipo: 'text', required: !u , placeholder: 'Inserte contraseña'},
+      { nombre: 'contrasena', label: 'Contraseña', tipo: 'password', required: !u , placeholder: 'Inserte contraseña'},
       { nombre: 'rol', label: 'Rol del Sistema', tipo: 'select', 
         valorInicial: u?.rol || 'CAMARERO',
         opciones: ['ADMIN', 'CAMARERO', 'COCINA', 'REPARTIDOR'],

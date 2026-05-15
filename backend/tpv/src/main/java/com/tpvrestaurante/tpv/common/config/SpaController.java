@@ -7,7 +7,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class SpaController {
 
     @RequestMapping(value = "/{path:[^\\.]*}")
-    public String redirect() {
+    public String redirect(jakarta.servlet.http.HttpServletRequest request) {
+        String uri = request.getRequestURI();
+        
+        if (uri.startsWith("/docs") || uri.startsWith("/json") || uri.startsWith("/db-h2")) {
+            return "forward:" + uri;
+        }
+        
         return "forward:/index.html";
     }
 }

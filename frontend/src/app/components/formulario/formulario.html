@@ -27,7 +27,7 @@
             </label>
           }
 
-          @if (['text', 'number'].includes(campo.tipo)) {
+          @if (['text', 'number', 'password'].includes(campo.tipo)) {
             <input
               #inputCampo
               [type]="campo.tipo"

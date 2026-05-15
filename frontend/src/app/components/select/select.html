@@ -6,12 +6,13 @@
   }
 
   <button
+    #btnTrigger
     type="button"
     class="btn btn-outline-primary fw-bold d-flex align-items-center justify-content-between"
     [style.width]="ancho"
     cdkOverlayOrigin
     #trigger="cdkOverlayOrigin"
-    (click)="isOpen = !isOpen"
+    (click)="toggleMenu()"
   >
     <span class="text-truncate" style="padding-right: 0.5rem">
       {{ etiquetaSeleccionada }}
@@ -34,16 +35,25 @@
   [cdkConnectedOverlayHasBackdrop]="true"
 >
   <div
-    class="dropdown-menu show shadow border-primary p-0"
+    class="dropdown-menu show shadow border-primary p-0 m-0"
     [style.width]="ancho"
-    style="min-width: 0; overflow: hidden; border-radius: 0.375rem"
+    [style.transform]="desplegarHaciaArriba ? 'translateY(-100%) translateY(-40px)' : 'none'"
+    style="min-width: 0; border-radius: 0.375rem; overflow: hidden"
   >
-    <cdk-virtual-scroll-viewport itemSize="40" style="height: 200px; width: 100%; outline: none">
+    <cdk-virtual-scroll-viewport
+      itemSize="40"
+      [style.height.px]="items.length * 40 > 200 ? 200 : items.length * 40"
+      style="width: 100%; outline: none; overflow-y: auto"
+    >
+      <!-- El class.active ahora se evalúa directamente contra el id o valor unificado -->
       <button
         type="button"
         *cdkVirtualFor="let item of items"
         class="dropdown-item text-start fw-bold item-list text-truncate"
-        [class.active]="(item.id ?? item.valor ?? item) === seleccionado"
+        [class.active]="
+          (item.id !== undefined ? item.id : item.valor !== undefined ? item.valor : item) ===
+          seleccionado
+        "
         (click)="seleccionar(item)"
         style="height: 40px; line-height: 40px; padding: 0 1rem; margin: 0; border: none"
       >

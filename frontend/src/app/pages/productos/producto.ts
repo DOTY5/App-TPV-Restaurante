@@ -83,6 +83,23 @@ export class Producto implements OnInit {
     }, 100);
   }
 
+  saltarAInput(destino: 'precio' | 'categoria', index: number) {
+    setTimeout(() => {
+      if (destino === 'precio') {
+        const inputPrecio = this.inputsPrecio.toArray()[index]?.nativeElement;
+        if (inputPrecio) {
+          inputPrecio.focus();
+          setTimeout(() => inputPrecio.select(), 10);
+        }
+      } else if (destino === 'categoria') {
+        const selectCat = this.inputsCat.toArray()[index]?.nativeElement;
+        if (selectCat) {
+          selectCat.focus();
+        }
+      }
+    }, 0);
+  }
+
   cambiarCategoria(id: number, prod: ProductoDto, valor: any) {
     this.registrarCambio(id, prod, 'categoriaId', valor);
     if (valor !== '0') (document.activeElement as HTMLElement)?.blur();
@@ -113,7 +130,7 @@ export class Producto implements OnInit {
 
     const nuevaFila: ProductoDto = {
       id: --this.idTempCounter,
-      codigo: (maxCodigo + 1).toString(), // Guardamos como String
+      codigo: (maxCodigo + 1).toString(),
       nombre: '',
       precio: 0,
       estado: 1,

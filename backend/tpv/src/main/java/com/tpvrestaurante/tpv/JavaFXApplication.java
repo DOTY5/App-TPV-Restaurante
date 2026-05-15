@@ -20,6 +20,8 @@ public class JavaFXApplication extends Application {
 
     private ConfigurableApplicationContext context;
     private final PrintService printService = new PrintService();
+    
+    private JavaFXBridge javaFXBridge; 
 
     @Override
     public void init() {
@@ -32,6 +34,8 @@ public class JavaFXApplication extends Application {
         WebView webView = new WebView();
         WebEngine engine = webView.getEngine();
 
+        this.javaFXBridge = new JavaFXBridge(port);
+
         webView.setFocusTraversable(true);
 
         webView.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
@@ -42,11 +46,8 @@ public class JavaFXApplication extends Application {
                     "document.activeElement.tagName == 'INPUT' || document.activeElement.tagName == 'TEXTAREA'"
                 );
                 
-                if (result instanceof Boolean && (Boolean) result) {
-                    
-                } else {
-                    event.consume();
-                }
+                if (result instanceof Boolean && (Boolean) result) { } 
+                else { event.consume(); }
             } else if (event.getCode() == KeyCode.ESCAPE) {
                 tecla = "Escape";
                 event.consume();
@@ -68,6 +69,7 @@ public class JavaFXApplication extends Application {
             if (newState == Worker.State.SUCCEEDED) {
                 JSObject window = (JSObject) engine.executeScript("window");
                 window.setMember("AppPrinter", printService);
+                window.setMember("JavaFXBridge", this.javaFXBridge); 
             }
         });
 
@@ -76,12 +78,13 @@ public class JavaFXApplication extends Application {
                 try {
                     JSObject window = (JSObject) engine.executeScript("window");
                     window.setMember("AppPrinter", printService);
+                    window.setMember("JavaFXBridge", this.javaFXBridge); 
                 } catch (Exception e) {  }
             });
         });
 
         engine.load("http://localhost:" + port);
-        primaryStage.setScene(new Scene(webView, 1600, 1200));
+        primaryStage.setScene(new Scene(webView, 1400, 800));
         primaryStage.setMaximized(true);
         primaryStage.setTitle("Sistema TPV - Puerto: " + port);
         primaryStage.show();
@@ -94,4 +97,36 @@ public class JavaFXApplication extends Application {
         context.close();
         Platform.exit();
     }
+
+    public class JavaFXBridge {
+        private final String port;
+
+        public JavaFXBridge(String port) { this.port = port; }
+
+        public void abrirVentanaBackend(String endpoint) {
+            Platform.runLater(() -> {
+                Stage stage = new Stage();
+                WebView webView = new WebView();
+                
+                String urlCompleta = "http://localhost:" + port + endpoint;
+                webView.getEngine().load(urlCompleta);
+                
+                stage.setScene(new Scene(webView, 1200, 800));
+                
+                if (endpoint.contains("docs")) stage.setTitle("Documentación API - Swagger UI");
+                else if (endpoint.contains("h2")) stage.setTitle("Consola de Base de Datos - H2");
+                else stage.setTitle("Servicio Backend: " + endpoint);
+                
+                webView.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+                    if (event.getCode() == KeyCode.ESCAPE) {
+                        event.consume();
+                        stage.close();
+                    }
+                });
+                
+                stage.show();
+            });
+        }
+    }
+
 }
