@@ -27,6 +27,9 @@ public class TicketMapper {
         data.put("iva", p.getIva());
         data.put("base", p.getBase());
         data.put("cuota", p.getCuota());
+        data.put("lugarDetalle", p.getLugarDetalle());
+        data.put("notaServicio", p.getNotaServicio());
+        data.put("nombreRecoger", p.getNombreRecoger());
 
         List<Map<String, Object>> detalles = filas.stream().map(f -> {
             Map<String, Object> d = new HashMap<>();

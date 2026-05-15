@@ -28,4 +28,8 @@ public interface TicketImpresionDTO {
     BigDecimal getIva();
     BigDecimal getBase();
     BigDecimal getCuota();
+
+    String getLugarDetalle();
+    String getNotaServicio();
+    String getNombreRecoger();
 }

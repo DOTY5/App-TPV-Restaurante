@@ -8,7 +8,6 @@ import { TicketDto } from './ticket-dto';
 })
 export class TicketService {
   private api = inject(ApiService);
-
   private readonly ANCHO = 48;
 
   getTicket(nTicket: string): Observable<TicketDto> {
@@ -35,7 +34,6 @@ export class TicketService {
     t += '>>>' + tData.data.nombre.toUpperCase() + '\n\n';
     t += centro('NIF/CIF: ' + tData.data.nif) + '\n';
     t += centro(tData.data.direccion) + '\n';
-
     t += centro(`Tel: ${tData.data.telefono}`) + '\n\n';
     t += '='.repeat(ancho) + '\n';
 
@@ -43,11 +41,45 @@ export class TicketService {
     else t += 'TELF: ';
     t += `${tData.data.referenciaId}\n`;
 
-    const personas = tData.data.nPersonas ? `PERS: ${tData.data.nPersonas}` : 'PERS: 1';
+    const lugar = tData.data.lugarDetalle || '';
+    const nota = tData.data.notaServicio || '';
+    const nombreCliente = tData.data.nombreRecoger || '';
+
+    const ajustarTexto = (prefijo: string, textoCompleto: string, anchoMax: number): string => {
+      const palabras = textoCompleto.split(' ');
+      let resultado = '';
+      let lineaActual = prefijo;
+
+      palabras.forEach((palabra) => {
+        if ((lineaActual + ' ' + palabra).length > anchoMax) {
+          resultado += lineaActual.trimEnd() + '\n';
+          lineaActual = ' '.repeat(prefijo.length) + palabra;
+        } else {
+          lineaActual +=
+            (lineaActual === prefijo || lineaActual === ' '.repeat(prefijo.length) ? '' : ' ') +
+            palabra;
+        }
+      });
+
+      if (lineaActual.trim()) resultado += lineaActual.trimEnd() + '\n';
+
+      return resultado;
+    };
+
+    if (tData.data.tipoServicio === 'DOMICILIO') {
+      if (lugar) t += ajustarTexto('', lugar, ancho);
+      if (nota) t += ajustarTexto('NOTA: ', nota, ancho);
+    }
+
+    let infoIzquierda = '';
+    if (tData.data.tipoServicio === 'MESA')
+      infoIzquierda = tData.data.nPersonas ? `PERS: ${tData.data.nPersonas}` : 'PERS: 1';
+    else if (tData.data.tipoServicio === 'RECOGER' && nombreCliente)
+      infoIzquierda = `CLIENTE: ${nombreCliente.substring(0, 15)}`;
+
     const fechaStr = new Date(tData.data.fecha).toLocaleString('es-ES');
 
-    t += personas + fechaStr.padStart(ancho - personas.length) + '\n';
-
+    t += infoIzquierda + fechaStr.padStart(ancho - infoIzquierda.length) + '\n';
     t += '-'.repeat(ancho) + '\n';
 
     t += 'CANT  PRECIO  CONCEPTO                      SUMA\n';
@@ -57,7 +89,6 @@ export class TicketService {
       const cant = item.ud.toString().padStart(4);
       const precio = item.precio.toFixed(2).padStart(7);
       const suma = (item.suma.toFixed(2) + '€').padStart(9);
-
       const concepto = item.concepto.substring(0, 24).padEnd(24);
 
       t += `${cant} ${precio}  ${concepto} ${suma}\n`;

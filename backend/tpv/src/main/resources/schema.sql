@@ -324,6 +324,32 @@ SELECT
         WHEN p.tipo_servicio = 'MESA' THEN (SELECT n_personas FROM comer WHERE mesa = CAST(p.referencia_id AS INT) LIMIT 1)
         ELSE NULL 
     END AS n_personas,
+    CASE 
+        WHEN p.tipo_servicio = 'RECOGER' THEN (
+            SELECT nombre FROM recoger 
+            WHERE n_ticket = CAST(p.referencia_id AS INT) 
+            ORDER BY created_at DESC LIMIT 1
+        )
+        ELSE NULL 
+    END AS nombre_recoger,
+    CASE 
+        WHEN p.tipo_servicio = 'DOMICILIO' THEN (
+            SELECT CONCAT(vd.via_tipo, ' ', vd.nombre_calle, ' ', vd.numero, ' ', COALESCE(vd.piso_puerta, ''))
+            FROM domicilio dom 
+            JOIN vista_direccion_completa vd ON dom.direccion_id = vd.direccion_id 
+            WHERE dom.telefono = p.referencia_id 
+            ORDER BY dom.created_at DESC LIMIT 1
+        )
+        ELSE NULL 
+    END AS lugar_detalle,
+    CASE 
+        WHEN p.tipo_servicio = 'DOMICILIO' THEN (
+            SELECT detalles FROM domicilio 
+            WHERE telefono = p.referencia_id 
+            ORDER BY created_at DESC LIMIT 1
+        )
+        ELSE NULL 
+    END AS nota_servicio,
     pd.cantidad AS ud, 
     (pd.precio_unitario - pd.descuento) AS precio, 
     pd.nombre_producto AS concepto, 
