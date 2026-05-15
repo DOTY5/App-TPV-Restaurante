@@ -90,9 +90,14 @@ export class Formulario implements OnInit, AfterViewInit {
     return opt?.nombre || opt?.label || opt || valor;
   }
 
-  manejarEnter(event: Event, index: number) {
+  manejarEnter(event: Event) {
     const array = this.inputs.toArray();
-    index === array.length - 1 ? this.confirmar() : array[index + 1].nativeElement.focus();
+
+    const inputActual = event.target as HTMLElement;
+    const posicionReal = array.findIndex((input) => input.nativeElement === inputActual);
+
+    if (posicionReal === -1 || posicionReal === array.length - 1) this.confirmar();
+    else array[posicionReal + 1].nativeElement.focus();
   }
 
   confirmar() {
@@ -113,7 +118,9 @@ export class Formulario implements OnInit, AfterViewInit {
       if (c.nombre === 'nPersonas') payload[c.nombre] = Number(payload[c.nombre]);
     });
 
-    this.ref.close(payload);
+    setTimeout(() => {
+      this.ref.close(payload);
+    }, 0);
   }
 
   obtenerEtiquetaBuscador(campo: any): string {
