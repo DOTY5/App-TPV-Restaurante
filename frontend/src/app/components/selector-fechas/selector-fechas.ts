@@ -6,7 +6,7 @@ import { Select } from '../select/select';
 @Component({
   selector: 'app-selector-fechas',
   standalone: true,
-  imports: [CommonModule, Calendario, Select], // Limpiamos imports
+  imports: [CommonModule, Calendario, Select],
   templateUrl: './selector-fechas.html',
   styleUrl: './selector-fechas.css',
 })

@@ -1,14 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
-import { BotonAtras } from '../../components/boton-atras/boton-atras';
 import { UsuarioDto } from './usuario-dto';
 import { Formulario } from '../../components/formulario/formulario';
 import { Dialog } from '@angular/cdk/dialog';
 import { UsuarioService } from './usuario-service';
-import { Select } from "../../components/select/select";
+import { Select } from '../../components/select/select';
+import { BarraHeramientas } from '../../components/barra-heramientas/barra-heramientas';
 
 @Component({
   selector: 'app-usuarios',
-  imports: [BotonAtras, Select],
+  imports: [Select, BarraHeramientas],
   templateUrl: './usuario.html',
   styleUrl: './usuario.css',
 })
@@ -54,10 +54,31 @@ export class Usuario {
 
   private obtenerCampos(u?: UsuarioDto) {
     return [
-      { nombre: 'nombre', label: 'Nombre Completo', tipo: 'text', valorInicial: u?.nombre, required: true, },
-      { nombre: 'usuario', label: 'Nombre de Usuario', tipo: 'text', valorInicial: u?.usuario, required: true, },
-      { nombre: 'contrasena', label: 'Contraseña', tipo: 'password', required: !u , placeholder: 'Inserte contraseña'},
-      { nombre: 'rol', label: 'Rol del Sistema', tipo: 'select', 
+      {
+        nombre: 'nombre',
+        label: 'Nombre Completo',
+        tipo: 'text',
+        valorInicial: u?.nombre,
+        required: true,
+      },
+      {
+        nombre: 'usuario',
+        label: 'Nombre de Usuario',
+        tipo: 'text',
+        valorInicial: u?.usuario,
+        required: true,
+      },
+      {
+        nombre: 'contrasena',
+        label: 'Contraseña',
+        tipo: 'password',
+        required: !u,
+        placeholder: 'Inserte contraseña',
+      },
+      {
+        nombre: 'rol',
+        label: 'Rol del Sistema',
+        tipo: 'select',
         valorInicial: u?.rol || 'CAMARERO',
         opciones: ['ADMIN', 'CAMARERO', 'COCINA', 'REPARTIDOR'],
         required: true,

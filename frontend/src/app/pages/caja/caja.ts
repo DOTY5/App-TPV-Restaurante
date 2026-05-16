@@ -7,11 +7,11 @@ import { UsuarioService } from '../usuarios/usuario-service';
 import { PerfilService } from '../perfil/perfil-service';
 import { PedidoService } from '../pedido/pedido-service';
 import { ComerDto, DomicilioDto, RecogerDto } from '../pedido/tipo-pedido-dto';
-import { Reloj } from '../../components/reloj/reloj';
+import { BarraHeramientas } from '../../components/barra-heramientas/barra-heramientas';
 
 @Component({
   selector: 'app-caja',
-  imports: [Teclado, RouterLink, Reloj],
+  imports: [Teclado, RouterLink, BarraHeramientas],
   templateUrl: './caja.html',
   styleUrl: './caja.css',
 })

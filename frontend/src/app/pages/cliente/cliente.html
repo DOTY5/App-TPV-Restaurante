@@ -1,71 +1,69 @@
-<div class="container-fluid mt-4 px-5" style="max-width: 1600px">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="fw-bold m-0">Gestión de Clientes</h2>
-    <div class="d-flex gap-2">
-      <button class="btn btn-primary fw-bold" (click)="nuevo()">+ NUEVO CLIENTE</button>
-      <button class="btn btn-success fw-bold" (click)="cargar()" [disabled]="cargando()">
-        @if (cargando()) {
-          <span class="spinner-border spinner-border-sm me-1"></span>
-        } @else {
-          🔄 Recargar
+<div class="d-flex flex-column min-vh-100 justify-content-end pb-4">
+  <div class="container-fluid mt-4 px-5" style="max-width: 1600px">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold m-0">Gestión de Clientes</h2>
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary fw-bold" (click)="nuevo()">+ NUEVO CLIENTE</button>
+        <button class="btn btn-success fw-bold" (click)="cargar()" [disabled]="cargando()">
+          @if (cargando()) {
+            <span class="spinner-border spinner-border-sm me-1"></span>
+          } @else {
+            🔄 Recargar
+          }
+        </button>
+      </div>
+    </div>
+
+    <div class="card shadow-sm overflow-hidden">
+      <div
+        class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2"
+        style="scrollbar-gutter: stable"
+      >
+        <div class="col-1-5">NIF</div>
+        <div class="col-1-5 text-start ps-2">Nombre Fiscal</div>
+        <div class="col-3">Dirección</div>
+        <div class="col-1">Teléfono</div>
+        <div class="col-2">Email</div>
+        <div class="col-1">Registro</div>
+        <div class="col-2">Acciones</div>
+      </div>
+
+      <cdk-virtual-scroll-viewport itemSize="54" class="viewport">
+        @for (cli of listaClientes(); track cli.id) {
+          <div
+            class="row g-0 data-row align-items-center px-2 text-center"
+            style="font-size: 0.85rem; height: 54px"
+          >
+            <div class="col-1-5 fw-bold text-truncate">{{ cli.nif }}</div>
+            <div class="col-1-5 text-start ps-2 text-truncate fw-bold">{{ cli.nombreFiscal }}</div>
+            <div class="col-3 text-truncate">{{ cli.direccionFiscal || '-' }}</div>
+            <div class="col-1">{{ cli.telefono || '-' }}</div>
+            <div class="col-2 text-truncate">{{ cli.email || '-' }}</div>
+            <div class="col-1 text-muted" style="font-size: 0.75rem">
+              {{ cli.registro | date: 'dd/MM/yyyy' }}
+            </div>
+            <div class="col-2 d-flex justify-content-center gap-2">
+              <button
+                class="btn btn-sm btn-outline-primary shadow-sm"
+                style="width: 90px"
+                (click)="editar(cli)"
+              >
+                Editar
+              </button>
+              <button
+                class="btn btn-sm btn-outline-danger shadow-sm"
+                style="width: 90px"
+                (click)="borrar(cli)"
+              >
+                Eliminar
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <div class="p-5 text-center text-muted">No hay clientes registrados.</div>
         }
-      </button>
+      </cdk-virtual-scroll-viewport>
     </div>
   </div>
-
-  <div class="card shadow-sm overflow-hidden">
-    <!-- Encabezado con scrollbar-gutter para alinear -->
-    <div
-      class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2"
-      style="scrollbar-gutter: stable"
-    >
-      <div class="col-1-5">NIF</div>
-      <div class="col-1-5 text-start ps-2">Nombre Fiscal</div>
-      <div class="col-3">Dirección</div>
-      <div class="col-1">Teléfono</div>
-      <div class="col-2">Email</div>
-      <div class="col-1">Registro</div>
-      <div class="col-2">Acciones</div>
-    </div>
-
-    <cdk-virtual-scroll-viewport itemSize="54" class="viewport" style="height: 650px">
-      @for (cli of listaClientes(); track cli.id) {
-        <div
-          class="row g-0 data-row align-items-center px-2 text-center"
-          style="font-size: 0.85rem; height: 54px"
-        >
-          <div class="col-1-5 fw-bold text-truncate">{{ cli.nif }}</div>
-          <div class="col-1-5 text-start ps-2 text-truncate fw-bold">{{ cli.nombreFiscal }}</div>
-          <div class="col-3 text-truncate">{{ cli.direccionFiscal || '-' }}</div>
-          <div class="col-1">{{ cli.telefono || '-' }}</div>
-          <div class="col-2 text-truncate">{{ cli.email || '-' }}</div>
-          <div class="col-1 text-muted" style="font-size: 0.75rem">
-            {{ cli.registro | date: 'dd/MM/yyyy' }}
-          </div>
-          <div class="col-2 d-flex justify-content-center gap-2">
-            <button
-              class="btn btn-sm btn-outline-primary shadow-sm"
-              style="width: 90px"
-              (click)="editar(cli)"
-            >
-              Editar
-            </button>
-            <button
-              class="btn btn-sm btn-outline-danger shadow-sm"
-              style="width: 90px"
-              (click)="borrar(cli)"
-            >
-              Eliminar
-            </button>
-          </div>
-        </div>
-      } @empty {
-        <div class="p-5 text-center text-muted">No hay clientes registrados.</div>
-      }
-    </cdk-virtual-scroll-viewport>
-  </div>
-
-  <div class="mt-4 d-flex justify-content-center">
-    <app-boton-atras></app-boton-atras>
-  </div>
+  <app-barra-heramientas />
 </div>

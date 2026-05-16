@@ -1,140 +1,148 @@
-<div class="container-fluid mt-4 px-5">
-  <app-pedido [id]="idPedido()" [tipo]="tipoPedido()" />
+<div class="d-flex flex-column min-vh-100 justify-content-between justify-content-end pb-4">
+  <div class="container-fluid mt-4 px-5">
+    <app-pedido [id]="idPedido()" [tipo]="tipoPedido()" />
 
-  <div class="row">
-    <div class="col-md-10 pe-4">
-      <div class="card w-100 shadow-sm overflow-hidden">
-        <div class="card-header bg-white border-bottom p-3">
-          <div class="row g-2 align-items-center">
-            <div class="col-1">
-              <input
-                type="text"
-                class="form-control form-control-sm text-center bg-light"
-                [value]="productoActual()?.codigo ?? ''"
-                readonly
-                placeholder="CÓD"
-              />
-            </div>
-
-            <div class="col-1">
-              <input
-                #inCant
-                type="number"
-                class="form-control form-control-sm text-center fw-bold border-primary"
-                [value]="productoActual()?.cantidad ?? ''"
-                (input)="actualizarDraft('cantidad', inCant.value)"
-                (keydown.enter)="confirmarInsercion()"
-                placeholder="Cant"
-              />
-            </div>
-
-            <div class="col-1-5">
-              <input
-                #inPre
-                type="number"
-                class="form-control form-control-sm text-center"
-                [value]="productoActual()?.precioUnitario ?? ''"
-                (input)="actualizarDraft('precioUnitario', inPre.value)"
-                (keydown.enter)="confirmarInsercion()"
-                placeholder="Precio"
-              />
-            </div>
-
-            <div class="col-1-5">
-              <input
-                #inDesc
-                type="number"
-                class="form-control form-control-sm text-center"
-                [value]="productoActual()?.descuento ?? ''"
-                (input)="actualizarDraft('descuento', inDesc.value)"
-                (keydown.enter)="confirmarInsercion()"
-                placeholder="Desc"
-              />
-            </div>
-
-            <div class="col-5">
-              <input
-                type="text"
-                class="form-control form-control-sm bg-light"
-                [value]="productoActual()?.nombreProducto ?? ''"
-                readonly
-                placeholder="Producto..."
-              />
-            </div>
-            <div class="col-2">
-              <button
-                class="btn btn-sm btn-primary w-100 fw-bold shadow-sm"
-                [disabled]="!productoActual() || guardando()"
-                (click)="confirmarInsercion()"
-              >
-                @if (guardando()) {
-                  <span class="spinner-border spinner-border-sm"></span>
-                } @else {
-                  AÑADIR <i class="bi bi-plus-lg"></i>
-                }
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2 small">
-          <div class="col-1">COD</div>
-          <div class="col-1">CANT.</div>
-          <div class="col-1-5">PRECIO U.</div>
-          <div class="col-1-5">DESC.</div>
-          <div class="col-3 text-start ps-3">PRODUCTO</div>
-          <div class="col-2 text-end">SUBTOTAL</div>
-          <div class="col-2">ACCIONES</div>
-        </div>
-
-        <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
-          @for (item of productos(); track $index) {
-            <div
-              class="row g-0 border-bottom align-items-center bg-white py-2 text-center"
-              style="height: 50px"
-            >
-              <div class="col-1 text-muted small">{{ item.codigo }}</div>
-              <div class="col-1 fw-bold text-primary">{{ item.cantidad }}</div>
-              <div class="col-1-5">{{ item.precioUnitario | number: '1.2-2' }} €</div>
-              <div class="col-1-5 text-danger">{{ item.descuento | number: '1.2-2' }} €</div>
-              <div class="col-3 text-start ps-3 fw-bold text-truncate">
-                {{ item.nombreProducto }}
+    <div class="row">
+      <div class="col-md-10 pe-4">
+        <div class="card w-100 shadow-sm overflow-hidden">
+          <div class="card-header bg-white border-bottom p-3">
+            <div class="row g-2 align-items-center">
+              <div class="col-1">
+                <input
+                  type="text"
+                  class="form-control form-control-sm text-center bg-light"
+                  [value]="productoActual()?.codigo ?? ''"
+                  readonly
+                  placeholder="CÓD"
+                />
               </div>
-              <div class="col-2 fw-bold text-end pe-3">{{ item.subtotal | number: '1.2-2' }} €</div>
+
+              <div class="col-1">
+                <input
+                  #inCant
+                  type="number"
+                  class="form-control form-control-sm text-center fw-bold border-primary"
+                  [value]="productoActual()?.cantidad ?? ''"
+                  (input)="actualizarDraft('cantidad', inCant.value)"
+                  (keydown.enter)="confirmarInsercion()"
+                  placeholder="Cant"
+                />
+              </div>
+
+              <div class="col-1-5">
+                <input
+                  #inPre
+                  type="number"
+                  class="form-control form-control-sm text-center"
+                  [value]="productoActual()?.precioUnitario ?? ''"
+                  (input)="actualizarDraft('precioUnitario', inPre.value)"
+                  (keydown.enter)="confirmarInsercion()"
+                  placeholder="Precio"
+                />
+              </div>
+
+              <div class="col-1-5">
+                <input
+                  #inDesc
+                  type="number"
+                  class="form-control form-control-sm text-center"
+                  [value]="productoActual()?.descuento ?? ''"
+                  (input)="actualizarDraft('descuento', inDesc.value)"
+                  (keydown.enter)="confirmarInsercion()"
+                  placeholder="Desc"
+                />
+              </div>
+
+              <div class="col-5">
+                <input
+                  type="text"
+                  class="form-control form-control-sm bg-light"
+                  [value]="productoActual()?.nombreProducto ?? ''"
+                  readonly
+                  placeholder="Producto..."
+                />
+              </div>
               <div class="col-2">
-                <button class="btn btn-outline-danger" (click)="eliminarProducto(item)">
-                  Eliminar
+                <button
+                  class="btn btn-sm btn-primary w-100 fw-bold shadow-sm"
+                  [disabled]="!productoActual() || guardando()"
+                  (click)="confirmarInsercion()"
+                >
+                  @if (guardando()) {
+                    <span class="spinner-border spinner-border-sm"></span>
+                  } @else {
+                    AÑADIR <i class="bi bi-plus-lg"></i>
+                  }
                 </button>
               </div>
             </div>
-          }
-        </cdk-virtual-scroll-viewport>
+          </div>
 
-        <div class="bg-dark text-white p-3 d-flex justify-content-end gap-5">
-          <div class="text-end">
-            <span class="text-secondary small d-block">TOTAL BRUTO</span>
-            <h4 class="m-0 fw-bold">{{ total() | number: '1.2-2' }} €</h4>
+          <div class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2 small">
+            <div class="col-1">COD</div>
+            <div class="col-1">CANT.</div>
+            <div class="col-1-5">PRECIO U.</div>
+            <div class="col-1-5">DESC.</div>
+            <div class="col-3 text-start ps-3">PRODUCTO</div>
+            <div class="col-2 text-end">SUBTOTAL</div>
+            <div class="col-2">ACCIONES</div>
+          </div>
+
+          <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
+            @for (item of productos(); track $index) {
+              <div
+                class="row g-0 border-bottom align-items-center bg-white py-2 text-center"
+                style="height: 50px"
+              >
+                <div class="col-1 text-muted small">{{ item.codigo }}</div>
+                <div class="col-1 fw-bold text-primary">{{ item.cantidad }}</div>
+                <div class="col-1-5">{{ item.precioUnitario | number: '1.2-2' }} €</div>
+                <div class="col-1-5 text-danger">{{ item.descuento | number: '1.2-2' }} €</div>
+                <div class="col-3 text-start ps-3 fw-bold text-truncate">
+                  {{ item.nombreProducto }}
+                </div>
+                <div class="col-2 fw-bold text-end pe-3">
+                  {{ item.subtotal | number: '1.2-2' }} €
+                </div>
+                <div class="col-2">
+                  <button class="btn btn-outline-danger" (click)="eliminarProducto(item)">
+                    Eliminar
+                  </button>
+                </div>
+              </div>
+            }
+          </cdk-virtual-scroll-viewport>
+
+          <div class="bg-dark text-white p-3 d-flex justify-content-end gap-5">
+            <div class="text-end">
+              <span class="text-secondary small d-block">TOTAL BRUTO</span>
+              <h4 class="m-0 fw-bold">{{ total() | number: '1.2-2' }} €</h4>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="col-md-2 ps-2">
-      <app-teclado [rutaAtras]="'/caja'" (onOk)="agregarProducto($event)"> </app-teclado>
+      <div class="col-md-2 ps-2">
+        <app-teclado (onOk)="agregarProducto($event)"> </app-teclado>
 
-      <div class="d-grid gap-3 mt-3">
-        <button class="btn btn-primary fw-bold shadow-sm py-2" (click)="cobrar()">
-          <i class="bi bi-cash-coin me-1"></i> COBRAR
-        </button>
+        <div class="d-grid gap-3 mt-3">
+          <button class="btn btn-primary fw-bold shadow-sm py-2" (click)="cobrar()">
+            <i class="bi bi-cash-coin me-1"></i> COBRAR
+          </button>
 
-        <button class="btn btn-outline-secondary fw-bold shadow-sm" (click)="imprimir()">
-          <i class="bi bi-printer me-1"></i> Imprimir
-        </button>
+          <button class="btn btn-outline-secondary fw-bold shadow-sm" (click)="imprimir()">
+            <i class="bi bi-printer me-1"></i> Imprimir
+          </button>
 
-        <button class="btn btn-outline-danger fw-bold shadow-sm" (click)="eliminarPedidoCompleto()">
-          <i class="bi bi-trash me-1"></i> ELIMINAR PEDIDO
-        </button>
+          <button
+            class="btn btn-outline-danger fw-bold shadow-sm"
+            (click)="eliminarPedidoCompleto()"
+          >
+            <i class="bi bi-trash me-1"></i> ELIMINAR PEDIDO
+          </button>
+        </div>
       </div>
     </div>
   </div>
+  <app-barra-heramientas [rutaAtras]="'/caja'" />
 </div>

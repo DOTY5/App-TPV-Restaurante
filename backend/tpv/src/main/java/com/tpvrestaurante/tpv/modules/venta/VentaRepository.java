@@ -2,6 +2,7 @@ package com.tpvrestaurante.tpv.modules.venta;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -28,4 +29,6 @@ public interface VentaRepository extends JpaRepository<VentaEntity, Long> {
         "MAX(v.fechaEmision) as ultimoPedido " +
         "FROM VentaEntity v WHERE v.pedido.referenciaId = :ref")
     VentaEstadisticasDto getEstadisticasPorReferencia(@Param("ref") String ref);
+
+    Optional<VentaEntity> findByPedidoId(Long pedidoId);
 }

@@ -191,6 +191,7 @@ CREATE TABLE IF NOT EXISTS venta (
   pedido_id BIGINT NOT NULL,
   cliente_id INT,
   n_ticket VARCHAR(45) NOT NULL,
+  estado ENUM('PENDIENTE', 'PAGADA', 'ANULADA') DEFAULT 'PENDIENTE' NOT NULL,
   monto_total_bruto DECIMAL(10,2) NOT NULL,
   monto_descuento DECIMAL(10,2) DEFAULT 0.00,
   monto_total DECIMAL(10,2) AS (monto_total_bruto - monto_descuento),
@@ -236,7 +237,8 @@ ALTER TABLE transaccion ADD CONSTRAINT fk_venta_transaccion FOREIGN KEY (venta_i
 CREATE OR REPLACE VIEW vista_historial_ventas AS
 SELECT 
     v.id, 
-    v.n_ticket, 
+    v.n_ticket,
+    v.estado,
     v.monto_total_bruto, 
     v.fecha_emision,
     p.referencia_id, 

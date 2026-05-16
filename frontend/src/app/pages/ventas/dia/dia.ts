@@ -126,7 +126,7 @@ export class Dia implements OnInit {
       let ticket = '';
 
       if (venta.tipoServicio !== 'DOMICILIO' && venta.tipoServicio)
-        ticket += `${venta.tipoServicio.substring(0, 5)} `;
+        ticket += `${venta.tipoServicio.substring(0, 4)} `;
       ticket += (venta.referenciaId ?? '').toString().substring(0, 9);
 
       const referencia = ticket.padEnd(9);

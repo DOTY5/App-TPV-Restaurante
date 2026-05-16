@@ -1,17 +1,17 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ClienteService } from './cliente-service';
 import { CommonModule } from '@angular/common';
-import { BotonAtras } from '../../components/boton-atras/boton-atras';
 import { ClienteDto } from './cliente-dto';
 import { Formulario } from '../../components/formulario/formulario';
-import { Ventana } from '../../components/ventana/ventana'; // Reintegrado
+import { Ventana } from '../../components/ventana/ventana';
 import { Dialog } from '@angular/cdk/dialog';
 import { ScrollingModule } from '@angular/cdk/scrolling';
+import { BarraHeramientas } from '../../components/barra-heramientas/barra-heramientas';
 
 @Component({
   selector: 'app-clientes',
   standalone: true,
-  imports: [CommonModule, BotonAtras, ScrollingModule],
+  imports: [CommonModule, ScrollingModule, BarraHeramientas],
   templateUrl: './cliente.html',
   styleUrl: './cliente.css',
 })

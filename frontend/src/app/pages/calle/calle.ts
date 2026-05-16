@@ -3,11 +3,10 @@ import { CommonModule } from '@angular/common';
 import { Dialog } from '@angular/cdk/dialog';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { CalleService } from './calle-service';
-import { CalleDto, DireccionCompletaDTO } from '../direccion/direccion-dto';
+import { CalleDto } from '../direccion/direccion-dto';
 import { BotonAtras } from '../../components/boton-atras/boton-atras';
 import { Formulario } from '../../components/formulario/formulario';
 import { Ventana } from '../../components/ventana/ventana';
-import { DireccionService } from '../direccion/direccion-service';
 import { RouterLink } from '@angular/router';
 
 @Component({

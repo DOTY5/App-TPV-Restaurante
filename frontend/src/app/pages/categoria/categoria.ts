@@ -1,5 +1,4 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
-import { BotonAtras } from '../../components/boton-atras/boton-atras';
 import { CategoriaService } from './categoria-service';
 import { CategoriaDto } from './categoria-dto';
 import { CommonModule } from '@angular/common';
@@ -7,10 +6,11 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 import { Formulario } from '../../components/formulario/formulario';
 import { Dialog } from '@angular/cdk/dialog';
 import { Ventana } from '../../components/ventana/ventana';
+import { BarraHeramientas } from '../../components/barra-heramientas/barra-heramientas';
 
 @Component({
   selector: 'app-categorias',
-  imports: [CommonModule, BotonAtras, ScrollingModule],
+  imports: [CommonModule, ScrollingModule, BarraHeramientas],
   templateUrl: './categoria.html',
   styleUrl: './categoria.css',
 })

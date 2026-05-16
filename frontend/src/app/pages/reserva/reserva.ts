@@ -2,16 +2,16 @@ import { Component, HostListener, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { Dialog } from '@angular/cdk/dialog';
-import { BotonAtras } from '../../components/boton-atras/boton-atras';
 import { Formulario } from '../../components/formulario/formulario';
 import { Ventana } from '../../components/ventana/ventana';
 import { ReservaService } from './reserva-service';
 import { ReservaDTO } from './reserva-dto';
+import { BarraHeramientas } from '../../components/barra-heramientas/barra-heramientas';
 
 @Component({
   selector: 'app-reservas',
   standalone: true,
-  imports: [CommonModule, BotonAtras, ScrollingModule],
+  imports: [CommonModule, ScrollingModule, BarraHeramientas],
   templateUrl: './reserva.html',
   styleUrl: './reserva.css',
 })

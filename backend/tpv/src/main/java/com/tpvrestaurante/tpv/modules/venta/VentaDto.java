@@ -3,11 +3,14 @@ package com.tpvrestaurante.tpv.modules.venta;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import com.tpvrestaurante.tpv.common.base.VentaEstado;
+
 public class VentaDto {
     private Long id;
     private Long pedidoId;
     private Integer clienteId;
     private String nTicket;
+    private VentaEstado estado;
     private BigDecimal montoTotalBruto;
     private BigDecimal montoDescuento;
     private BigDecimal montoTotal;
@@ -26,6 +29,8 @@ public class VentaDto {
     public void setClienteId(Integer clienteId) { this.clienteId = clienteId; }
     public String getnTicket() { return nTicket; }
     public void setnTicket(String nTicket) { this.nTicket = nTicket; }
+    public VentaEstado getEstado() { return estado; }
+    public void setEstado(VentaEstado estado) { this.estado = estado; }
     public BigDecimal getMontoTotalBruto() { return montoTotalBruto; }
     public void setMontoTotalBruto(BigDecimal montoTotalBruto) { this.montoTotalBruto = montoTotalBruto; }
     public BigDecimal getMontoDescuento() { return montoDescuento; }

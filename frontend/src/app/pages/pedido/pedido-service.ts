@@ -21,7 +21,6 @@ export class PedidoService {
     return `${modulo}${cache ? '-cache' : ''}`;
   }
 
-  // --- MÉTODOS LISTADO (Para la Caja) ---
   getAllComer(cache = true): Observable<ComerDto[]> {
     return this.api.get<ComerDto[]>(this.getPath('comer', cache));
   }
@@ -34,7 +33,6 @@ export class PedidoService {
     return this.api.get<RecogerDto[]>(this.getPath('recoger', cache));
   }
 
-  // --- MÉTODOS INDIVIDUALES ---
   getComer(id: number, cache = true): Observable<ComerDto> {
     return this.api.get<ComerDto>(`${this.getPath('comer', cache)}/${id}`);
   }
@@ -59,7 +57,6 @@ export class PedidoService {
     return this.api.post<RecogerDto>(this.getPath('recoger', cache), dto);
   }
 
-  // --- HISTORIAL Y VISTA ---
   getHistorial(): Observable<PedidoDto[]> {
     return this.api.get<PedidoDto[]>('pedidos');
   }
@@ -79,7 +76,6 @@ export class PedidoService {
     return this.api.get<number | null>(`domicilio/frecuente/${telefono}`);
   }
 
-  // --- PROCESO DE VENTA ---
   finalizarVenta(payload: any): Observable<void> {
     return this.api.post<void>('pedidos/finalizar', payload);
   }

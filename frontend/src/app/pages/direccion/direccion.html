@@ -1,80 +1,84 @@
-<div class="container-fluid mt-4 px-5" style="max-width: 1600px">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="fw-bold m-0">Gestión de Direcciones</h2>
-    <div class="d-flex gap-2">
-      <a class="btn btn-outline-primary fw-bold d-flex align-items-center" routerLink="/calles">
-        <span class="me-1">🛣️</span> GESTIONAR CALLES
-      </a>
-      <button class="btn btn-primary fw-bold" (click)="nuevaDireccion()">+ NUEVA DIRECCIÓN</button>
-      <button class="btn btn-success fw-bold" (click)="cargar()" [disabled]="cargando()">
-        @if (cargando()) {
-          <span class="spinner-border spinner-border-sm me-1"></span>
-        } @else {
-          🔄 Recargar
-        }
-      </button>
-    </div>
-  </div>
-
-  <div class="card shadow-sm overflow-hidden">
-    <div class="card shadow-sm overflow-hidden">
-      <div
-        class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2"
-        style="scrollbar-gutter: stable"
-      >
-        <div class="col-2-5 text-start ps-2">Dirección</div>
-        <div class="col-1">Núm.</div>
-        <div class="col-1">Piso</div>
-        <div class="col-1">Codigo Postal</div>
-        <div class="col-2">Lugar / Ref.</div>
-        <div class="col-2-5">Detalles</div>
-        <div class="col-2">Acciones</div>
+<div class="d-flex flex-column min-vh-100 justify-content-end pb-4">
+  <div class="container-fluid mt-4 px-5" style="max-width: 1600px">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold m-0">Gestión de Direcciones</h2>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary fw-bold d-flex align-items-center" routerLink="/calles">
+          <span class="me-1">🛣️</span> GESTIONAR CALLES
+        </a>
+        <button class="btn btn-primary fw-bold" (click)="nuevaDireccion()">
+          + NUEVA DIRECCIÓN
+        </button>
+        <button class="btn btn-success fw-bold" (click)="cargar()" [disabled]="cargando()">
+          @if (cargando()) {
+            <span class="spinner-border spinner-border-sm me-1"></span>
+          } @else {
+            🔄 Recargar
+          }
+        </button>
       </div>
+    </div>
 
-      <cdk-virtual-scroll-viewport itemSize="54" class="viewport">
-        @for (dir of listaDirecciones(); track dir.direccionId) {
-          <div
-            class="row g-0 data-row align-items-center px-2 text-center"
-            style="font-size: 0.85rem; height: 54px"
-          >
-            <div class="col-2-5 text-start ps-2 text-truncate">
-              <span class="fw-bold">{{ dir.viaTipo }}</span>
-              <span class="ms-2">{{ dir.nombreCalle }}</span>
-            </div>
-            <div class="col-1">{{ dir.numero }}</div>
-            <div class="col-1">{{ dir.pisoPuerta || '-' }}</div>
-            <div class="col-1 fw-bold">{{ dir.codigoPostal }}</div>
-            <div class="col-2 text-truncate">
-              {{ dir.nombreLugar || '-' }}
-            </div>
-            <div class="col-2-5 text-truncate text-muted italic px-2" [title]="dir.detalles || ''">
-              {{ dir.detalles || '-' }}
-            </div>
-            <div class="col-2 d-flex justify-content-center gap-2">
-              <button
-                class="btn btn-sm btn-outline-primary"
-                style="width: 90px"
-                (click)="editarDireccion(dir)"
+    <div class="card shadow-sm overflow-hidden">
+      <div class="card shadow-sm overflow-hidden">
+        <div
+          class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2"
+          style="scrollbar-gutter: stable"
+        >
+          <div class="col-2-5 text-start ps-2">Dirección</div>
+          <div class="col-1">Núm.</div>
+          <div class="col-1">Piso</div>
+          <div class="col-1">Codigo Postal</div>
+          <div class="col-2">Lugar / Ref.</div>
+          <div class="col-2-5">Detalles</div>
+          <div class="col-2">Acciones</div>
+        </div>
+
+        <cdk-virtual-scroll-viewport itemSize="54" class="viewport">
+          @for (dir of listaDirecciones(); track dir.direccionId) {
+            <div
+              class="row g-0 data-row align-items-center px-2 text-center"
+              style="font-size: 0.85rem; height: 54px"
+            >
+              <div class="col-2-5 text-start ps-2 text-truncate">
+                <span class="fw-bold">{{ dir.viaTipo }}</span>
+                <span class="ms-2">{{ dir.nombreCalle }}</span>
+              </div>
+              <div class="col-1">{{ dir.numero }}</div>
+              <div class="col-1">{{ dir.pisoPuerta || '-' }}</div>
+              <div class="col-1 fw-bold">{{ dir.codigoPostal }}</div>
+              <div class="col-2 text-truncate">
+                {{ dir.nombreLugar || '-' }}
+              </div>
+              <div
+                class="col-2-5 text-truncate text-muted italic px-2"
+                [title]="dir.detalles || ''"
               >
-                Editar
-              </button>
-              <button
-                class="btn btn-sm btn-outline-danger"
-                style="width: 90px"
-                (click)="borrar(dir)"
-              >
-                Eliminar
-              </button>
+                {{ dir.detalles || '-' }}
+              </div>
+              <div class="col-2 d-flex justify-content-center gap-2">
+                <button
+                  class="btn btn-sm btn-outline-primary"
+                  style="width: 90px"
+                  (click)="editarDireccion(dir)"
+                >
+                  Editar
+                </button>
+                <button
+                  class="btn btn-sm btn-outline-danger"
+                  style="width: 90px"
+                  (click)="borrar(dir)"
+                >
+                  Eliminar
+                </button>
+              </div>
             </div>
-          </div>
-        } @empty {
-          <div class="p-5 text-center text-muted">No hay direcciones registradas.</div>
-        }
-      </cdk-virtual-scroll-viewport>
+          } @empty {
+            <div class="p-5 text-center text-muted">No hay direcciones registradas.</div>
+          }
+        </cdk-virtual-scroll-viewport>
+      </div>
     </div>
   </div>
-
-  <div class="mt-4 d-flex justify-content-center">
-    <app-boton-atras></app-boton-atras>
-  </div>
+  <app-barra-heramientas />
 </div>

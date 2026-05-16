@@ -1,6 +1,6 @@
 /* --- Contenedor de Scroll CDK --- */
 .viewport {
-  height: 650px;
+  height: 750px;
   width: 100%;
   background: white;
   overflow-x: hidden;

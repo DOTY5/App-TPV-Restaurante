@@ -28,7 +28,6 @@ public class DetalleCacheService {
     public DetalleCacheDto save(DetalleCacheDto dto) {
         BigDecimal precioNormalizado = dto.getPrecioUnitario().stripTrailingZeros();
         
-        // Creamos el ID con el nuevo campo tipoServicio
         DetalleCacheId id = new DetalleCacheId(
             dto.getReferenciaId(), 
             dto.getTipoServicio(), 

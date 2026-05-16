@@ -6,11 +6,12 @@ import { AuthService } from '../../services/auth-service';
 import { Ventana } from '../../components/ventana/ventana';
 import { UsuarioService } from '../usuarios/usuario-service';
 import { UsuarioDto } from '../usuarios/usuario-dto';
+import { Reloj } from '../../components/reloj/reloj';
 
 @Component({
   selector: 'app-inicio',
   standalone: true,
-  imports: [DialogModule],
+  imports: [DialogModule, Reloj],
   templateUrl: './inicio.html',
   styleUrl: './inicio.css',
 })
@@ -150,6 +151,12 @@ export class Inicio implements OnInit, OnDestroy {
     rolRequerido: 'ADMIN' | 'CAMARERO' | 'COCINA' | 'REPARTIDOR' | null,
     accionExito: () => void,
   ) {
+    if (!this.listaUsuarios() || this.listaUsuarios().length === 0) {
+      console.log('No se detectaron usuarios en el sistema. Acceso concedido automáticamente.');
+      accionExito();
+      return;
+    }
+
     if (this.dialogoAbierto) return;
 
     const opcionesMapeadas = this.listaUsuarios().map((u) => ({

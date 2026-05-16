@@ -37,8 +37,9 @@
     <div class="col-1">Efectivo</div>
     <div class="col-1">Tarjeta</div>
     <div class="col-1">Otro</div>
-    <div class="col-2">Total pagado</div>
-    <div class="col-2">Total</div>
+    <div class="col-1">Estado</div>
+    <div class="col-1-5">Total Pagado</div>
+    <div class="col-1-5">Total</div>
   </div>
 
   <cdk-virtual-scroll-viewport itemSize="50" class="viewport" style="height: 600px">
@@ -55,10 +56,22 @@
         <div class="col-1">{{ venta.pagoEfectivo ?? 0 | number: '1.2-2' }}</div>
         <div class="col-1">{{ venta.pagoTarjeta ?? 0 | number: '1.2-2' }}</div>
         <div class="col-1">{{ venta.pagoOtro ?? 0 | number: '1.2-2' }}</div>
-        <div class="col-2 text-success fw-bold">
+        <div class="col-1">
+          <span
+            class="badge rounded-pill px-2 py-1 small fw-bold"
+            [ngClass]="{
+              'bg-success text-white': venta.estado === 'PAGADA',
+              'bg-warning text-dark': venta.estado === 'PENDIENTE',
+              'bg-danger text-white': venta.estado === 'ANULADA',
+            }"
+          >
+            {{ venta.estado }}
+          </span>
+        </div>
+        <div class="col-1-5 text-success fw-bold">
           {{ venta.montoTotalPagado ?? 0 | currency: 'EUR' }}
         </div>
-        <div class="col-2 fw-bold text-dark">
+        <div class="col-1-5 fw-bold text-dark">
           {{ venta.montoTotalBruto ?? 0 | currency: 'EUR' }}
         </div>
       </div>

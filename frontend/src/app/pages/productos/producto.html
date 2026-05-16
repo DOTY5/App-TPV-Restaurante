@@ -1,183 +1,187 @@
-<div class="container-fluid mt-4 px-5" style="max-width: 1600px">
-  <div class="d-flex justify-content-between w-100 mb-4 px-3">
-    <h2 class="mb-0 fw-bold">Catálogo de Productos</h2>
+<div class="d-flex flex-column min-vh-100 justify-content-end pb-4">
+  <div class="container-fluid mt-4 px-5" style="max-width: 1600px">
+    <div class="d-flex justify-content-between w-100 mb-4 px-3">
+      <h2 class="mb-0 fw-bold">Catálogo de Productos</h2>
 
-    <div class="d-flex gap-2">
-      @if (guardadoExitoso()) {
-        <div class="text-success fw-bold d-flex align-items-center animate-fade-in">
-          <i class="bi bi-check-circle-fill me-1"></i> ¡Guardado con éxito!
-        </div>
-      }
-      @if (tieneCambios()) {
-        <button
-          class="btn btn-outline-secondary fw-bold shadow-sm"
-          (click)="descartarTodosLosCambios()"
-        >
-          <i class="bi bi-trash3 me-1"></i> DESCARTAR
-        </button>
-
-        <button
-          class="btn btn-warning fw-bold shadow-sm"
-          (click)="guardarTodo()"
-          [disabled]="estadoValidacion().invalido"
-        >
-          @if (estadoValidacion().errores.duplicados) {
-            ⚠️ ID DUPLICADO
-          } @else if (estadoValidacion().errores.nombres) {
-            ⚠️ NOMBRE VACÍO
-          } @else if (estadoValidacion().errores.categorias) {
-            ⚠️ ELIJA CATEGORÍA
-          } @else {
-            💾 GUARDAR {{ cambios().size }} CAMBIO(S)
-          }
-        </button>
-      }
-      <button
-        class="btn btn-primary fw-bold"
-        style="min-width: 140px; height: 38px"
-        (click)="crearFilaVaciaYEnfocar()"
-      >
-        + NUEVO PRODUCTO
-      </button>
-      <button
-        class="btn btn-success fw-bold d-flex align-items-center justify-content-center"
-        (click)="cargar()"
-        [disabled]="cargando()"
-        style="min-width: 140px; height: 38px"
-      >
-        @if (cargando()) {
-          <span class="spinner-border spinner-border-sm me-2"></span> Cargando...
-        } @else {
-          <span class="me-2">🔄</span> Recargar
+      <div class="d-flex gap-2">
+        @if (guardadoExitoso()) {
+          <div class="text-success fw-bold d-flex align-items-center animate-fade-in">
+            <i class="bi bi-check-circle-fill me-1"></i> ¡Guardado con éxito!
+          </div>
         }
-      </button>
+        @if (tieneCambios()) {
+          <button
+            class="btn btn-outline-secondary fw-bold shadow-sm"
+            (click)="descartarTodosLosCambios()"
+          >
+            <i class="bi bi-trash3 me-1"></i> DESCARTAR
+          </button>
 
-      <app-select
-        [items]="listaCategoriasConTodo()"
-        [seleccionado]="filtroCategoria()"
-        [etiquetaSeleccionada]="obtenerEtiquetaFiltro(filtroCategoria())"
-        [ancho]="'200px'"
-        [flechas]="false"
-        (cambioValor)="filtroCategoria.set(+$event)"
-      ></app-select>
-    </div>
-  </div>
-</div>
-
-<div class="container d-flex flex-column align-items-center mt-4">
-  <div class="card w-100 shadow-sm overflow-hidden">
-    <div
-      class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2"
-      style="scrollbar-gutter: stable"
-    >
-      <div class="col-2">Codigo</div>
-      <div class="col-4">Producto</div>
-      <div class="col-2">Precio</div>
-      <div class="col-2">Categoría</div>
-      <div class="col-2">Acciones</div>
-    </div>
-
-    <cdk-virtual-scroll-viewport
-      cdkScrollable
-      itemSize="60"
-      class="viewport"
-      style="height: 700px; scrollbar-gutter: stable"
-    >
-      @for (prod of listaFiltrada(); track prod.id) {
-        @let prodEditado = cambios().get(prod.id) ?? prod;
-        <div
-          class="row g-0 border-bottom align-items-center bg-white"
-          [class.bg-warning-subtle]="cambios().has(prod.id)"
-          [class.bg-info-subtle]="prod.temp"
-          [class.bg-warning-subtle]="cambios().has(prod.id) && !prod.temp"
-          style="height: 60px"
-        >
-          <div class="col-2 px-3">
-            <input
-              #inId
-              type="text"
-              [value]="prodEditado.codigo"
-              (change)="registrarCambio(prod.id, prod, 'codigo', inId.value)"
-              class="form-control form-control-sm text-center fw-bold"
-              [class.bg-danger]="estadoValidacion().idsDuplicados.has(prodEditado.codigo)"
-              [class.text-white]="estadoValidacion().idsDuplicados.has(prodEditado.codigo)"
-            />
-          </div>
-
-          <div class="col-4 pe-2">
-            <input
-              #inNom
-              type="text"
-              [value]="prodEditado.nombre"
-              (change)="registrarCambio(prod.id, prod, 'nombre', inNom.value)"
-              (keydown.enter)="$event.preventDefault(); inPre.focus()"
-              class="form-control form-control-sm fw-bold"
-              [class.is-invalid]="prodEditado.nombre === ''"
-            />
-          </div>
-
-          <div class="col-2 px-2">
-            <input
-              #inPre
-              type="number"
-              [value]="prodEditado.precio | number: '1.2-2'"
-              step="0.05"
-              (change)="registrarCambio(prod.id, prod, 'precio', inPre.value)"
-              (keydown.enter)="$event.preventDefault(); inCat.focus()"
-              (focus)="$any($event.target).select()"
-              (blur)="inPre.value = (+inPre.value).toFixed(2)"
-              class="form-control form-control-sm text-center fw-bold"
-            />
-          </div>
-
-          <div class="col-2 ps-2">
-            <app-select
-              #inCat
-              [items]="listaCategorias()"
-              [seleccionado]="prodEditado.categoriaId"
-              [etiquetaSeleccionada]="
-                prodEditado.categoriaId === 0
-                  ? '---'
-                  : obtenerEtiquetaFiltro(prodEditado.categoriaId)
-              "
-              [ancho]="'200px'"
-              [flechas]="false"
-              (cambioValor)="cambiarCategoria(prod.id, prod, $event)"
-            ></app-select>
-          </div>
-
-          <div class="col-2 text-center d-flex justify-content-center gap-2">
-            <button
-              class="btn btn-sm"
-              style="width: 90px"
-              [class.btn-outline-danger]="!cambios().has(prod.id)"
-              [class.btn-outline-warning]="cambios().has(prod.id)"
-              (click)="borrar(prod)"
-            >
-              @if (cambios().has(prod.id)) {
-                Descartar
-              } @else {
-                Eliminar
-              }
-            </button>
-          </div>
-        </div>
-      } @empty {
-        <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted">
-          <i class="bi bi-search mb-2" style="font-size: 2rem"></i>
-          <p class="fw-bold m-0">
-            @if (filtroCategoria() === 0) {
-              No hay productos registrados en el catálogo
+          <button
+            class="btn btn-warning fw-bold shadow-sm"
+            (click)="guardarTodo()"
+            [disabled]="estadoValidacion().invalido"
+          >
+            @if (estadoValidacion().errores.duplicados) {
+              ⚠️ ID DUPLICADO
+            } @else if (estadoValidacion().errores.nombres) {
+              ⚠️ NOMBRE VACÍO
+            } @else if (estadoValidacion().errores.categorias) {
+              ⚠️ ELIJA CATEGORÍA
             } @else {
-              No hay productos en esta categoría
+              💾 GUARDAR {{ cambios().size }} CAMBIO(S)
             }
-          </p>
-          @if (filtroCategoria() !== 0) {
-            <small>Prueba seleccionando "Todo" o creando un producto nuevo.</small>
+          </button>
+        }
+        <button
+          class="btn btn-primary fw-bold"
+          style="min-width: 140px; height: 38px"
+          (click)="crearFilaVaciaYEnfocar()"
+        >
+          + NUEVO PRODUCTO
+        </button>
+        <button
+          class="btn btn-success fw-bold d-flex align-items-center justify-content-center"
+          (click)="cargar()"
+          [disabled]="cargando()"
+          style="min-width: 140px; height: 38px"
+        >
+          @if (cargando()) {
+            <span class="spinner-border spinner-border-sm me-2"></span> Cargando...
+          } @else {
+            <span class="me-2">🔄</span> Recargar
           }
-        </div>
-      }
-    </cdk-virtual-scroll-viewport>
+        </button>
+
+        <app-select
+          [items]="listaCategoriasConTodo()"
+          [seleccionado]="filtroCategoria()"
+          [etiquetaSeleccionada]="obtenerEtiquetaFiltro(filtroCategoria())"
+          [ancho]="'200px'"
+          [flechas]="false"
+          (cambioValor)="filtroCategoria.set(+$event)"
+        ></app-select>
+      </div>
+    </div>
   </div>
-  <div class="mt-4"><app-boton-atras></app-boton-atras></div>
+
+  <div class="container d-flex flex-column align-items-center mt-4">
+    <div class="card w-100 shadow-sm overflow-hidden">
+      <div
+        class="row g-0 bg-light border-bottom fw-bold text-center py-2 px-2"
+        style="scrollbar-gutter: stable"
+      >
+        <div class="col-2">Codigo</div>
+        <div class="col-4">Producto</div>
+        <div class="col-2">Precio</div>
+        <div class="col-2">Categoría</div>
+        <div class="col-2">Acciones</div>
+      </div>
+
+      <cdk-virtual-scroll-viewport
+        cdkScrollable
+        itemSize="60"
+        class="viewport"
+        style="height: 700px; scrollbar-gutter: stable"
+      >
+        @for (prod of listaFiltrada(); track prod.id) {
+          @let prodEditado = cambios().get(prod.id) ?? prod;
+          <div
+            class="row g-0 border-bottom align-items-center bg-white"
+            [class.bg-warning-subtle]="cambios().has(prod.id)"
+            [class.bg-info-subtle]="prod.temp"
+            [class.bg-warning-subtle]="cambios().has(prod.id) && !prod.temp"
+            style="height: 60px"
+          >
+            <div class="col-2 px-3">
+              <input
+                #inId
+                type="text"
+                [value]="prodEditado.codigo"
+                (change)="registrarCambio(prod.id, prod, 'codigo', inId.value)"
+                class="form-control form-control-sm text-center fw-bold"
+                [class.bg-danger]="estadoValidacion().idsDuplicados.has(prodEditado.codigo)"
+                [class.text-white]="estadoValidacion().idsDuplicados.has(prodEditado.codigo)"
+              />
+            </div>
+
+            <div class="col-4 pe-2">
+              <input
+                #inNom
+                type="text"
+                [value]="prodEditado.nombre"
+                (change)="registrarCambio(prod.id, prod, 'nombre', inNom.value)"
+                (keydown.enter)="$event.preventDefault(); inPre.focus()"
+                class="form-control form-control-sm fw-bold"
+                [class.is-invalid]="prodEditado.nombre === ''"
+              />
+            </div>
+
+            <div class="col-2 px-2">
+              <input
+                #inPre
+                type="number"
+                [value]="prodEditado.precio | number: '1.2-2'"
+                step="0.05"
+                (change)="registrarCambio(prod.id, prod, 'precio', inPre.value)"
+                (keydown.enter)="$event.preventDefault(); inCat.focus()"
+                (focus)="$any($event.target).select()"
+                (blur)="inPre.value = (+inPre.value).toFixed(2)"
+                class="form-control form-control-sm text-center fw-bold"
+              />
+            </div>
+
+            <div class="col-2 ps-2">
+              <app-select
+                #inCat
+                [items]="listaCategorias()"
+                [seleccionado]="prodEditado.categoriaId"
+                [etiquetaSeleccionada]="
+                  prodEditado.categoriaId === 0
+                    ? '---'
+                    : obtenerEtiquetaFiltro(prodEditado.categoriaId)
+                "
+                [ancho]="'200px'"
+                [flechas]="false"
+                (cambioValor)="cambiarCategoria(prod.id, prod, $event)"
+              ></app-select>
+            </div>
+
+            <div class="col-2 text-center d-flex justify-content-center gap-2">
+              <button
+                class="btn btn-sm"
+                style="width: 90px"
+                [class.btn-outline-danger]="!cambios().has(prod.id)"
+                [class.btn-outline-warning]="cambios().has(prod.id)"
+                (click)="borrar(prod)"
+              >
+                @if (cambios().has(prod.id)) {
+                  Descartar
+                } @else {
+                  Eliminar
+                }
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <div
+            class="d-flex flex-column align-items-center justify-content-center h-100 text-muted"
+          >
+            <i class="bi bi-search mb-2" style="font-size: 2rem"></i>
+            <p class="fw-bold m-0">
+              @if (filtroCategoria() === 0) {
+                No hay productos registrados en el catálogo
+              } @else {
+                No hay productos en esta categoría
+              }
+            </p>
+            @if (filtroCategoria() !== 0) {
+              <small>Prueba seleccionando "Todo" o creando un producto nuevo.</small>
+            }
+          </div>
+        }
+      </cdk-virtual-scroll-viewport>
+    </div>
+  </div>
+  <app-barra-heramientas />
 </div>

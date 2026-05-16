@@ -11,7 +11,6 @@ import {
 } from '@angular/core';
 import { ProductoService } from './producto-service';
 import { CommonModule } from '@angular/common';
-import { BotonAtras } from '../../components/boton-atras/boton-atras';
 import { ProductoDto } from './producto-dto';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { CategoriaDto } from '../categoria/categoria-dto';
@@ -20,11 +19,12 @@ import { Ventana } from '../../components/ventana/ventana';
 import { Dialog } from '@angular/cdk/dialog';
 import { Select } from '../../components/select/select';
 import { CategoriaService } from '../categoria/categoria-service';
+import { BarraHeramientas } from '../../components/barra-heramientas/barra-heramientas';
 
 @Component({
   selector: 'app-productos',
   standalone: true,
-  imports: [CommonModule, BotonAtras, ScrollingModule, FormsModule, Select],
+  imports: [CommonModule, ScrollingModule, FormsModule, Select, BarraHeramientas],
   templateUrl: './producto.html',
   styleUrl: './producto.css',
 })

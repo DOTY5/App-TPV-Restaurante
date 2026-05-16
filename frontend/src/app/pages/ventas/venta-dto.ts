@@ -1,7 +1,14 @@
+export enum VentaEstado {
+  PENDIENTE = 'PENDIENTE',
+  PAGADA = 'PAGADA',
+  ANULADA = 'ANULADA',
+}
+
 export interface VentaDto {
   id?: number;
   clienteId?: number;
   nTicket?: string;
+  estado?: VentaEstado;
   montoTotalBruto: number;
   montoSubtotal?: number;
   montoImpuesto?: number;

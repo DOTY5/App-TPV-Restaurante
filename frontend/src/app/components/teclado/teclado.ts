@@ -9,12 +9,11 @@ import {
 } from '@angular/core';
 import { Boton } from '../boton/boton';
 import { CommonModule } from '@angular/common';
-import { BotonAtras } from '../boton-atras/boton-atras';
 
 @Component({
   selector: 'app-teclado',
   standalone: true,
-  imports: [Boton, BotonAtras, CommonModule],
+  imports: [Boton, CommonModule],
   templateUrl: './teclado.html',
   styleUrl: './teclado.css',
 })

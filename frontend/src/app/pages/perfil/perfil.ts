@@ -1,16 +1,16 @@
 import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BotonAtras } from '../../components/boton-atras/boton-atras';
 import { EmpresaDto } from './perfil-dto';
 import { PerfilService } from './perfil-service';
 import { Formulario } from '../../components/formulario/formulario';
 import { Dialog } from '@angular/cdk/dialog';
 import { Select } from '../../components/select/select';
+import { BarraHeramientas } from '../../components/barra-heramientas/barra-heramientas';
 
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [CommonModule, BotonAtras, Select],
+  imports: [CommonModule, Select, BarraHeramientas],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
 })
@@ -58,11 +58,43 @@ export class Perfil implements OnInit {
 
   private obtenerCamposEmpresa(empresa?: EmpresaDto): any[] {
     return [
-      { nombre: 'nombre', label: 'Nombre Comercial', tipo: 'text', valorInicial: empresa?.nombre, required: true, },
-      { nombre: 'nif', label: 'NIF/CIF', tipo: 'text', valorInicial: empresa?.nif, required: true, cols: 6, },
-      { nombre: 'ivaPorcentaje', label: 'IVA (%)', tipo: 'number', valorInicial: empresa?.ivaPorcentaje ?? 10, required: true, cols: 6, },
-      { nombre: 'direccion', label: 'Dirección', tipo: 'text', valorInicial: empresa?.direccion, required: true, },
-      { nombre: 'telefono', label: 'Teléfono', tipo: 'text', valorInicial: empresa?.telefono, required: true, },
+      {
+        nombre: 'nombre',
+        label: 'Nombre Comercial',
+        tipo: 'text',
+        valorInicial: empresa?.nombre,
+        required: true,
+      },
+      {
+        nombre: 'nif',
+        label: 'NIF/CIF',
+        tipo: 'text',
+        valorInicial: empresa?.nif,
+        required: true,
+        cols: 6,
+      },
+      {
+        nombre: 'ivaPorcentaje',
+        label: 'IVA (%)',
+        tipo: 'number',
+        valorInicial: empresa?.ivaPorcentaje ?? 10,
+        required: true,
+        cols: 6,
+      },
+      {
+        nombre: 'direccion',
+        label: 'Dirección',
+        tipo: 'text',
+        valorInicial: empresa?.direccion,
+        required: true,
+      },
+      {
+        nombre: 'telefono',
+        label: 'Teléfono',
+        tipo: 'text',
+        valorInicial: empresa?.telefono,
+        required: true,
+      },
       { nombre: 'email', label: 'Correo Electrónico', tipo: 'text', valorInicial: empresa?.email },
       { nombre: 'web', label: 'Sitio Web', tipo: 'text', valorInicial: empresa?.web },
       { nombre: 'logoUrl', label: 'URL del Logo', tipo: 'text', valorInicial: empresa?.logoUrl },

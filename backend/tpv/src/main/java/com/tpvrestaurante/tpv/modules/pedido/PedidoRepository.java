@@ -8,8 +8,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.tpvrestaurante.tpv.modules.pedido.join.PedidoDetalleDTO;
-
-// En PedidoRepository.java
 import com.tpvrestaurante.tpv.common.base.TipoServicio;
 
 @Repository

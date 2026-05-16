@@ -1,6 +1,7 @@
 package com.tpvrestaurante.tpv.modules.venta;
 
 import com.tpvrestaurante.tpv.common.base.BaseEntity;
+import com.tpvrestaurante.tpv.common.base.VentaEstado;
 import com.tpvrestaurante.tpv.modules.cliente.ClienteEntity;
 import com.tpvrestaurante.tpv.modules.pedido.PedidoEntity;
 import jakarta.persistence.*;
@@ -25,6 +26,10 @@ public class VentaEntity extends BaseEntity {
 
     @Column(name = "n_ticket", nullable = false, unique = true, length = 45)
     private String nTicket;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "estado", nullable = false, length = 20)
+    private VentaEstado estado = VentaEstado.PENDIENTE;
 
     @Column(name = "monto_total_bruto", nullable = false, precision = 10, scale = 2)
     private BigDecimal montoTotalBruto;
@@ -57,6 +62,8 @@ public class VentaEntity extends BaseEntity {
     public void setCliente(ClienteEntity cliente) { this.cliente = cliente; }
     public String getnTicket() { return nTicket; }
     public void setnTicket(String nTicket) { this.nTicket = nTicket; }
+    public VentaEstado getEstado() { return estado; }
+    public void setEstado(VentaEstado estado) { this.estado = estado; }
     public BigDecimal getMontoTotalBruto() { return montoTotalBruto; }
     public void setMontoTotalBruto(BigDecimal montoTotalBruto) { this.montoTotalBruto = montoTotalBruto; }
     public BigDecimal getMontoDescuento() { return montoDescuento; }

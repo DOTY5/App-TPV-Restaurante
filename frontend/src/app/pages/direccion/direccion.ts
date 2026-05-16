@@ -4,15 +4,15 @@ import { Dialog } from '@angular/cdk/dialog';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { CalleService } from '../calle/calle-service';
 import { CalleDto, DireccionCompletaDTO, DireccionDto } from './direccion-dto';
-import { BotonAtras } from '../../components/boton-atras/boton-atras';
 import { Formulario } from '../../components/formulario/formulario';
 import { Ventana } from '../../components/ventana/ventana';
 import { DireccionService } from './direccion-service';
 import { RouterLink } from '@angular/router';
+import { BarraHeramientas } from '../../components/barra-heramientas/barra-heramientas';
 
 @Component({
   selector: 'app-direcciones',
-  imports: [ScrollingModule, BotonAtras, CommonModule, RouterLink],
+  imports: [ScrollingModule, CommonModule, RouterLink, BarraHeramientas],
   templateUrl: './direccion.html',
   styleUrl: './direccion.css',
 })
@@ -81,12 +81,18 @@ export class Direccion implements OnInit {
           title: 'Nueva Calle',
           campos: [
             {
-              nombre: 'viaTipo', label: 'Tipo', tipo: 'select', ancho: '150px',
-              opciones: [ 
-                { label: '- Seleccione -', valor: '' }, 
-                'Calle', 'Avenida', 'Plaza', 'Paseo', 
+              nombre: 'viaTipo',
+              label: 'Tipo',
+              tipo: 'select',
+              ancho: '150px',
+              opciones: [
+                { label: '- Seleccione -', valor: '' },
+                'Calle',
+                'Avenida',
+                'Plaza',
+                'Paseo',
               ],
-              required: true, 
+              required: true,
               cols: 4,
             },
             { nombre: 'nombre', label: 'Nombre', tipo: 'text', required: true, cols: 8 },
@@ -108,7 +114,10 @@ export class Direccion implements OnInit {
   private obtenerCampos(d?: any) {
     return [
       {
-        nombre: 'calleId', label: 'Calle / Vía', tipo: 'select', ancho: '350px',
+        nombre: 'calleId',
+        label: 'Calle / Vía',
+        tipo: 'select',
+        ancho: '350px',
         valorInicial: d?.direccionId
           ? this.listaCalles().find((c) => c.nombre === d.nombreCalle)?.id
           : d?.calleId || '',
@@ -120,32 +129,46 @@ export class Direccion implements OnInit {
         ],
       },
       {
-        nombre: 'accionCalle', tipo: 'boton', labelBoton: '+ NUEVA CALLE', clase: 'btn-success',
+        nombre: 'accionCalle',
+        tipo: 'boton',
+        labelBoton: '+ NUEVA CALLE',
+        clase: 'btn-success',
         cols: 4,
         callback: (v: any) => this.nuevaCalle(v),
       },
       {
-        nombre: 'numero', label: 'Número', tipo: 'text', valorInicial: d?.numero || '',
+        nombre: 'numero',
+        label: 'Número',
+        tipo: 'text',
+        valorInicial: d?.numero || '',
         required: true,
         cols: 4,
       },
       {
-        nombre: 'pisoPuerta', label: 'Piso', tipo: 'text',
+        nombre: 'pisoPuerta',
+        label: 'Piso',
+        tipo: 'text',
         valorInicial: d?.pisoPuerta || '',
         cols: 4,
       },
       {
-        nombre: 'codigoPostal', label: 'C.P.', tipo: 'text',
+        nombre: 'codigoPostal',
+        label: 'C.P.',
+        tipo: 'text',
         valorInicial: d?.codigoPostal || '',
         cols: 4,
       },
       {
-        nombre: 'nombreLugar', label: 'Referencia', tipo: 'text',
+        nombre: 'nombreLugar',
+        label: 'Referencia',
+        tipo: 'text',
         valorInicial: d?.nombreLugar || '',
         cols: 12,
       },
       {
-        nombre: 'detalles', label: 'Detalles', tipo: 'text',
+        nombre: 'detalles',
+        label: 'Detalles',
+        tipo: 'text',
         valorInicial: d?.detalles || '',
         cols: 12,
       },

@@ -48,7 +48,6 @@ export class Calendario {
     return this.meses[index]?.nombre || '';
   }
 
-  // Método centralizado para emitir el formato SQL YYYY-MM-DD HH:mm:ss
   private emitirFechaSQL() {
     const pad = (n: any) => String(n).padStart(2, '0');
     const fechaSQL = `${this.anioActual}-${pad(this.mesActual)}-${pad(this.diaActual)} ${pad(this.hora)}:${pad(this.minuto)}:00`;

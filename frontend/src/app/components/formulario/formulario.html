@@ -13,7 +13,7 @@
 
   <form [formGroup]="form" (ngSubmit)="confirmar()" class="px-1">
     <div class="ventana-body pe-2">
-      @for (campo of data.campos; track campo.nombre) {
+      @for (campo of data.campos; track $index) {
         <div
           class="campo-grupo d-flex flex-column"
           [style.grid-column]="'span ' + (campo.cols || 12)"

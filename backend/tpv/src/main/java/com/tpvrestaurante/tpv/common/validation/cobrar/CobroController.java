@@ -14,11 +14,19 @@ public class CobroController {
     }
 
     @PostMapping
-    public ResponseEntity<Void> procesarCobro(@RequestBody CobroRequest request) {
-        cobroService.cobrar(
+    public ResponseEntity<CobroResponse> procesarCobro(@RequestBody CobroRequest request) {
+        CobroResponse response = cobroService.cobrar(
             request.pedido(), 
-            request.venta(), 
-            request.transaccion()
+            request.venta()
+        );
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/registrar-pago")
+    public ResponseEntity<Void> registrarPagoFinal(@RequestBody CobroRequest request) {
+        cobroService.registrarTransaccionPago(
+            request.transaccion(), 
+            request.pedido()
         );
         return ResponseEntity.ok().build();
     }

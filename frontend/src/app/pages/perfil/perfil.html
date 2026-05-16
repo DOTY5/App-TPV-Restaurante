@@ -1,117 +1,125 @@
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-lg-10">
-      <div class="card mb-4 border-0 shadow-sm">
-        <div
-          class="card-body bg-dark rounded text-white d-flex align-items-center justify-content-between"
-        >
-          <div class="d-flex align-items-center gap-3">
-            <i class="bi bi-buildings-fill fs-3 text-warning"></i>
-            <h4 class="mb-0">Panel de Empresa</h4>
-          </div>
+<div class="d-flex flex-column min-vh-100 justify-content-between justify-content-end pb-4">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="card mb-4 border-0 shadow-sm">
+          <div
+            class="card-body bg-dark rounded text-white d-flex align-items-center justify-content-between"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-buildings-fill fs-3 text-warning"></i>
+              <h4 class="mb-0">Panel de Empresa</h4>
+            </div>
 
-          <div class="d-flex align-items-center gap-2">
-            <button
-              class="btn btn-outline-warning d-flex align-items-center gap-2 px-3"
-              (click)="nuevaEmpresa()"
-              title="Registrar nueva empresa"
-            >
-              <i class="bi bi-plus-circle-fill"></i>
-              <span class="d-none d-md-inline">Añadir</span>
-            </button>
+            <div class="d-flex align-items-center gap-2">
+              <button
+                class="btn btn-outline-warning d-flex align-items-center gap-2 px-3"
+                (click)="nuevaEmpresa()"
+                title="Registrar nueva empresa"
+              >
+                <i class="bi bi-plus-circle-fill"></i>
+                <span class="d-none d-md-inline">Añadir</span>
+              </button>
 
-            <div style="min-width: 250px" class="bg-light fw-bold rounded">
-              <app-select
-                [items]="listaEmpresas()"
-                [seleccionado]="empresaActual()?.id"
-                [etiquetaSeleccionada]="empresaActual()?.nombre || 'Seleccionar empresa...'"
-                [ancho]="'250px'"
-                (cambioValor)="actualizarSeleccion($event)"
-              ></app-select>
+              <div style="min-width: 250px" class="bg-light fw-bold rounded">
+                <app-select
+                  [items]="listaEmpresas()"
+                  [seleccionado]="empresaActual()?.id"
+                  [etiquetaSeleccionada]="empresaActual()?.nombre || 'Seleccionar empresa...'"
+                  [ancho]="'250px'"
+                  (cambioValor)="actualizarSeleccion($event)"
+                ></app-select>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      @if (empresaActual(); as empresa) {
-        <div class="card shadow-sm">
-          <div class="row g-0">
-            <div
-              class="col-md-4 bg-light d-flex flex-column align-items-center justify-content-center p-4 border-end"
-            >
+        @if (empresaActual(); as empresa) {
+          <div class="card shadow-sm">
+            <div class="row g-0">
               <div
-                class="rounded-circle bg-white shadow-sm d-flex align-items-center justify-content-center mb-3"
-                style="width: 150px; height: 150px; overflow: hidden"
+                class="col-md-4 bg-light d-flex flex-column align-items-center justify-content-center p-4 border-end"
               >
-                @if (empresa.logoUrl) {
-                  <img [src]="empresa.logoUrl" class="img-fluid" alt="Logo" />
-                } @else {
-                  <i class="bi bi-image text-muted fs-1"></i>
-                }
+                <div
+                  class="rounded-circle bg-white shadow-sm d-flex align-items-center justify-content-center mb-3"
+                  style="width: 150px; height: 150px; overflow: hidden"
+                >
+                  @if (empresa.logoUrl) {
+                    <img [src]="empresa.logoUrl" class="img-fluid" alt="Logo" />
+                  } @else {
+                    <i class="bi bi-image text-muted fs-1"></i>
+                  }
+                </div>
+                <h3 class="text-center fw-bold">{{ empresa.nombre }}</h3>
+                <span class="badge bg-secondary px-3 py-2">{{ empresa.nif }}</span>
               </div>
-              <h3 class="text-center fw-bold">{{ empresa.nombre }}</h3>
-              <span class="badge bg-secondary px-3 py-2">{{ empresa.nif }}</span>
-            </div>
 
-            <div class="col-md-8">
-              <div class="card-body p-4">
-                <h5 class="text-muted text-uppercase small fw-bold mb-4 border-bottom pb-2">
-                  Información General
-                </h5>
+              <div class="col-md-8">
+                <div class="card-body p-4">
+                  <h5 class="text-muted text-uppercase small fw-bold mb-4 border-bottom pb-2">
+                    Información General
+                  </h5>
 
-                <div class="row">
-                  <div class="col-md-6 mb-4">
-                    <label class="d-block text-muted small">Dirección</label>
-                    <span class="fw-medium">{{ empresa.direccion || 'No registrada' }}</span>
-                  </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-4">
+                      <label class="d-block text-muted small">Dirección</label>
+                      <span class="fw-medium">{{ empresa.direccion || 'No registrada' }}</span>
+                    </div>
 
-                  <div class="col-md-6 mb-4">
-                    <label class="d-block text-muted small">Teléfono</label>
-                    <span class="fw-medium">{{ empresa.telefono || 'No registrado' }}</span>
-                  </div>
+                    <div class="col-md-6 mb-4">
+                      <label class="d-block text-muted small">Teléfono</label>
+                      <span class="fw-medium">{{ empresa.telefono || 'No registrado' }}</span>
+                    </div>
 
-                  <div class="col-md-6 mb-4">
-                    <label class="d-block text-muted small">Correo Electrónico</label>
-                    <span class="fw-medium text-primary">{{ empresa.email }}</span>
-                  </div>
+                    <div class="col-md-6 mb-4">
+                      <label class="d-block text-muted small">Correo Electrónico</label>
+                      <span class="fw-medium text-primary">{{ empresa.email }}</span>
+                    </div>
 
-                  <div class="col-md-6 mb-4">
-                    <label class="d-block text-muted small">Sitio Web</label>
-                    <a [href]="empresa.web" target="_blank" class="text-decoration-none fw-medium">
-                      {{ empresa.web || 'N/A' }}
-                    </a>
-                  </div>
+                    <div class="col-md-6 mb-4">
+                      <label class="d-block text-muted small">Sitio Web</label>
+                      <a
+                        [href]="empresa.web"
+                        target="_blank"
+                        class="text-decoration-none fw-medium"
+                      >
+                        {{ empresa.web || 'N/A' }}
+                      </a>
+                    </div>
 
-                  <div class="col-md-6 mb-4">
-                    <label class="d-block text-muted small">Configuración de Impuestos</label>
+                    <div class="col-md-6 mb-4">
+                      <label class="d-block text-muted small">Configuración de Impuestos</label>
 
-                    <div class="d-flex align-items-center gap-2 mt-1">
-                      <span class="badge bg-success-subtle text-success border border-success px-3">
-                        IVA: {{ empresa.ivaPorcentaje }}%
-                      </span>
+                      <div class="d-flex align-items-center gap-2 mt-1">
+                        <span
+                          class="badge bg-success-subtle text-success border border-success px-3"
+                        >
+                          IVA: {{ empresa.ivaPorcentaje }}%
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
-                  <button class="btn btn-primary px-4" (click)="editarPerfil()">
-                    <i class="bi bi-pencil-square me-2"></i>Editar Perfil
-                  </button>
+                  <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+                    <button class="btn btn-primary px-4" (click)="editarPerfil()">
+                      <i class="bi bi-pencil-square me-2"></i>Editar Perfil
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      } @else {
-        <div class="text-center py-5">
-          <i class="bi bi-arrow-up-circle display-1 text-muted opacity-25"></i>
-          <p class="mt-3 text-muted">
-            Seleccione una empresa para visualizar sus datos en <strong>pefil</strong>.
-          </p>
-        </div>
-      }
+        } @else {
+          <div class="text-center py-5">
+            <i class="bi bi-arrow-up-circle display-1 text-muted opacity-25"></i>
+            <p class="mt-3 text-muted">
+              Seleccione una empresa para visualizar sus datos en <strong>pefil</strong>.
+            </p>
+          </div>
+        }
+      </div>
     </div>
   </div>
-</div>
 
-<app-boton-atras></app-boton-atras>
+  <app-barra-heramientas />
+</div>

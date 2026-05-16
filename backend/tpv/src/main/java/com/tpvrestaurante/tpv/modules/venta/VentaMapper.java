@@ -16,6 +16,9 @@ public class VentaMapper {
         if (entity.getCliente() != null) dto.setClienteId(entity.getCliente().getId());
         
         dto.setnTicket(entity.getnTicket());
+        dto.setEstado(entity.getEstado());
+
+
         dto.setMontoTotalBruto(entity.getMontoTotalBruto());
         dto.setMontoDescuento(entity.getMontoDescuento());
         dto.setIva(entity.getIva());
@@ -31,6 +34,7 @@ public class VentaMapper {
         VentaEntity entity = new VentaEntity();
         entity.setId(dto.getId());
         entity.setnTicket(dto.getnTicket());
+        entity.setEstado(dto.getEstado());
         entity.setMontoTotalBruto(dto.getMontoTotalBruto());
         entity.setMontoDescuento(dto.getMontoDescuento() != null ? dto.getMontoDescuento() : BigDecimal.ZERO);
         entity.setIva(dto.getIva() != null ? dto.getIva() : new BigDecimal("10.00"));

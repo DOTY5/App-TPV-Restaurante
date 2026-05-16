@@ -36,7 +36,7 @@ public class DetalleCacheId implements Serializable {
         if (this == o) return true;
         if (!(o instanceof DetalleCacheId that)) return false;
         return Objects.equals(referenciaId, that.referenciaId) && 
-               tipoServicio == that.tipoServicio && // Comparación de Enum
+               tipoServicio == that.tipoServicio &&
                Objects.equals(productoId, that.productoId) &&
                (precioUnitario != null && that.precioUnitario != null && 
                 precioUnitario.compareTo(that.precioUnitario) == 0);
@@ -46,7 +46,7 @@ public class DetalleCacheId implements Serializable {
     public int hashCode() {
         return Objects.hash(
             referenciaId, 
-            tipoServicio, // Añadido al hash
+            tipoServicio,
             productoId, 
             precioUnitario != null ? precioUnitario.stripTrailingZeros() : null
         );

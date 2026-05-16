@@ -45,7 +45,6 @@
       [style.height.px]="items.length * 40 > 200 ? 200 : items.length * 40"
       style="width: 100%; outline: none; overflow-y: auto"
     >
-      <!-- El class.active ahora se evalúa directamente contra el id o valor unificado -->
       <button
         type="button"
         *cdkVirtualFor="let item of items"
