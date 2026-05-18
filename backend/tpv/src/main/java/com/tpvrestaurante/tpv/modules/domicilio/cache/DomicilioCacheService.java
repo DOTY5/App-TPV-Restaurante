@@ -1,9 +1,9 @@
 package com.tpvrestaurante.tpv.modules.domicilio.cache;
 
 import org.springframework.stereotype.Service;
-import com.tpvrestaurante.tpv.modules.venta.VentaRepository; // AÑADIR IMPORT
-import com.tpvrestaurante.tpv.common.base.VentaEstado;     // AÑADIR IMPORT
-import jakarta.transaction.Transactional;                   // AÑADIR IMPORT
+import com.tpvrestaurante.tpv.modules.venta.VentaRepository; 
+import com.tpvrestaurante.tpv.common.base.VentaEstado;   
+import jakarta.transaction.Transactional; 
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -11,9 +11,8 @@ import java.util.stream.Collectors;
 public class DomicilioCacheService {
     private final DomicilioCacheRepository repository;
     private final DomicilioCacheMapper mapper;
-    private final VentaRepository ventaRepo; // SEÑALADO: Añadir repositorio de ventas
+    private final VentaRepository ventaRepo;
 
-    // Actualizar constructor
     public DomicilioCacheService(DomicilioCacheRepository repository, DomicilioCacheMapper mapper, VentaRepository vr) {
         this.repository = repository;
         this.mapper = mapper;

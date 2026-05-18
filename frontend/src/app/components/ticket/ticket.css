@@ -5,7 +5,6 @@
   line-height: 1.2;
 }
 
-/* SEÑALADO: Comportamiento de cursor 'move' para todo el ticket */
 .window-draggable {
   cursor: move;
   user-select: none;
@@ -57,12 +56,10 @@
   }
 }
 
-/* Borde sutil rojo para el contenedor cuando está anulado */
 .ticket-anulado-border {
   border: 2px solid #dc3545 !important;
 }
 
-/* Banner superior de aviso */
 .banner-anulado {
   background-color: #dc3545;
   color: #fff;
@@ -73,23 +70,21 @@
   letter-spacing: 0.5px;
 }
 
-/* Marca de agua / Sello translúcido en diagonal */
 .sello-anulado {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) rotate(-25deg);
   font-size: 4.5rem;
-  color: rgba(220, 53, 69, 0.14); /* Color rojo con opacidad sutil */
+  color: rgba(220, 53, 69, 0.14);
   border: 6px double rgba(220, 53, 69, 0.14);
   padding: 0px 30px;
   border-radius: 8px;
   z-index: 1;
-  pointer-events: none; /* Permite arrastrar el ticket haciendo click a través del sello */
+  pointer-events: none;
   font-family: 'Arial Black', Gadget, sans-serif;
 }
 
-/* Deshabilitar botón de impresión visualmente si está bloqueado */
 button:disabled {
   opacity: 0.4;
   cursor: not-allowed !important;

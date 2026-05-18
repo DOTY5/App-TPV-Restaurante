@@ -1,6 +1,5 @@
-/* --- Contenedor de Scroll CDK --- */
 .viewport {
-  height: 650px; /* De la segunda definición */
+  height: 650px;
   width: 100%;
   background-color: white;
   scrollbar-gutter: stable;
@@ -8,7 +7,6 @@
   overflow-x: hidden;
 }
 
-/* --- Personalización del Scrollbar --- */
 .viewport::-webkit-scrollbar {
   width: 10px;
 }
@@ -18,15 +16,14 @@
 }
 
 .viewport::-webkit-scrollbar-thumb {
-  background: #dee2e6; /* Color más actual de la segunda definición */
-  border-radius: 10px; /* Radio más redondeado de la segunda definición */
+  background: #dee2e6;
+  border-radius: 10px;
 }
 
 .viewport::-webkit-scrollbar-thumb:hover {
   background: #bbb;
 }
 
-/* --- Efectos y Cards --- */
 .producto-card {
   cursor: pointer;
   transition:
@@ -47,7 +44,6 @@
   font-size: 1.1rem;
 }
 
-/* --- Animaciones --- */
 .animate-fade-in {
   animation: fadeInOut 0.5s ease-in-out;
 }
@@ -63,7 +59,6 @@
   }
 }
 
-/* --- Limpieza de Inputs Numéricos --- */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
   -webkit-appearance: none;
@@ -76,11 +71,10 @@ input[type='number'] {
   -moz-appearance: textfield;
 }
 
-/* --- Filas --- */
 .data-row {
   background-color: white;
   user-select: none;
-  margin-right: -10px; /* Mantenido para alineación */
+  margin-right: -10px;
   padding-right: 10px;
   border-bottom: 1px solid #dee2e6;
 }

@@ -1,7 +1,7 @@
 :host {
-  display: block; /* Permite que acepte width y height */
-  width: var(--btn-width, 80px); /* Valor por defecto */
-  height: var(--btn-height, 80px); /* Valor por defecto */
+  display: block;
+  width: var(--btn-width, 80px);
+  height: var(--btn-height, 80px);
 }
 
 button {
@@ -29,15 +29,13 @@ button:active {
   border-color: #adb5bd;
 }
 
-/* Añade esto a boton.css */
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   filter: grayscale(0.5);
-  pointer-events: none; /* Evita cualquier interacción */
+  pointer-events: none;
 }
 
-/* Variantes de color manteniendo la forma */
 .btn-danger {
   background-color: #dc3545;
   color: white;

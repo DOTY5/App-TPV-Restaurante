@@ -1,20 +1,15 @@
-/* Contenedor del selector de usuarios */
 .search-container {
   min-width: 250px;
 }
-
-/* Contenedor del avatar circular */
 .avatar-circle {
   width: 120px;
   height: 120px;
 }
 
-/* Icono de usuario dentro del círculo */
 .avatar-icon {
   font-size: 5rem;
 }
 
-/* Título de sección en la ficha de detalles */
 .section-title {
-  letter-spacing: 0.05rem; /* Opcional: mejora el look del small fw-bold */
+  letter-spacing: 0.05rem;
 }

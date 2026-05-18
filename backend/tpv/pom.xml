@@ -11,7 +11,7 @@
 	</parent>
 	<groupId>com.tpvrestuarante</groupId>
 	<artifactId>tpv</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.9.0-SNAPSHOT</version>
 	<name>tpv</name>
 	<description />
 	<url />

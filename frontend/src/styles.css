@@ -77,8 +77,8 @@ body {
   width: 100vw;
   margin: 0;
   padding: 0;
-  overflow: hidden; /* Bloqueo total */
-  position: fixed; /* Evita el efecto rebote en WebViews */
+  overflow: hidden;
+  position: fixed;
 }
 
 .cdk-overlay-backdrop.cdk-overlay-backdrop-showing {
@@ -95,7 +95,6 @@ body {
   width: 20.833333%;
 }
 
-/* Estilo para mover el contenedor del diálogo a la esquina */
 .posicion-error-toast {
   position: fixed !important;
   bottom: 20px !important;

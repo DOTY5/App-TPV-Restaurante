@@ -10,14 +10,14 @@ export class ApiService {
   private errorService = inject(ErrorService);
   private http = inject(HttpClient);
 
-  private get baseUrl(): string {
+  /*private get baseUrl(): string {
     const port = (window as any).SERVER_PORT || '8081';
     return `http://localhost:${port}/api`;
-  }
-
-  /*private get baseUrl(): string {
-    return '/api';
   }*/
+
+  private get baseUrl(): string {
+    return '/api';
+  }
 
   get<T>(endpoint: string, params?: any) {
     return this.http

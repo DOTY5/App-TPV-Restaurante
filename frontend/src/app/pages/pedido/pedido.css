@@ -2,7 +2,7 @@
   color: #212529;
   border: 1px solid #dee2e6;
   background-color: #ffffff;
-  font-weight: 400; /* Número normal */
+  font-weight: 400;
   display: inline-flex;
   align-items: center;
 }
@@ -12,6 +12,6 @@
 }
 
 .texto-bold {
-  font-weight: bold; /* Texto en negrita */
-  margin-right: 6px; /* Espacio a la derecha del texto */
+  font-weight: bold;
+  margin-right: 6px;
 }
