@@ -70,6 +70,8 @@ export class Mes implements OnInit {
       const fecha = v.fechaEmision?.split('T')[0];
       if (!fecha) return acc;
 
+      if (v.estado && v.estado !== 'PAGADA') return acc;
+
       const item = acc.get(fecha) ?? {
         fecha,
         totalEfectivo: 0,
@@ -85,6 +87,7 @@ export class Mes implements OnInit {
       item.totalOtro += v.pagoOtro ?? 0;
       item.totalPagado += v.montoTotalPagado ?? 0;
       item.totalBruto += v.montoTotalBruto ?? 0;
+
       item.cantidadTickets++;
 
       return acc.set(fecha, item);

@@ -48,6 +48,9 @@ export class Anio implements OnInit {
 
     ventas.forEach((v) => {
       if (!v.fechaEmision) return;
+
+      if (v.estado && v.estado !== 'PAGADA') return;
+
       const fechaObj = new Date(v.fechaEmision);
       const anio = fechaObj.getFullYear();
       const mesIndex = fechaObj.getMonth() + 1;
@@ -73,6 +76,7 @@ export class Anio implements OnInit {
       item.totalOtro += v.pagoOtro ?? 0;
       item.totalPagado += v.montoTotalPagado ?? 0;
       item.totalBruto += v.montoTotalBruto ?? 0;
+
       item.cantidadTickets++;
     });
     return Array.from(mapa.values()).sort((a, b) => a.mesNum - b.mesNum);

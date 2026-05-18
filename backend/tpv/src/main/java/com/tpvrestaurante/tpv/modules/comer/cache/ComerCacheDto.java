@@ -6,6 +6,8 @@ public class ComerCacheDto {
     private Integer mesa;
     private Short nPersonas;
     private LocalDateTime horaTerminado;
+    private Long pedidoId;
+    private Long ventaId;
 
     public ComerCacheDto() {}
 
@@ -15,4 +17,8 @@ public class ComerCacheDto {
     public void setnPersonas(Short nPersonas) { this.nPersonas = nPersonas; }
     public LocalDateTime getHoraTerminado() { return horaTerminado; }
     public void setHoraTerminado(LocalDateTime horaTerminado) { this.horaTerminado = horaTerminado; }
+    public Long getPedidoId() { return pedidoId; }
+    public void setPedidoId(Long pedidoId) { this.pedidoId = pedidoId; }
+    public Long getVentaId() { return ventaId; }
+    public void setVentaId(Long ventaId) { this.ventaId = ventaId; }
 }

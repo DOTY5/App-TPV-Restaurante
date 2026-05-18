@@ -1,4 +1,3 @@
--- Crear la base de datos si no existe (Opcional, descomentar si es necesario)
 CREATE DATABASE IF NOT EXISTS db_tpv;
 USE db_tpv;
 
@@ -72,7 +71,7 @@ CREATE TABLE IF NOT EXISTS comer (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   mesa INT NOT NULL,
   n_personas SMALLINT NOT NULL,
-  hora_terminado TIMESTAMP NULL DEFAULT NULL,
+  hora_terminado TIMESTAMP,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
@@ -81,14 +80,16 @@ CREATE INDEX idx_mesa ON comer(mesa);
 CREATE TABLE IF NOT EXISTS comer_cache (
   mesa INT NOT NULL PRIMARY KEY,
   n_personas SMALLINT NOT NULL,
-  hora_terminado TIMESTAMP NULL DEFAULT NULL
+  hora_terminado TIMESTAMP,
+  pedido_id BIGINT NULL,
+  venta_id BIGINT NULL
 );
 
 CREATE TABLE IF NOT EXISTS domicilio (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   telefono VARCHAR(20) NOT NULL,
   direccion_id INT NOT NULL,
-  hora_deseada TIMESTAMP NULL DEFAULT NULL,
+  hora_deseada TIMESTAMP,
   detalles VARCHAR(255),
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -97,9 +98,11 @@ CREATE INDEX idx_telefono ON domicilio(telefono);
 
 CREATE TABLE IF NOT EXISTS domicilio_cache (
   telefono VARCHAR(20) NOT NULL PRIMARY KEY,
-  hora_deseada TIMESTAMP NULL DEFAULT NULL,
+  hora_deseada TIMESTAMP,
   direccion_id INT,
-  detalles VARCHAR(255)
+  detalles VARCHAR(255),
+  pedido_id BIGINT NULL,
+  venta_id BIGINT NULL
 );
 
 CREATE TABLE IF NOT EXISTS recoger (
@@ -115,7 +118,9 @@ CREATE INDEX idx_n_ticket ON recoger(n_ticket);
 CREATE TABLE IF NOT EXISTS recoger_cache (
   n_ticket INT NOT NULL PRIMARY KEY,
   nombre VARCHAR(45),
-  hora_recogida TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  hora_recogida TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  pedido_id BIGINT NULL,
+  venta_id BIGINT NULL
 );
 
 CREATE TABLE IF NOT EXISTS reserva (
@@ -163,7 +168,7 @@ CREATE TABLE IF NOT EXISTS pedido_detalle (
   cantidad SMALLINT NOT NULL,
   precio_unitario DECIMAL(10,2) NOT NULL,
   descuento DECIMAL(10,2) DEFAULT 0.00,
-  subtotal DECIMAL(10,2) GENERATED ALWAYS AS ((cantidad * precio_unitario) - descuento) STORED,
+  subtotal DECIMAL(10,2) AS ((cantidad * precio_unitario) - descuento),
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
@@ -178,7 +183,7 @@ CREATE TABLE IF NOT EXISTS pedido_detalle_cache (
   cantidad SMALLINT NOT NULL,
   precio_unitario DECIMAL(10,2) NOT NULL,
   descuento DECIMAL(10,2) DEFAULT 0.00,
-  subtotal DECIMAL(10,2) GENERATED ALWAYS AS ((cantidad * precio_unitario) - descuento) STORED,
+  subtotal DECIMAL(10,2) AS ((cantidad * precio_unitario) - descuento),
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (referencia_id, tipo_servicio, producto_id, precio_unitario)
@@ -192,10 +197,10 @@ CREATE TABLE IF NOT EXISTS venta (
   estado ENUM('PENDIENTE', 'PAGADA', 'ANULADA') DEFAULT 'PENDIENTE' NOT NULL,
   monto_total_bruto DECIMAL(10,2) NOT NULL,
   monto_descuento DECIMAL(10,2) DEFAULT 0.00,
-  monto_total DECIMAL(10,2) GENERATED ALWAYS AS (monto_total_bruto - monto_descuento) STORED,
+  monto_total DECIMAL(10,2) AS (monto_total_bruto - monto_descuento),
   iva DECIMAL(5,2) NOT NULL DEFAULT 10.00,
-  monto_subtotal DECIMAL(10,2) GENERATED ALWAYS AS ((monto_total_bruto - monto_descuento) / (1 + (iva / 100))) STORED,
-  monto_impuesto DECIMAL(10,2) GENERATED ALWAYS AS ((monto_total_bruto - monto_descuento) - ((monto_total_bruto - monto_descuento) / (1 + (iva / 100)))) STORED,
+  monto_subtotal DECIMAL(10,2) AS ((monto_total_bruto - monto_descuento) / (1 + (iva / 100))),
+  monto_impuesto DECIMAL(10,2) AS ((monto_total_bruto - monto_descuento) - ((monto_total_bruto - monto_descuento) / (1 + (iva / 100)))),
   fecha_emision DATETIME DEFAULT CURRENT_TIMESTAMP,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -209,7 +214,7 @@ CREATE TABLE IF NOT EXISTS transaccion (
   pago_efectivo DECIMAL(10,2) DEFAULT 0.00,
   pago_tarjeta DECIMAL(10,2) DEFAULT 0.00,
   pago_otro DECIMAL(10,2) DEFAULT 0.00,
-  monto_total_pagado DECIMAL(10,2) GENERATED ALWAYS AS (pago_efectivo + pago_tarjeta + pago_otro) STORED,
+  monto_total_pagado DECIMAL(10,2) AS (pago_efectivo + pago_tarjeta + pago_otro),
   referencia VARCHAR(45),
   fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -218,24 +223,43 @@ CREATE TABLE IF NOT EXISTS transaccion (
 CREATE INDEX idx_transaccion_fecha ON transaccion(fecha);
 CREATE INDEX idx_transaccion_venta_id ON transaccion(venta_id);
 
--- ==========================================
--- 1. RESTRICCIONES (CLAVES FORÁNEAS)
--- ==========================================
+-- 2. SEPARACIÓN DE LLAVES FORÁNEAS (FK)
 
-ALTER TABLE direccion ADD CONSTRAINT fk_direccion_calle FOREIGN KEY (calle_id) REFERENCES calle (id);
-ALTER TABLE domicilio ADD CONSTRAINT fk_domicilio_direccion FOREIGN KEY (direccion_id) REFERENCES direccion (id);
-ALTER TABLE domicilio_cache ADD CONSTRAINT fk_domicilio_cache FOREIGN KEY (direccion_id) REFERENCES direccion (id);
-ALTER TABLE producto ADD CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id) REFERENCES categoria (id);
-ALTER TABLE pedido_detalle ADD CONSTRAINT fk_venta_producto FOREIGN KEY (producto_id) REFERENCES producto (id);
-ALTER TABLE pedido_detalle ADD CONSTRAINT fk_pedido_detalle FOREIGN KEY (pedido_id) REFERENCES pedido (id);
-ALTER TABLE pedido ADD CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id) REFERENCES usuario (id);
-ALTER TABLE venta ADD CONSTRAINT fk_venta_cliente FOREIGN KEY (cliente_id) REFERENCES cliente (id);
-ALTER TABLE venta ADD CONSTRAINT fk_venta_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id);
-ALTER TABLE transaccion ADD CONSTRAINT fk_venta_transaccion FOREIGN KEY (venta_id) REFERENCES venta (id);
+ALTER TABLE direccion 
+  ADD CONSTRAINT fk_direccion_calle FOREIGN KEY (calle_id) REFERENCES calle (id);
 
--- ==========================================
--- 2. VISTAS COMPATIBLES CON MYSQL
--- ==========================================
+ALTER TABLE domicilio 
+  ADD CONSTRAINT fk_domicilio_direccion FOREIGN KEY (direccion_id) REFERENCES direccion (id);
+
+ALTER TABLE producto 
+  ADD CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id) REFERENCES categoria (id);
+
+ALTER TABLE pedido 
+  ADD CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id) REFERENCES usuario (id);
+
+ALTER TABLE pedido_detalle 
+  ADD CONSTRAINT fk_pedido_detalle_producto FOREIGN KEY (producto_id) REFERENCES producto (id),
+  ADD CONSTRAINT fk_pedido_detalle_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id);
+
+ALTER TABLE venta 
+  ADD CONSTRAINT fk_venta_cliente FOREIGN KEY (cliente_id) REFERENCES cliente (id),
+  ADD CONSTRAINT fk_venta_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id);
+
+ALTER TABLE transaccion 
+  ADD CONSTRAINT fk_venta_transaccion FOREIGN KEY (venta_id) REFERENCES venta (id);
+
+ALTER TABLE comer_cache 
+  ADD CONSTRAINT fk_comer_cache_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id) ON DELETE SET NULL,
+  ADD CONSTRAINT fk_comer_cache_venta FOREIGN KEY (venta_id) REFERENCES venta (id) ON DELETE SET NULL;
+
+ALTER TABLE domicilio_cache 
+  ADD CONSTRAINT fk_domicilio_cache_direccion FOREIGN KEY (direccion_id) REFERENCES direccion (id),
+  ADD CONSTRAINT fk_domicilio_cache_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id) ON DELETE SET NULL,
+  ADD CONSTRAINT fk_domicilio_cache_venta FOREIGN KEY (venta_id) REFERENCES venta (id) ON DELETE SET NULL;
+
+ALTER TABLE recoger_cache 
+  ADD CONSTRAINT fk_recoger_cache_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id) ON DELETE SET NULL,
+  ADD CONSTRAINT fk_recoger_cache_venta FOREIGN KEY (venta_id) REFERENCES venta (id) ON DELETE SET NULL;
 
 CREATE OR REPLACE VIEW vista_historial_ventas AS
 SELECT 
@@ -254,7 +278,6 @@ FROM venta v
 JOIN pedido p ON v.pedido_id = p.id
 LEFT JOIN transaccion t ON v.id = t.venta_id;
 
-
 CREATE OR REPLACE VIEW vista_resumen_mensual AS
 SELECT 
     YEAR(v.fecha_emision) AS anio,
@@ -270,7 +293,6 @@ LEFT JOIN transaccion t ON v.id = t.venta_id
 GROUP BY YEAR(v.fecha_emision), MONTH(v.fecha_emision)
 ORDER BY anio DESC, mes_num DESC;
 
-
 CREATE OR REPLACE VIEW vista_productos_categorias AS
 SELECT 
     p.id, 
@@ -279,7 +301,6 @@ SELECT
     c.nombre AS nombre_categoria
 FROM producto p
 LEFT JOIN categoria c ON p.categoria_id = c.id;
-
 
 CREATE OR REPLACE VIEW vista_direccion_completa AS
 SELECT 
@@ -294,14 +315,19 @@ SELECT
 FROM direccion d
 JOIN calle c ON d.calle_id = c.id;
 
-
 CREATE OR REPLACE VIEW vista_domicilio_completo AS
 SELECT 
     dom.telefono,
-    v.*
+    v.direccion_id,
+    v.via_tipo,
+    v.nombre_calle,
+    v.numero,
+    v.piso_puerta,
+    v.codigo_postal,
+    v.nombre_lugar,
+    v.detalles
 FROM domicilio dom
 JOIN vista_direccion_completa v ON dom.direccion_id = v.direccion_id;
-
 
 CREATE OR REPLACE VIEW vista_detalles_pedido AS
 SELECT 
@@ -319,7 +345,6 @@ SELECT
 FROM pedido p
 JOIN pedido_detalle pd ON p.id = pd.pedido_id;
 
-
 CREATE OR REPLACE VIEW vista_ticket AS
 SELECT 
     e.nombre, 
@@ -331,8 +356,11 @@ SELECT
     p.referencia_id, 
     p.tipo_servicio,
     CASE 
-        -- Cambio crítico de H2 a MySQL: CAST a SIGNED en lugar de INT
-        WHEN p.tipo_servicio = 'MESA' THEN (SELECT n_personas FROM comer WHERE mesa = CAST(p.referencia_id AS SIGNED) LIMIT 1)
+        WHEN p.tipo_servicio = 'MESA' THEN (
+            SELECT n_personas FROM comer 
+            WHERE mesa = CAST(p.referencia_id AS SIGNED) 
+            LIMIT 1
+        )
         ELSE NULL 
     END AS n_personas,
     CASE 

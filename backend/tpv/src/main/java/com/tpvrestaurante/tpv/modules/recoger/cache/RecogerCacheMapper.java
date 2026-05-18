@@ -10,6 +10,8 @@ public class RecogerCacheMapper {
         dto.setnTicket(entity.getnTicket());
         dto.setNombre(entity.getNombre());
         dto.setHoraRecogida(entity.getHoraRecogida());
+        dto.setPedidoId(entity.getPedidoId());
+        dto.setVentaId(entity.getVentaId());
         return dto;
     }
 
@@ -18,6 +20,9 @@ public class RecogerCacheMapper {
         RecogerCacheEntity entity = new RecogerCacheEntity();
         entity.setnTicket(dto.getnTicket());
         entity.setNombre(dto.getNombre());
+        entity.setHoraRecogida(dto.getHoraRecogida());
+        entity.setPedidoId(dto.getPedidoId());
+        entity.setVentaId(dto.getVentaId());
         return entity;
     }
 }

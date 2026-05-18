@@ -76,7 +76,10 @@ export class Dia implements OnInit {
   }
 
   abrirDetalle(venta: VentaDto) {
-    this.dialog.open(Ticket, {
+    const ticketsAbiertos = document.querySelectorAll('.cdk-overlay-pane').length;
+    const offsetPx = ticketsAbiertos * 30;
+
+    const dialogRef = this.dialog.open(Ticket, {
       data: {
         pedidoId: venta.pedidoId || venta.id,
         nTicket: venta.nTicket,
@@ -84,8 +87,21 @@ export class Dia implements OnInit {
         fecha: venta.fechaEmision,
         referenciaId: venta.referenciaId,
         nPersonas: (venta as any).nPersonas,
+        estado: venta.estado,
       },
+      hasBackdrop: false,
     });
+
+    setTimeout(() => {
+      const paneles = document.querySelectorAll('.cdk-overlay-pane');
+      if (paneles.length > 0) {
+        const ultimoPanel = paneles[paneles.length - 1] as HTMLElement;
+
+        ultimoPanel.style.position = 'absolute';
+        ultimoPanel.style.top = `${100 + offsetPx}px`;
+        ultimoPanel.style.left = `${window.innerWidth / 2 - 200 + offsetPx}px`;
+      }
+    }, 0);
   }
 
   imprimir() {

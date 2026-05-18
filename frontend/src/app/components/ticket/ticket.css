@@ -1,10 +1,50 @@
 .ticket-container {
-  width: 480px; /* Base para el cálculo de los 576 puntos */
+  width: 400px;
+  font-family: 'Courier New', Courier, monospace;
   color: #000;
   line-height: 1.2;
-  font-size: 14px;
-  background-color: white;
-  padding: 0;
+}
+
+/* SEÑALADO: Comportamiento de cursor 'move' para todo el ticket */
+.window-draggable {
+  cursor: move;
+  user-select: none;
+}
+
+.ticket-title {
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.col-cant {
+  width: 35px;
+}
+
+.col-precio {
+  width: 65px;
+}
+
+.col-concepto {
+  padding-left: 15px;
+}
+
+.col-suma {
+  width: 70px;
+}
+
+.ticket-tax-table {
+  font-size: 0.8rem;
+}
+
+.ticket-total-bar {
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+.ticket-footer-legal {
+  font-size: 0.85rem;
+  border-top: 1px dashed #000;
+  padding-top: 8px;
 }
 
 .border-dashed {
@@ -15,4 +55,42 @@
   .d-print-none {
     display: none !important;
   }
+}
+
+/* Borde sutil rojo para el contenedor cuando está anulado */
+.ticket-anulado-border {
+  border: 2px solid #dc3545 !important;
+}
+
+/* Banner superior de aviso */
+.banner-anulado {
+  background-color: #dc3545;
+  color: #fff;
+  font-size: 0.9rem;
+  margin-top: -24px;
+  margin-left: -24px;
+  width: calc(100% + 48px) !important;
+  letter-spacing: 0.5px;
+}
+
+/* Marca de agua / Sello translúcido en diagonal */
+.sello-anulado {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-25deg);
+  font-size: 4.5rem;
+  color: rgba(220, 53, 69, 0.14); /* Color rojo con opacidad sutil */
+  border: 6px double rgba(220, 53, 69, 0.14);
+  padding: 0px 30px;
+  border-radius: 8px;
+  z-index: 1;
+  pointer-events: none; /* Permite arrastrar el ticket haciendo click a través del sello */
+  font-family: 'Arial Black', Gadget, sans-serif;
+}
+
+/* Deshabilitar botón de impresión visualmente si está bloqueado */
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed !important;
 }

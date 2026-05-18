@@ -131,8 +131,9 @@ export class Detalle implements OnInit, OnDestroy {
   eliminarPedidoCompleto() {
     const dialogRef = this.dialog.open<boolean>(Ventana, {
       data: {
-        title: 'Eliminar Pedido',
-        message: '¿Deseas eliminar el pedido de la tabla cache?',
+        title: 'Anular y Eliminar Pedido',
+        message:
+          '¿Estás seguro de que deseas cancelar este pedido? Se anulará el ticket emitido y se vaciará la mesa.',
         btnClass: 'btn-danger',
       },
     });
@@ -143,15 +144,50 @@ export class Detalle implements OnInit, OnDestroy {
       const id = this.idPedido();
       const tipo = this.tipoPedido();
 
-      this.detalleService.clearCache(id, tipo).subscribe({
-        next: () => {
-          this.pedidoService.deletePedidoCache(id, tipo).subscribe({
-            next: () => this.router.navigate(['/caja']),
-            error: (err) => console.error('Error al eliminar cabecera cache', err),
-          });
-        },
-        error: (err) => console.error('Error al eliminar detalles cache', err),
-      });
+      if (this.idVentaReal) {
+        this.cargando.set(true);
+
+        this.cobroService.anularVenta(this.idVentaReal).subscribe({
+          next: () => {
+            console.log(
+              'Venta real anulada con éxito en el histórico. Procediendo a limpiar caché...',
+            );
+            this.ejecutarLimpiezaDeCacheLocalYServidor(id, tipo);
+          },
+          error: (err) => {
+            this.cargando.set(false);
+            console.error('Error crítico al intentar anular la venta en el servidor:', err);
+            this.mostrarError(
+              'Error de Caja',
+              'La base de datos rechazó la anulación. El pedido sigue abierto.',
+            );
+          },
+        });
+      } else {
+        this.ejecutarLimpiezaDeCacheLocalYServidor(id, tipo);
+      }
+    });
+  }
+
+  private ejecutarLimpiezaDeCacheLocalYServidor(id: string, tipo: string) {
+    this.cargando.set(true);
+    this.detalleService.clearCache(id, tipo).subscribe({
+      next: () => {
+        this.pedidoService.deletePedidoCache(id, tipo).subscribe({
+          next: () => {
+            this.cargando.set(false);
+            this.router.navigate(['/caja']);
+          },
+          error: (err) => {
+            this.cargando.set(false);
+            console.error('Error al eliminar cabecera cache:', err);
+          },
+        });
+      },
+      error: (err) => {
+        this.cargando.set(false);
+        console.error('Error al eliminar detalles cache:', err);
+      },
     });
   }
 

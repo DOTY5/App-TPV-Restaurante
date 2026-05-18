@@ -22,6 +22,12 @@ public class DomicilioCacheEntity {
     @Column(length = 255)
     private String detalles;
 
+    @Column(name = "pedido_id")
+    private Long pedidoId;
+
+    @Column(name = "venta_id")
+    private Long ventaId;
+
     public DomicilioCacheEntity() {}
 
     public String getTelefono() { return telefono; }
@@ -32,4 +38,8 @@ public class DomicilioCacheEntity {
     public void setHoraDeseada(LocalDateTime horaDeseada) { this.horaDeseada = horaDeseada; }
     public String getDetalles() { return detalles; }
     public void setDetalles(String detalles) { this.detalles = detalles; }
+    public Long getPedidoId() { return pedidoId; }
+    public void setPedidoId(Long pedidoId) { this.pedidoId = pedidoId; }
+    public Long getVentaId() { return ventaId; }
+    public void setVentaId(Long ventaId) { this.ventaId = ventaId; }
 }

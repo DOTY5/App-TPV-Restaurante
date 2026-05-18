@@ -12,6 +12,8 @@ public class DomicilioCacheMapper {
         if (entity.getDireccion() != null) dto.setDireccionId(entity.getDireccion().getId());
         dto.setHoraDeseada(entity.getHoraDeseada());
         dto.setDetalles(entity.getDetalles());
+        dto.setPedidoId(entity.getPedidoId());
+        dto.setVentaId(entity.getVentaId());
         return dto;
     }
 
@@ -28,7 +30,8 @@ public class DomicilioCacheMapper {
 
         entity.setHoraDeseada(dto.getHoraDeseada());
         entity.setDetalles(dto.getDetalles());
+        entity.setPedidoId(dto.getPedidoId());
+        entity.setVentaId(dto.getVentaId());
         return entity;
     }
-
 }

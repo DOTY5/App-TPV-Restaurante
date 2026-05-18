@@ -3,6 +3,8 @@ export interface ComerDto {
   mesa: number;
   nPersonas: number;
   horaTerminado?: string | Date;
+  pedidoId?: number;
+  ventaId?: number;
 }
 
 export interface DomicilioDto {
@@ -11,6 +13,8 @@ export interface DomicilioDto {
   direccionId: number | null;
   horaDeseada?: string | Date;
   detalles?: string;
+  pedidoId?: number;
+  ventaId?: number;
 }
 
 export interface RecogerDto {
@@ -18,4 +22,6 @@ export interface RecogerDto {
   nTicket: number;
   nombre?: string;
   horaRecogida?: string | Date;
+  pedidoId?: number;
+  ventaId?: number;
 }

@@ -1,6 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { Teclado } from '../../components/teclado/teclado';
 import { Router, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { EmpresaDto } from '../perfil/perfil-dto';
 import { UsuarioDto } from '../usuarios/usuario-dto';
 import { UsuarioService } from '../usuarios/usuario-service';
@@ -11,15 +13,14 @@ import { BarraHeramientas } from '../../components/barra-heramientas/barra-heram
 
 @Component({
   selector: 'app-caja',
-  imports: [Teclado, RouterLink, BarraHeramientas],
+  imports: [Teclado, RouterLink, BarraHeramientas, NgClass, CommonModule],
   templateUrl: './caja.html',
   styleUrl: './caja.css',
 })
-export class Caja {
+export class Caja implements OnInit {
   private empresaService = inject(PerfilService);
   private usuarioService = inject(UsuarioService);
   private pedidoService = inject(PedidoService);
-
   private router = inject(Router);
 
   empresaActiva = signal<EmpresaDto | null>(null);
@@ -102,10 +103,8 @@ export class Caja {
 
   crearRecoger() {
     const ticketsActuales = this.pedidosRecoger();
-
     const maxTicket =
       ticketsActuales.length > 0 ? Math.max(...ticketsActuales.map((t) => t.nTicket)) : 0;
-
     const nuevoTicket = maxTicket + 1;
 
     this.pedidoService.upsertRecoger({ nTicket: nuevoTicket }, true).subscribe({

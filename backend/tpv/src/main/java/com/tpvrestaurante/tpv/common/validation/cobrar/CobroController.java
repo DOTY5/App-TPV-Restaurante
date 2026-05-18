@@ -22,6 +22,13 @@ public class CobroController {
         return ResponseEntity.ok(response);
     }
 
+    @PostMapping("/anular/{ventaId}")
+    public ResponseEntity<Void> anularVenta(@PathVariable Long ventaId) {
+        cobroService.anularVentaPendiente(ventaId);
+        return ResponseEntity.ok().build();
+    }
+
+
     @PostMapping("/registrar-pago")
     public ResponseEntity<Void> registrarPagoFinal(@RequestBody CobroRequest request) {
         cobroService.registrarTransaccionPago(

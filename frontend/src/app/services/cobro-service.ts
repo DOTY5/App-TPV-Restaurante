@@ -20,6 +20,10 @@ export class CobroService {
     return this.api.post<CobroResponse>('cobros', datos);
   }
 
+  anularVenta(ventaId: number): Observable<void> {
+    return this.api.post<void>(`cobros/anular/${ventaId}`, {});
+  }
+
   registrarPagoFinal(datos: {
     pedido: PedidoDto;
     venta: VentaDto;

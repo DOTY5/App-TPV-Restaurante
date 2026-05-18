@@ -83,7 +83,9 @@ CREATE INDEX idx_mesa ON comer(mesa);
 CREATE TABLE IF NOT EXISTS comer_cache (
   mesa INT NOT NULL PRIMARY KEY,
   n_personas SMALLINT NOT NULL,
-  hora_terminado TIMESTAMP
+  hora_terminado TIMESTAMP,
+  pedido_id BIGINT NULL,
+  venta_id BIGINT NULL
 );
 
 CREATE TABLE IF NOT EXISTS domicilio (
@@ -101,7 +103,9 @@ CREATE TABLE IF NOT EXISTS domicilio_cache (
   telefono VARCHAR(20) NOT NULL PRIMARY KEY,
   hora_deseada TIMESTAMP,
   direccion_id INT,
-  detalles VARCHAR(255)
+  detalles VARCHAR(255),
+  pedido_id BIGINT NULL,
+  venta_id BIGINT NULL
 );
 
 CREATE TABLE IF NOT EXISTS recoger (
@@ -117,7 +121,9 @@ CREATE INDEX idx_n_ticket ON recoger(n_ticket);
 CREATE TABLE IF NOT EXISTS recoger_cache (
   n_ticket INT NOT NULL PRIMARY KEY,
   nombre VARCHAR(45),
-  hora_recogida TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  hora_recogida TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  pedido_id BIGINT NULL,
+  venta_id BIGINT NULL
 );
 
 CREATE TABLE IF NOT EXISTS reserva (
@@ -224,14 +230,31 @@ CREATE INDEX idx_transaccion_venta_id ON transaccion(venta_id);
 
 ALTER TABLE direccion ADD CONSTRAINT fk_direccion_calle FOREIGN KEY (calle_id) REFERENCES calle (id);
 ALTER TABLE domicilio ADD CONSTRAINT fk_domicilio_direccion FOREIGN KEY (direccion_id) REFERENCES direccion (id);
-ALTER TABLE domicilio_cache ADD CONSTRAINT fk_domicilio_cache FOREIGN KEY (direccion_id) REFERENCES direccion (id);
 ALTER TABLE producto ADD CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id) REFERENCES categoria (id);
-ALTER TABLE pedido_detalle ADD CONSTRAINT fk_venta_producto FOREIGN KEY (producto_id) REFERENCES producto (id);
-ALTER TABLE pedido_detalle ADD CONSTRAINT fk_pedido_detalle FOREIGN KEY (pedido_id) REFERENCES pedido (id);
 ALTER TABLE pedido ADD CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id) REFERENCES usuario (id);
-ALTER TABLE venta ADD CONSTRAINT fk_venta_cliente FOREIGN KEY (cliente_id) REFERENCES cliente (id);
-ALTER TABLE venta ADD CONSTRAINT fk_venta_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id);
 ALTER TABLE transaccion ADD CONSTRAINT fk_venta_transaccion FOREIGN KEY (venta_id) REFERENCES venta (id);
+
+ALTER TABLE pedido_detalle 
+  ADD CONSTRAINT fk_pedido_detalle_producto FOREIGN KEY (producto_id) REFERENCES producto (id),
+  ADD CONSTRAINT fk_pedido_detalle_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id);
+
+ALTER TABLE venta 
+  ADD CONSTRAINT fk_venta_cliente FOREIGN KEY (cliente_id) REFERENCES cliente (id),
+  ADD CONSTRAINT fk_venta_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id);
+
+ALTER TABLE comer_cache 
+  ADD CONSTRAINT fk_comer_cache_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id) ON DELETE SET NULL,
+  ADD CONSTRAINT fk_comer_cache_venta FOREIGN KEY (venta_id) REFERENCES venta (id) ON DELETE SET NULL;
+
+ALTER TABLE domicilio_cache 
+  ADD CONSTRAINT fk_domicilio_cache_direccion FOREIGN KEY (direccion_id) REFERENCES direccion (id),
+  ADD CONSTRAINT fk_domicilio_cache_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id) ON DELETE SET NULL,
+  ADD CONSTRAINT fk_domicilio_cache_venta FOREIGN KEY (venta_id) REFERENCES venta (id) ON DELETE SET NULL;
+
+ALTER TABLE recoger_cache 
+  ADD CONSTRAINT fk_recoger_cache_pedido FOREIGN KEY (pedido_id) REFERENCES pedido (id) ON DELETE SET NULL,
+  ADD CONSTRAINT fk_recoger_cache_venta FOREIGN KEY (venta_id) REFERENCES venta (id) ON DELETE SET NULL;
+
 
 -- Vistas (Permanecen igual ya que los campos base no afectan su lógica)
 CREATE OR REPLACE VIEW vista_historial_ventas AS
@@ -318,7 +341,7 @@ SELECT
     e.nif, 
     e.direccion, 
     e.telefono,
-    v.n_ticket, 
+    v.n_ticket,
     v.fecha_emision AS fecha,
     p.referencia_id, 
     p.tipo_servicio,

@@ -8,6 +8,7 @@ import {
   signal,
   computed,
   effect,
+  OnInit,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OverlayModule } from '@angular/cdk/overlay';
@@ -19,7 +20,7 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
   imports: [CommonModule, OverlayModule, ScrollingModule],
   templateUrl: './buscador.html',
 })
-export class Buscador {
+export class Buscador implements OnInit {
   @Input({ required: true }) items: any[] = [];
   @Input() seleccionado: any;
   @Input() etiquetaSeleccionada: string = '';
@@ -36,7 +37,9 @@ export class Buscador {
 
   constructor() {
     effect(() => {
-      if (this.etiquetaSeleccionada && !this.filtro()) this.filtro.set(this.etiquetaSeleccionada);
+      if (this.etiquetaSeleccionada && !this.filtro()) {
+        this.filtro.set(this.etiquetaSeleccionada);
+      }
     });
   }
 
@@ -54,21 +57,22 @@ export class Buscador {
 
   itemsFiltrados = computed(() => {
     const term = this.filtro().toLowerCase().trim();
-    if (!term) return [];
+    if (!term) return this.items;
     return this.items.filter((item) => this.obtenerEtiqueta(item).toLowerCase().includes(term));
   });
 
   onFocus() {
     this.inputRef.nativeElement.select();
-    if (this.filtro().length > 0) {
-      this.isOpen.set(true);
-    }
+
+    this.filtro.set('');
+    this.isOpen.set(true);
   }
 
   onInput(event: Event) {
     const val = (event.target as HTMLInputElement).value;
     this.filtro.set(val);
-    this.isOpen.set(val.length > 0);
+    this.textoCambiado.emit(val);
+    this.isOpen.set(true);
   }
 
   seleccionar(item: any) {

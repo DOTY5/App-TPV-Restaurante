@@ -20,7 +20,6 @@ export interface TicketDto {
     iva: number;
     base: number;
     cuota: number;
-
     lugarDetalle?: string;
     notaServicio?: string;
     nombreRecoger?: string;

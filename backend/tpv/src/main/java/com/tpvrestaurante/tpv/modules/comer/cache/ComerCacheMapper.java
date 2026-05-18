@@ -10,6 +10,9 @@ public class ComerCacheMapper {
         dto.setMesa(entity.getMesa());
         dto.setnPersonas(entity.getnPersonas());
         dto.setHoraTerminado(entity.getHoraTerminado());
+        dto.setPedidoId(entity.getPedidoId());
+        dto.setVentaId(entity.getVentaId());
+        
         return dto;
     }
 
@@ -19,6 +22,9 @@ public class ComerCacheMapper {
         entity.setMesa(dto.getMesa());
         entity.setnPersonas(dto.getnPersonas());
         entity.setHoraTerminado(dto.getHoraTerminado());
+        entity.setPedidoId(dto.getPedidoId());
+        entity.setVentaId(dto.getVentaId());
+        
         return entity;
     }
 }

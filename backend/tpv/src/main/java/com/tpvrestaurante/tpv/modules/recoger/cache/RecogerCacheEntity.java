@@ -17,6 +17,12 @@ public class RecogerCacheEntity {
     @Column(name = "hora_recogida")
     private LocalDateTime horaRecogida;
 
+    @Column(name = "pedido_id")
+    private Long pedidoId;
+
+    @Column(name = "venta_id")
+    private Long ventaId;
+
     public RecogerCacheEntity() {}
 
     public Integer getnTicket() { return nTicket; }
@@ -25,4 +31,8 @@ public class RecogerCacheEntity {
     public void setNombre(String nombre) { this.nombre = nombre; }
     public LocalDateTime getHoraRecogida() { return horaRecogida; }
     public void setHoraRecogida(LocalDateTime horaRecogida) { this.horaRecogida = horaRecogida; }
+    public Long getPedidoId() { return pedidoId; }
+    public void setPedidoId(Long pedidoId) { this.pedidoId = pedidoId; }
+    public Long getVentaId() { return ventaId; }
+    public void setVentaId(Long ventaId) { this.ventaId = ventaId; }
 }

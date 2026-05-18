@@ -9,6 +9,7 @@
               <a
                 [routerLink]="['/detalles', pedido.telefono, 'domicilio']"
                 class="hover-link text-dark text-decoration-none small border rounded"
+                [ngClass]="pedido.ventaId ? 'bg-warning-subtle border-warning fw-bold' : 'bg-white'"
               >
                 {{ pedido.telefono }}
               </a>
@@ -24,6 +25,9 @@
                 <a
                   [routerLink]="['/detalles', pedido.nTicket, 'recoger']"
                   class="hover-link text-dark text-decoration-none small border rounded"
+                  [ngClass]="
+                    pedido.ventaId ? 'bg-warning-subtle border-warning fw-bold' : 'bg-white'
+                  "
                 >
                   <span class="text-muted">P.</span> {{ pedido.nTicket }}
                 </a>
@@ -38,6 +42,9 @@
                 <a
                   [routerLink]="['/detalles', pedido.mesa, 'mesa']"
                   class="hover-link text-dark text-decoration-none small border rounded"
+                  [ngClass]="
+                    pedido.ventaId ? 'bg-warning-subtle border-warning fw-bold' : 'bg-white'
+                  "
                 >
                   <span class="text-muted">M.</span> {{ pedido.mesa }}
                 </a>

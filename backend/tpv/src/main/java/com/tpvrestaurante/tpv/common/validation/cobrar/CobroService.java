@@ -50,7 +50,51 @@ public class CobroService {
 
     @Transactional
     public CobroResponse cobrar(PedidoDto pedidoDto, VentaDto ventaDto) {
+        Long pedidoIdExistente = null;
+        Long ventaIdExistente = null;
+        String nTicketExistente = null;
+
+        String ref = pedidoDto.getReferenciaId();
+        switch (pedidoDto.getTipoServicio()) {
+            case MESA -> {
+                var cache = comerRepo.findById(Integer.parseInt(ref)).orElse(null);
+                if (cache != null && cache.getPedidoId() != null) {
+                    pedidoIdExistente = cache.getPedidoId();
+                    ventaIdExistente = cache.getVentaId();
+                }
+            }
+            case DOMICILIO -> {
+                var cache = domRepo.findById(ref).orElse(null);
+                if (cache != null && cache.getPedidoId() != null) {
+                    pedidoIdExistente = cache.getPedidoId();
+                    ventaIdExistente = cache.getVentaId();
+                }
+            }
+            case RECOGER -> {
+                var cache = recRepo.findById(Integer.parseInt(ref)).orElse(null);
+                if (cache != null && cache.getPedidoId() != null) {
+                    pedidoIdExistente = cache.getPedidoId();
+                    ventaIdExistente = cache.getVentaId();
+                }
+            }
+        }
+
         PedidoEntity pedidoGuardado;
+        VentaDto ventaGuardada;
+
+        if (pedidoIdExistente != null && ventaIdExistente != null) {
+            pedidoGuardado = pedidoRepo.findById(pedidoIdExistente)
+                .orElseThrow(() -> new RuntimeException("Pedido registrado en caché no encontrado en definitivas"));
+            
+            VentaEntity ventaActualizar = ventaRepo.findById(ventaIdExistente)
+                .orElseThrow(() -> new RuntimeException("Venta registrada en caché no encontrada en definitivas"));
+            ventaActualizar.setMontoTotalBruto(ventaDto.getMontoTotalBruto());
+            VentaEntity ventaResult = ventaRepo.save(ventaActualizar);
+            
+            nTicketExistente = ventaResult.getnTicket();
+            
+            return new CobroResponse(pedidoIdExistente, ventaIdExistente, nTicketExistente);
+        } 
         
         if (pedidoDto.getId() != null) {
             pedidoGuardado = pedidoRepo.findById(pedidoDto.getId())
@@ -70,13 +114,18 @@ public class CobroService {
         ventaDto.setPedidoId(pedidoGuardado.getId());
         ventaDto.setEstado(VentaEstado.PENDIENTE); 
         
-        VentaDto ventaGuardada = ventaService.save(ventaDto);
+        ventaGuardada = ventaService.save(ventaDto);
 
-        return new CobroResponse(
-            pedidoGuardado.getId(),
-            ventaGuardada.getId(),
-            ventaGuardada.getnTicket()
-        );
+        Long pId = pedidoGuardado.getId();
+        Long vId = ventaGuardada.getId();
+        
+        switch (pedidoDto.getTipoServicio()) {
+            case MESA -> comerRepo.findById(Integer.parseInt(ref)).ifPresent(c -> { c.setPedidoId(pId); c.setVentaId(vId); comerRepo.save(c); });
+            case DOMICILIO -> domRepo.findById(ref).ifPresent(c -> { c.setPedidoId(pId); c.setVentaId(vId); domRepo.save(c); });
+            case RECOGER -> recRepo.findById(Integer.parseInt(ref)).ifPresent(c -> { c.setPedidoId(pId); c.setVentaId(vId); recRepo.save(c); });
+        }
+
+        return new CobroResponse(pId, vId, ventaGuardada.getnTicket());
     }
 
     @Transactional
@@ -97,6 +146,15 @@ public class CobroService {
         );
     }
 
+    @Transactional
+    public void anularVentaPendiente(Long ventaId) {
+        VentaEntity venta = ventaRepo.findById(ventaId)
+            .orElseThrow(() -> new RuntimeException("No se encontró la venta que se intenta anular"));
+        
+        venta.setEstado(VentaEstado.ANULADA);
+        ventaRepo.save(venta);
+    }
+
     private void transferirDatosEspecificos(String ref, TipoServicio tipo) {
         switch (tipo) {
             case MESA -> comerRepo.transferirAConsumoReal(Integer.parseInt(ref));
@@ -106,8 +164,39 @@ public class CobroService {
     }
 
     private void limpiarCabeceraCache(String ref, TipoServicio tipo) {
-        if (TipoServicio.MESA.equals(tipo)) comerRepo.deleteById(Integer.parseInt(ref));
-        else if (TipoServicio.DOMICILIO.equals(tipo)) domRepo.deleteById(ref);
-        else if (TipoServicio.RECOGER.equals(tipo)) recRepo.deleteById(Integer.parseInt(ref));
+        Long ventaIdParaAnular = null;
+
+        if (TipoServicio.MESA.equals(tipo)) {
+            var cache = comerRepo.findById(Integer.parseInt(ref)).orElse(null);
+            if (cache != null) {
+                ventaIdParaAnular = cache.getVentaId();
+                comerRepo.deleteById(Integer.parseInt(ref));
+            }
+        } 
+        else if (TipoServicio.DOMICILIO.equals(tipo)) {
+            var cache = domRepo.findById(ref).orElse(null);
+            if (cache != null) {
+                ventaIdParaAnular = cache.getVentaId();
+                domRepo.deleteById(ref);
+            }
+        } 
+        else if (TipoServicio.RECOGER.equals(tipo)) {
+            var cache = recRepo.findById(Integer.parseInt(ref)).orElse(null);
+            if (cache != null) {
+                ventaIdParaAnular = cache.getVentaId();
+                recRepo.deleteById(Integer.parseInt(ref));
+            }
+        }
+
+        if (ventaIdParaAnular != null) {
+            ventaRepo.findById(ventaIdParaAnular).ifPresent(venta -> {
+                if (venta.getEstado() == VentaEstado.PENDIENTE) {
+                    venta.setEstado(VentaEstado.ANULADA);
+                    ventaRepo.save(venta);
+                    System.out.println("Auditoría de Caja: Venta " + venta.getId() + " cambiada a ANULADA automáticamente.");
+                }
+            });
+        }
     }
+
 }

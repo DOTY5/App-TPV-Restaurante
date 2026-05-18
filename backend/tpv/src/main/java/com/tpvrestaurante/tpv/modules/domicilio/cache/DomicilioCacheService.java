@@ -1,6 +1,9 @@
 package com.tpvrestaurante.tpv.modules.domicilio.cache;
 
 import org.springframework.stereotype.Service;
+import com.tpvrestaurante.tpv.modules.venta.VentaRepository; // AÑADIR IMPORT
+import com.tpvrestaurante.tpv.common.base.VentaEstado;     // AÑADIR IMPORT
+import jakarta.transaction.Transactional;                   // AÑADIR IMPORT
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -8,10 +11,13 @@ import java.util.stream.Collectors;
 public class DomicilioCacheService {
     private final DomicilioCacheRepository repository;
     private final DomicilioCacheMapper mapper;
+    private final VentaRepository ventaRepo; // SEÑALADO: Añadir repositorio de ventas
 
-    public DomicilioCacheService(DomicilioCacheRepository repository, DomicilioCacheMapper mapper) {
+    // Actualizar constructor
+    public DomicilioCacheService(DomicilioCacheRepository repository, DomicilioCacheMapper mapper, VentaRepository vr) {
         this.repository = repository;
         this.mapper = mapper;
+        this.ventaRepo = vr;
     }
 
     public List<DomicilioCacheDto> findAll() {
@@ -26,7 +32,18 @@ public class DomicilioCacheService {
         return mapper.toDto(repository.save(mapper.toEntity(dto)));
     }
 
+    @Transactional
     public void delete(String telefono) {
+        repository.findById(telefono).ifPresent(cache -> {
+            if (cache.getVentaId() != null) {
+                ventaRepo.findById(cache.getVentaId()).ifPresent(venta -> {
+                    if (venta.getEstado() == VentaEstado.PENDIENTE) {
+                        venta.setEstado(VentaEstado.ANULADA);
+                        ventaRepo.save(venta);
+                    }
+                });
+            }
+        });
         repository.deleteById(telefono);
     }
 }

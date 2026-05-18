@@ -17,6 +17,12 @@ public class ComerCacheEntity {
     @Column(name = "hora_terminado")
     private LocalDateTime horaTerminado;
 
+    @Column(name = "pedido_id")
+    private Long pedidoId;
+
+    @Column(name = "venta_id")
+    private Long ventaId;
+
     public ComerCacheEntity() {}
 
     public Integer getMesa() { return mesa; }
@@ -25,4 +31,8 @@ public class ComerCacheEntity {
     public void setnPersonas(Short nPersonas) { this.nPersonas = nPersonas; }
     public LocalDateTime getHoraTerminado() { return horaTerminado; }
     public void setHoraTerminado(LocalDateTime horaTerminado) { this.horaTerminado = horaTerminado; }
+    public Long getPedidoId() { return pedidoId; }
+    public void setPedidoId(Long pedidoId) { this.pedidoId = pedidoId; }
+    public Long getVentaId() { return ventaId; }
+    public void setVentaId(Long ventaId) { this.ventaId = ventaId; }
 }
