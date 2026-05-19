@@ -31,7 +31,6 @@
 		<java.version>21</java.version>
 	</properties>
 
-
 	<dependencies>
 		<dependency>
 			<groupId>org.openjfx</groupId>
@@ -83,23 +82,10 @@
 			<artifactId>escpos-coffee</artifactId>
 			<version>4.1.0</version>
 		</dependency>
-
 	</dependencies>
 
 	<build>
 		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-jpackage-plugin</artifactId>
-				<version>1.0.0</version>
-				<configuration>
-					<name>TPVRestaurante</name>
-					<type>exe</type>
-					<javaVersion>21</javaVersion>
-					<winShortcut>true</winShortcut>
-					<winMenu>true</winMenu>
-				</configuration>
-			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
@@ -112,10 +98,13 @@
 					</annotationProcessorPaths>
 				</configuration>
 			</plugin>
+
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
+					<layout>ZIP</layout>
+					<mainClass>com.tpvrestaurante.tpv.MainAppLauncher</mainClass>
 					<excludes>
 						<exclude>
 							<groupId>org.projectlombok</groupId>
@@ -124,6 +113,7 @@
 					</excludes>
 				</configuration>
 			</plugin>
+
 			<plugin>
 				<groupId>org.openjfx</groupId>
 				<artifactId>javafx-maven-plugin</artifactId>
@@ -134,5 +124,4 @@
 			</plugin>
 		</plugins>
 	</build>
-
 </project>

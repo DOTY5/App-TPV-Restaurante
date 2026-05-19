@@ -20,12 +20,16 @@ public class JavaFXApplication extends Application {
 
     private ConfigurableApplicationContext context;
     private final PrintService printService = new PrintService();
-    
     private JavaFXBridge javaFXBridge; 
 
     @Override
     public void init() {
         this.context = new SpringApplicationBuilder(TpvApplication.class).run();
+
+        try {
+            Thread.sleep(1500);
+        } catch (InterruptedException e) {
+        }
     }
 
     @Override
@@ -94,13 +98,19 @@ public class JavaFXApplication extends Application {
 
     @Override
     public void stop() {
-        context.close();
-        Platform.exit();
+        try {
+            if (context != null) {
+                context.close(); 
+            }
+        } catch (Exception e) {
+        } finally {
+            Platform.exit();
+            ProcessHandle.current().destroyForcibly();
+        }
     }
 
     public class JavaFXBridge {
         private final String port;
-
         public JavaFXBridge(String port) { this.port = port; }
 
         public void abrirVentanaBackend(String endpoint) {
@@ -128,5 +138,4 @@ public class JavaFXApplication extends Application {
             });
         }
     }
-
 }
