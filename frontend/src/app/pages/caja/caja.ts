@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
 import { Teclado } from '../../components/teclado/teclado';
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -10,6 +10,9 @@ import { PerfilService } from '../perfil/perfil-service';
 import { PedidoService } from '../pedido/pedido-service';
 import { ComerDto, DomicilioDto, RecogerDto } from '../pedido/tipo-pedido-dto';
 import { BarraHeramientas } from '../../components/barra-heramientas/barra-heramientas';
+import { timer, Subscription } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
+import { ApiService } from '../../services/api-service';
 
 @Component({
   selector: 'app-caja',
@@ -30,13 +33,23 @@ export class Caja implements OnInit {
   pedidosDomicilio = signal<DomicilioDto[]>([]);
   pedidosRecoger = signal<RecogerDto[]>([]);
 
+  private bucleSincronizacion?: Subscription;
+  estado = signal<string>('Sincronizador automático apagado.');
+  private api = inject(ApiService);
+
   ngOnInit() {
     this.cargarDatosActivos();
     this.cargarPedidos();
-
+    this.iniciarDespertadorAutomatico();
     this.pedidoService.pedidoBorrado$.subscribe(() => {
       this.cargarPedidos();
     });
+  }
+
+  ngOnDestroy(): void {
+    if (this.bucleSincronizacion) {
+      this.bucleSincronizacion.unsubscribe();
+    }
   }
 
   cargarDatosActivos() {
@@ -113,5 +126,27 @@ export class Caja implements OnInit {
       },
       error: (err) => console.error('Error al crear cabecera:', err),
     });
+  }
+
+  iniciarDespertadorAutomatico(): void {
+    this.bucleSincronizacion = timer(0, 10000)
+      .pipe(
+        switchMap(() => {
+          this.estado.set('Avisando al TPV que revise la Web...');
+
+          return this.api.post<string>('tpv/transferencia/importar', null);
+        }),
+      )
+      .subscribe({
+        next: (mensajeDelBackend) => {
+          const horaActual = new Date().toLocaleTimeString();
+          this.estado.set(`${mensajeDelBackend} (${horaActual})`);
+          console.log(this.estado());
+          this.cargarPedidos();
+        },
+        error: (err) => {
+          this.estado.set(`Error en segundo plano: ${err.message}`);
+        },
+      });
   }
 }

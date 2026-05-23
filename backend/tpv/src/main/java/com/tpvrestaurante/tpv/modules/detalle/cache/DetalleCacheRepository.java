@@ -48,4 +48,12 @@ public interface DetalleCacheRepository extends JpaRepository<DetalleCacheEntity
         @Param("pedidoId") Long pedidoId
     );
 
+    @Modifying
+    @Query(value = "INSERT INTO pedido_detalle_cache (referencia_id, tipo_servicio, producto_id, cantidad) " +
+                   "VALUES (:referenciaId, :tipoServicio, :productoId, :cantidad)", nativeQuery = true)
+    void meterDetalleItem(@Param("referenciaId") String referenciaId, 
+                          @Param("tipoServicio") String tipoServicio, 
+                          @Param("productoId") Long productoId, 
+                          @Param("cantidad") Integer cantidad);
+
 }
