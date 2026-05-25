@@ -41,7 +41,27 @@ public class ProductoController {
     }
 
     @PostMapping
-    public ProductoDto create(@RequestBody ProductoDto dto) {
+    public ProductoDto create(
+            @RequestBody ProductoDto dto,
+            @RequestHeader(value = "X-Sincronizacion", required = false) String esSincro) {
+        
+        try {
+            ProductoDto productoExistente = service.findByCodigo(dto.getCodigo());
+            if (productoExistente != null) {
+                dto.setId(productoExistente.getId()); 
+                
+                if ("true".equals(esSincro)) {
+                    return service.saveSilencioso(dto);
+                }
+                return service.save(dto);
+            }
+        } catch (RuntimeException e) {
+        }
+
+        if ("true".equals(esSincro)) {
+            return service.saveSilencioso(dto);
+        }
+        
         return service.save(dto);
     }
 

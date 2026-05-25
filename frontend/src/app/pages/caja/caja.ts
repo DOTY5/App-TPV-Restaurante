@@ -134,7 +134,7 @@ export class Caja implements OnInit {
         switchMap(() => {
           this.estado.set('Avisando al TPV que revise la Web...');
 
-          return this.api.post<string>('tpv/transferencia/importar', null);
+          return this.api.postJson<string>('tpv/transferencia/importar', null);
         }),
       )
       .subscribe({
