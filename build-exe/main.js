@@ -4,13 +4,15 @@ const path = require("path");
 let javaFXProcess = null;
 
 app.whenReady().then(() => {
-  const rootPath = app.isPackaged
-    ? path.join(process.resourcesPath, "app")
-    : __dirname;
+  const rootPath = app.isPackaged ? process.resourcesPath : __dirname;
 
-  const jarPath = path.join(rootPath, "app-core", "tpv-0.9.0-SNAPSHOT.jar");
+  const jarPath = app.isPackaged
+    ? path.join(rootPath, "tpv-0.9.0-SNAPSHOT.jar")
+    : path.join(rootPath, "app-core", "tpv-0.9.0-SNAPSHOT.jar");
 
-  const javaExeNativo = "C:\\Program Files\\Java\\jdk-21\\bin\\java.exe";
+  const javaExeNativo = app.isPackaged
+    ? path.join(rootPath, "jdk-21", "bin", "java.exe")
+    : "C:\\Program Files\\Java\\jdk-21\\bin\\java.exe";
 
   const argumentos = [
     "-Djava.net.preferIPv4Stack=true",
@@ -27,6 +29,10 @@ app.whenReady().then(() => {
   javaFXProcess = spawn(javaExeNativo, argumentos, {
     cwd: path.dirname(jarPath),
     env: { ...process.env, JAVA_AWT_HEADLESS: "false" },
+  });
+
+  javaFXProcess.stderr.on("data", (data) => {
+    console.error(`[JavaFX Error]: ${data}`);
   });
 
   javaFXProcess.on("close", () => {
